@@ -1,0 +1,978 @@
+diff --git a/libfprint/fp-device-private.h b/libfprint/fp-device-private.h
+index 1c3702f..841b049 100644
+--- a/libfprint/fp-device-private.h
++++ b/libfprint/fp-device-private.h
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * FpDevice - A fingerprint reader device
+  * Copyright (C) 2019 Benjamin Berg <bberg@redhat.com>
+@@ -76,6 +78,8 @@ typedef struct
+   GSource            *current_idle_cancel_source;
+   GSource            *current_task_idle_return_source;
+ 
++  gboolean open_rollback;
++
+   /* State for tasks */
+   gboolean            wait_for_finger;
+   FpFingerStatusFlags finger_status;
+diff --git a/libfprint/fp-device.c b/libfprint/fp-device.c
+index 6040c1b..9ea89f1 100644
+--- a/libfprint/fp-device.c
++++ b/libfprint/fp-device.c
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * FpDevice - A fingerprint reader device
+  * Copyright (C) 2019 Benjamin Berg <bberg@redhat.com>
+@@ -841,6 +843,13 @@ fp_device_open (FpDevice           *device,
+       return;
+     }
+ 
++  if (priv->is_removed)
++    {
++      g_task_return_error (task,
++                           fpi_device_error_new (FP_DEVICE_ERROR_REMOVED));
++      return;
++    }
++
+   switch (priv->type)
+     {
+     case FP_DEVICE_TYPE_USB:
+diff --git a/libfprint/fpi-device.c b/libfprint/fpi-device.c
+index a1be30c..472a671 100644
+--- a/libfprint/fpi-device.c
++++ b/libfprint/fpi-device.c
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * FpDevice - A fingerprint reader device - Private APIs
+  * Copyright (C) 2019 Benjamin Berg <bberg@redhat.com>
+@@ -961,6 +963,40 @@ fp_device_task_return_in_idle_cb (gpointer user_data)
+   action_str = g_enum_to_string (FPI_TYPE_DEVICE_ACTION, priv->current_action);
+   g_debug ("Completing action %s in idle!", action_str);
+ 
++  /*
++   * A successful driver open may have been cancelled
++   * externally before its result reached the caller.
++   * Close the initialized driver before reporting failure.
++   */
++  if (priv->current_action == FPI_DEVICE_ACTION_OPEN &&
++      data->type != FP_DEVICE_TASK_RETURN_ERROR)
++    {
++      GCancellable *external =
++        g_task_get_cancellable (priv->current_task);
++
++      /*
++       * Decide the result once. Later cancellation must
++       * not override a successfully committed open.
++       */
++      g_task_set_check_cancellable (priv->current_task, FALSE);
++
++      if (external && g_cancellable_is_cancelled (external))
++        {
++          g_debug ("Rolling back cancelled successful open");
++
++          priv->current_task_idle_return_source = NULL;
++          priv->open_rollback = TRUE;
++          priv->current_action = FPI_DEVICE_ACTION_CLOSE;
++
++          g_clear_object (&priv->current_cancellable);
++          priv->current_cancellable = g_cancellable_new ();
++
++          FP_DEVICE_GET_CLASS (data->device)->close (data->device);
++
++          return G_SOURCE_REMOVE;
++        }
++    }
++
+   task = g_steal_pointer (&priv->current_task);
+   action = priv->current_action;
+   priv->current_action = FPI_DEVICE_ACTION_NONE;
+@@ -985,6 +1021,26 @@ fp_device_task_return_in_idle_cb (gpointer user_data)
+       g_object_notify (G_OBJECT (data->device), "open");
+     }
+ 
++  if (priv->open_rollback)
++    {
++      priv->open_rollback = FALSE;
++
++      if (data->type == FP_DEVICE_TASK_RETURN_ERROR)
++        {
++          GError *rollback_error = data->result;
++
++          g_warning ("Close during open rollback failed: %s",
++                     rollback_error->message);
++        }
++
++      g_task_return_new_error (task,
++                               G_IO_ERROR,
++                               G_IO_ERROR_CANCELLED,
++                               "Operation was cancelled");
++
++      return G_SOURCE_REMOVE;
++    }
++
+   /* TODO: Port/use the cancellation mechanism for device removal! */
+ 
+   /* Return FP_DEVICE_ERROR_REMOVED if the device is removed,
+@@ -1175,6 +1231,22 @@ fpi_device_open_complete (FpDevice *device, GError *error)
+   clear_device_cancel_action (device);
+   fpi_device_report_finger_status (device, FP_FINGER_STATUS_NONE);
+ 
++  /*
++   * fp_device_open() opens the underlying USB device
++   * before invoking the driver. Roll back that open
++   * if driver initialization fails.
++   */
++  if (error && priv->type == FP_DEVICE_TYPE_USB)
++    {
++      g_autoptr(GError) close_error = NULL;
++
++      if (!g_usb_device_close (priv->usb_device, &close_error))
++        g_warning ("USB cleanup after failed open: %s",
++                   close_error ? close_error->message : "Unknown error");
++      else
++        g_debug ("USB device closed after failed open");
++    }
++
+   if (!error)
+     fpi_device_return_task_in_idle (device, FP_DEVICE_TASK_RETURN_BOOL,
+                                     GUINT_TO_POINTER (TRUE));
+@@ -1603,6 +1675,12 @@ complete_suspend_resume_task (FpDevice *device)
+   g_task_return_boolean (task, TRUE);
+ }
+ 
++static void
++complete_deferred_suspend (FpDevice *device)
++{
++  fpi_device_suspend_complete (device, NULL);
++}
++
+ void
+ fpi_device_suspend (FpDevice *device)
+ {
+@@ -1644,7 +1722,7 @@ fpi_device_suspend (FpDevice *device)
+     case FPI_DEVICE_ACTION_CLEAR_STORAGE:
+       g_signal_connect_object (priv->current_task,
+                                "notify::completed",
+-                               G_CALLBACK (complete_suspend_resume_task),
++                               G_CALLBACK (complete_deferred_suspend),
+                                device,
+                                G_CONNECT_SWAPPED);
+ 
+@@ -1660,7 +1738,19 @@ fpi_device_resume (FpDevice *device)
+   switch (priv->current_action)
+     {
+     case FPI_DEVICE_ACTION_NONE:
+-      fpi_device_resume_complete (device, NULL);
++      if (priv->is_open &&
++          FP_DEVICE_GET_CLASS (device)->resume_when_idle &&
++          FP_DEVICE_GET_CLASS (device)->resume)
++        {
++          if (priv->critical_section)
++            priv->resume_queued = TRUE;
++          else
++            FP_DEVICE_GET_CLASS (device)->resume (device);
++        }
++      else
++        {
++          fpi_device_resume_complete (device, NULL);
++        }
+       break;
+ 
+     case FPI_DEVICE_ACTION_ENROLL:
+diff --git a/libfprint/fpi-device.h b/libfprint/fpi-device.h
+index ab154bc..5cfeaee 100644
+--- a/libfprint/fpi-device.h
++++ b/libfprint/fpi-device.h
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * FpDevice - A fingerprint reader device
+  * Copyright (C) 2019 Benjamin Berg <bberg@redhat.com>
+@@ -111,7 +113,12 @@ struct _FpIdEntry
+  * @suspend: Called when an interactive action is running (ENROLL, VERIFY,
+  *    IDENTIFY or CAPTURE) and the system is about to go into suspend.
+  * @resume: Called to resume an ongoing interactive action after the system has
+- *    resumed from suspend.
++ *    resumed from suspend. Also called for an open idle device when
++ *    @resume_when_idle is enabled.
++ * @resume_when_idle: Request a resume notification for an open idle device.
++ *    Defaults to %FALSE to preserve existing driver behaviour.
++ *    The driver must call fpi_device_resume_complete() even when no
++ *    interactive action is active.
+  *
+  * NOTE: If your driver is image based, then you should subclass #FpImageDevice
+  * instead. #FpImageDevice based drivers use a different way of interacting
+@@ -173,6 +180,12 @@ struct _FpDeviceClass
+   void (*cancel)   (FpDevice *device);
+   void (*suspend)  (FpDevice *device);
+   void (*resume)   (FpDevice *device);
++
++  /* Opt in to resume notification for an open idle device.
++   * The resume callback must complete the request even when
++   * no biometric action is active.
++   */
++  gboolean resume_when_idle;
+ };
+ 
+ void fpi_device_class_auto_initialize_features (FpDeviceClass *device_class);
+diff --git a/libfprint/fprint-list-udev-hwdb.c b/libfprint/fprint-list-udev-hwdb.c
+index 0527db1..03fbd14 100644
+--- a/libfprint/fprint-list-udev-hwdb.c
++++ b/libfprint/fprint-list-udev-hwdb.c
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * Copyright (C) 2009 Red Hat <mjg@redhat.com>
+  * Copyright (C) 2008 Bastien Nocera <hadess@hadess.net>
+@@ -167,6 +169,11 @@ static const FpIdEntry allowlist_id_table[] = {
+ };
+ 
+ static const FpIdEntry denylist_id_table[] = {
++  /* FT105 is a composite USB device with HID interfaces.
++   * Runtime autosuspend has not been validated successfully.
++   * System suspend and hibernation are supported independently.
++   */
++  { .vid = 0x3274, .pid = 0x8002 },
+   { .vid = 0x0483, .pid = 0x2016 },
+   /* https://bugs.freedesktop.org/show_bug.cgi?id=66659 */
+   { .vid = 0x045e, .pid = 0x00bb },
+diff --git a/libfprint/meson.build b/libfprint/meson.build
+index 3449481..bbae89c 100644
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -1,3 +1,5 @@
++# Modified by Tomas Vafek for FT105 integration, 2026-12-06.
++
+ spi_sources = []
+ spi_headers = []
+ 
+@@ -87,6 +89,7 @@ nbis_sources = [
+ ]
+ 
+ driver_sources = {
++    'ft105' : [ 'drivers/ft105.c', 'drivers/ma_context.c',   'drivers/ma_image.c', 'drivers/ma_client.c', 'drivers/bio_task.c', 'drivers/ma_enroll_session.c' ],
+     'upekts' :
+         [ 'drivers/upekts.c', 'drivers/upek_proto.c' ],
+     'upektc' :
+diff --git a/meson.build b/meson.build
+index 14fb11f..c7e9caf 100644
+--- a/meson.build
++++ b/meson.build
+@@ -1,3 +1,5 @@
++# Modified by Tomas Vafek for FT105 integration, 2026-12-06.
++
+ project('libfprint', [ 'c', 'cpp' ],
+     version: '1.94.10',
+     license: 'LGPLv2.1+',
+@@ -180,6 +182,11 @@ endian_independent_drivers = virtual_drivers + [
+     'vfs7552',
+ ]
+ 
++# FT105 requires the Linux x86-64 matcher.
++if host_machine.system() == 'linux' and host_machine.cpu_family() == 'x86_64'
++    default_drivers += ['ft105']
++endif
++
+ all_drivers = default_drivers + virtual_drivers
+ 
+ if drivers == [ 'all' ]
+diff --git a/tests/test-fpi-device.c b/tests/test-fpi-device.c
+index 33013bc..e84641b 100644
+--- a/tests/test-fpi-device.c
++++ b/tests/test-fpi-device.c
+@@ -1,3 +1,5 @@
++/* Modified by Tomas Vafek for FT105 integration, 2026-12-06. */
++
+ /*
+  * Unit tests for the internal fingerprint drivers API
+  * Copyright (C) 2019 Marco Trevisan <marco.trevisan@canonical.com>
+@@ -2329,6 +2331,92 @@ test_driver_identify_suspend_while_idle (void)
+   g_assert_no_error (error);
+ }
+ 
++
++static void
++test_driver_idle_resume_enabled (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GError) error = NULL;
++
++  dev_class->resume_when_idle = TRUE;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++  FpiDeviceFake *fake_dev = FPI_DEVICE_FAKE (device);
++
++  g_assert_nonnull (dev_class->resume);
++  g_assert_true (fp_device_open_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  fake_dev->last_called_function = NULL;
++
++  g_assert_true (fp_device_suspend_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_null (fake_dev->last_called_function);
++
++  fake_dev->ret_resume = NULL;
++
++  g_assert_true (fp_device_resume_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_true (fake_dev->last_called_function == dev_class->resume);
++  g_assert_true (fp_device_is_open (device));
++}
++
++static void
++test_driver_idle_resume_closed (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GError) error = NULL;
++
++  dev_class->resume_when_idle = TRUE;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++  FpiDeviceFake *fake_dev = FPI_DEVICE_FAKE (device);
++
++  fake_dev->last_called_function = NULL;
++
++  g_assert_true (fp_device_suspend_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  g_assert_true (fp_device_resume_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  g_assert_null (fake_dev->last_called_function);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static void
++test_driver_idle_resume_no_callback (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GError) error = NULL;
++
++  dev_class->resume_when_idle = TRUE;
++  dev_class->resume = NULL;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++  FpiDeviceFake *fake_dev = FPI_DEVICE_FAKE (device);
++
++  g_assert_true (fp_device_open_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  fake_dev->last_called_function = NULL;
++
++  g_assert_true (fp_device_suspend_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  g_assert_true (fp_device_resume_sync (device, NULL, &error));
++  g_assert_no_error (error);
++
++  g_assert_null (fake_dev->last_called_function);
++  g_assert_true (fp_device_is_open (device));
++}
++
+ static void
+ test_driver_identify_warmup_cooldown (void)
+ {
+@@ -2981,7 +3069,563 @@ test_driver_action_is_cancelled_open (void)
+   g_assert_false (fp_device_open_sync (device, cancellable, &error));
+   g_assert_error (error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
+ 
+-  g_assert (fake_dev->last_called_function == test_driver_action_is_cancelled_open_vfunc);
++  /* Failed open must not leave the device open. */
++  g_assert_false (fp_device_is_open (device));
++
++  /* The cancelled successful open must be rolled back. */
++  g_assert (fake_dev->last_called_function == dev_class->close);
++
++  /* The same device must be usable again. */
++  fake_dev->ext_cancellable = NULL;
++  dev_class->open = default_fake_dev_class.open;
++
++  g_clear_error (&error);
++
++  g_assert_true (fp_device_open_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_true (fp_device_close_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static gboolean rollback_close_completed;
++static gint64 rollback_close_started;
++
++static gboolean
++test_rollback_close_timeout (gpointer user_data)
++{
++  FpDevice *device = user_data;
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_CLOSE);
++
++  g_assert_false (fpi_device_action_is_cancelled (device));
++
++  rollback_close_completed = TRUE;
++
++  fpi_device_close_complete (device, NULL);
++
++  return G_SOURCE_REMOVE;
++}
++
++static void
++test_rollback_async_close (FpDevice *device)
++{
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_CLOSE);
++
++  g_assert_false (fpi_device_action_is_cancelled (device));
++
++  rollback_close_started = g_get_monotonic_time ();
++
++  g_timeout_add (100,
++                 test_rollback_close_timeout,
++                 device);
++}
++
++static void
++test_rollback_late_cancel_open (FpDevice *device)
++{
++  FpiDeviceFake *fake_dev = FPI_DEVICE_FAKE (device);
++
++  fpi_device_open_complete (device, NULL);
++
++  /* Cancel after the driver has reported success. */
++  g_cancellable_cancel (fake_dev->ext_cancellable);
++}
++
++static void
++test_driver_open_async_rollback (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GCancellable) cancellable =
++    g_cancellable_new ();
++
++  g_autoptr(GError) error = NULL;
++
++  FpiDeviceFake *fake_dev;
++
++  rollback_close_completed = FALSE;
++  rollback_close_started = 0;
++
++  dev_class->open = test_rollback_late_cancel_open;
++  dev_class->close = test_rollback_async_close;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++  fake_dev = FPI_DEVICE_FAKE (device);
++  fake_dev->ext_cancellable = cancellable;
++
++  g_assert_false (fp_device_open_sync (device,
++                                       cancellable,
++                                       &error));
++
++  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
++
++  g_assert_true (rollback_close_completed);
++  g_assert_cmpint (rollback_close_started, >, 0);
++
++  g_assert_cmpint (g_get_monotonic_time () -
++                   rollback_close_started,
++                   >=, 90000);
++
++  g_assert_false (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  fake_dev->ext_cancellable = NULL;
++
++  dev_class->open = default_fake_dev_class.open;
++  dev_class->close = default_fake_dev_class.close;
++
++  g_clear_error (&error);
++
++  g_assert_true (fp_device_open_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_true (fp_device_close_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static void
++test_cancel_on_open_notify (FpDevice *device,
++                            GParamSpec *pspec,
++                            gpointer user_data)
++{
++  GCancellable *cancellable = user_data;
++
++  (void) pspec;
++
++  if (fp_device_is_open (device))
++    g_cancellable_cancel (cancellable);
++}
++
++static void
++test_driver_open_committed_cancel (void)
++{
++  g_autoptr(FpAutoCloseDevice) device =
++    g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++
++  g_autoptr(GCancellable) cancellable =
++    g_cancellable_new ();
++
++  g_autoptr(GError) error = NULL;
++
++  gulong handler = g_signal_connect (
++    device,
++    "notify::open",
++    G_CALLBACK (test_cancel_on_open_notify),
++    cancellable);
++
++  g_assert_true (fp_device_open_sync (device,
++                                      cancellable,
++                                      &error));
++
++  g_assert_no_error (error);
++
++  g_assert_true (g_cancellable_is_cancelled (
++                   cancellable));
++
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  g_signal_handler_disconnect (device, handler);
++
++  g_assert_true (fp_device_close_sync (device, NULL, &error));
++
++  g_assert_no_error (error);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static gboolean rollback_error_close_called;
++
++static void
++test_rollback_failed_close (FpDevice *device)
++{
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_CLOSE);
++
++  g_assert_false (fpi_device_action_is_cancelled (device));
++
++  rollback_error_close_called = TRUE;
++
++  fpi_device_close_complete (
++    device,
++    fpi_device_error_new_msg (
++      FP_DEVICE_ERROR_GENERAL,
++      "Simulated rollback close failure"));
++}
++
++static void
++test_driver_open_rollback_error (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++
++  g_autoptr(GCancellable) cancellable =
++    g_cancellable_new ();
++
++  g_autoptr(GError) error = NULL;
++
++  FpiDeviceFake *fake_dev;
++
++  rollback_error_close_called = FALSE;
++
++  dev_class->open = test_rollback_late_cancel_open;
++  dev_class->close = test_rollback_failed_close;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++
++  fake_dev = FPI_DEVICE_FAKE (device);
++  fake_dev->ext_cancellable = cancellable;
++
++  g_test_expect_message (
++    "libfprint-device",
++    G_LOG_LEVEL_WARNING,
++    "*Close during open rollback failed*Simulated rollback close failure*");
++
++  g_assert_false (fp_device_open_sync (
++    device, cancellable, &error));
++
++  g_test_assert_expected_messages ();
++
++  g_assert_error (error,
++                  G_IO_ERROR,
++                  G_IO_ERROR_CANCELLED);
++
++  g_assert_true (rollback_error_close_called);
++
++  g_assert_false (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  fake_dev->ext_cancellable = NULL;
++
++  dev_class->open = default_fake_dev_class.open;
++  dev_class->close = default_fake_dev_class.close;
++
++  g_clear_error (&error);
++
++  g_assert_true (fp_device_open_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_true (fp_device_close_sync (device, NULL, &error));
++  g_assert_no_error (error);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static gboolean rollback_suspend_completed;
++
++static void
++test_rollback_suspend_cb (GObject *object,
++                          GAsyncResult *result,
++                          gpointer user_data)
++{
++  FpDevice *device = FP_DEVICE (object);
++  g_autoptr(GError) error = NULL;
++
++  (void) user_data;
++
++  g_assert_true (fp_device_suspend_finish (
++    device, result, &error));
++
++  g_assert_no_error (error);
++
++  /* Suspend must wait until rollback is complete. */
++  g_assert_true (rollback_close_completed);
++
++  g_assert_false (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  rollback_suspend_completed = TRUE;
++}
++
++static void
++test_rollback_suspend_close (FpDevice *device)
++{
++  test_rollback_async_close (device);
++
++  fp_device_suspend (
++    device, NULL,
++    test_rollback_suspend_cb, NULL);
++
++  g_assert_false (rollback_suspend_completed);
++  g_assert_false (rollback_close_completed);
++
++  g_assert_false (fpi_device_action_is_cancelled (device));
++}
++
++static void
++test_driver_open_rollback_suspend (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++
++  g_autoptr(GCancellable) cancellable =
++    g_cancellable_new ();
++
++  g_autoptr(GError) error = NULL;
++
++  FpiDeviceFake *fake_dev;
++
++  rollback_close_completed = FALSE;
++  rollback_close_started = 0;
++  rollback_suspend_completed = FALSE;
++
++  dev_class->open = test_rollback_late_cancel_open;
++  dev_class->close = test_rollback_suspend_close;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++
++  fake_dev = FPI_DEVICE_FAKE (device);
++  fake_dev->ext_cancellable = cancellable;
++
++  g_assert_false (fp_device_open_sync (
++    device, cancellable, &error));
++
++  g_assert_error (error,
++                  G_IO_ERROR,
++                  G_IO_ERROR_CANCELLED);
++
++  g_assert_true (rollback_close_completed);
++  g_assert_false (fp_device_is_open (device));
++
++  while (!rollback_suspend_completed)
++    g_main_context_iteration (NULL, TRUE);
++
++  g_clear_error (&error);
++
++  /* Resume must be possible after successful suspend. */
++  g_assert_true (fp_device_resume_sync (
++    device, NULL, &error));
++
++  g_assert_no_error (error);
++
++  fake_dev->ext_cancellable = NULL;
++
++  dev_class->open = default_fake_dev_class.open;
++  dev_class->close = default_fake_dev_class.close;
++
++  g_assert_true (fp_device_open_sync (
++    device, NULL, &error));
++
++  g_assert_no_error (error);
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_true (fp_device_close_sync (
++    device, NULL, &error));
++
++  g_assert_no_error (error);
++  g_assert_false (fp_device_is_open (device));
++}
++
++static gboolean normal_suspend_completed;
++
++static void
++test_normal_suspend_cb (GObject *object,
++                        GAsyncResult *result,
++                        gpointer user_data)
++{
++  FpDevice *device = FP_DEVICE (object);
++  g_autoptr(GError) error = NULL;
++
++  (void) user_data;
++
++  g_assert_true (fp_device_suspend_finish (
++    device, result, &error));
++
++  g_assert_no_error (error);
++  g_assert_true (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  normal_suspend_completed = TRUE;
++}
++
++static gboolean
++test_normal_open_timeout (gpointer user_data)
++{
++  FpDevice *device = user_data;
++
++  fpi_device_open_complete (device, NULL);
++
++  return G_SOURCE_REMOVE;
++}
++
++static void
++test_normal_suspend_open (FpDevice *device)
++{
++  g_timeout_add (100,
++                 test_normal_open_timeout,
++                 device);
++
++  fp_device_suspend (
++    device, NULL,
++    test_normal_suspend_cb, NULL);
++
++  g_assert_false (normal_suspend_completed);
++}
++
++static void
++test_driver_open_normal_suspend (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GError) error = NULL;
++  gboolean resumed;
++
++  normal_suspend_completed = FALSE;
++
++  dev_class->open = test_normal_suspend_open;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++
++  g_assert_true (fp_device_open_sync (
++    device, NULL, &error));
++
++  g_assert_no_error (error);
++
++  while (!normal_suspend_completed)
++    g_main_context_iteration (NULL, TRUE);
++
++  resumed = fp_device_resume_sync (
++    device, NULL, &error);
++
++  g_test_message ("Resume result: %s",
++    resumed ? "SUCCESS" : "FAIL");
++
++  g_test_message ("Resume error: %s",
++    error ? error->message : "None");
++
++  g_assert_no_error (error);
++  g_assert_true (resumed);
++
++  g_assert_true (fp_device_close_sync (
++    device, NULL, &error));
++
++  g_assert_no_error (error);
++}
++
++static guint rollback_removed_count;
++
++static void
++test_rollback_removed_cb (FpDevice *device,
++                          gpointer user_data)
++{
++  (void) user_data;
++
++  g_assert_true (rollback_close_completed);
++
++  g_assert_false (fp_device_is_open (device));
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  rollback_removed_count++;
++}
++
++static void
++test_rollback_removed_close (FpDevice *device)
++{
++  test_rollback_async_close (device);
++
++  fpi_device_remove (device);
++
++  /* Removal notification must wait for cleanup. */
++  g_assert_cmpuint (rollback_removed_count, ==, 0);
++
++  g_assert_false (rollback_close_completed);
++
++  g_assert_false (fpi_device_action_is_cancelled (device));
++}
++
++static void
++test_driver_open_rollback_removed (void)
++{
++  g_autoptr(FpAutoResetClass) dev_class =
++    auto_reset_device_class ();
++
++  g_autoptr(FpAutoCloseDevice) device = NULL;
++  g_autoptr(GCancellable) cancellable =
++    g_cancellable_new ();
++
++  g_autoptr(GError) error = NULL;
++
++  FpiDeviceFake *fake_dev;
++
++  rollback_close_completed = FALSE;
++  rollback_close_started = 0;
++  rollback_removed_count = 0;
++
++  dev_class->open = test_rollback_late_cancel_open;
++  dev_class->close = test_rollback_removed_close;
++
++  device = g_object_new (FPI_TYPE_DEVICE_FAKE, NULL);
++
++  fake_dev = FPI_DEVICE_FAKE (device);
++  fake_dev->ext_cancellable = cancellable;
++
++  g_signal_connect (
++    device,
++    "removed",
++    G_CALLBACK (test_rollback_removed_cb),
++    NULL);
++
++  g_assert_false (fp_device_open_sync (
++    device, cancellable, &error));
++
++  g_assert_error (error,
++                  G_IO_ERROR,
++                  G_IO_ERROR_CANCELLED);
++
++  g_assert_true (rollback_close_completed);
++  g_assert_false (fp_device_is_open (device));
++
++  while (g_main_context_iteration (NULL, FALSE))
++    continue;
++
++  g_assert_cmpuint (rollback_removed_count, ==, 1);
++
++  g_assert_cmpuint (fpi_device_get_current_action (device),
++                    ==, FPI_DEVICE_ACTION_NONE);
++
++  fake_dev->ext_cancellable = NULL;
++
++  dev_class->open = default_fake_dev_class.open;
++  dev_class->close = default_fake_dev_class.close;
++
++  g_clear_error (&error);
++
++  g_assert_false (fp_device_open_sync (
++    device, NULL, &error));
++
++  g_assert_error (error,
++                  FP_DEVICE_ERROR,
++                  FP_DEVICE_ERROR_REMOVED);
++
++  g_assert_false (fp_device_is_open (device));
++
++  g_assert_cmpuint (rollback_removed_count, ==, 1);
+ }
+ 
+ static void
+@@ -3465,6 +4109,10 @@ main (int argc, char *argv[])
+   g_test_add_func ("/driver/identify/suspend_succeeds", test_driver_identify_suspend_succeeds);
+   g_test_add_func ("/driver/identify/suspend_busy_error", test_driver_identify_suspend_busy_error);
+   g_test_add_func ("/driver/identify/suspend_while_idle", test_driver_identify_suspend_while_idle);
++  g_test_add_func ("/driver/resume/idle_enabled", test_driver_idle_resume_enabled);
++  g_test_add_func ("/driver/resume/idle_closed", test_driver_idle_resume_closed);
++  g_test_add_func ("/driver/resume/idle_no_callback", test_driver_idle_resume_no_callback);
++
+ 
+   g_test_add_func ("/driver/identify/warmup_cooldown", test_driver_identify_warmup_cooldown);
+ 
+@@ -3489,6 +4137,12 @@ main (int argc, char *argv[])
+   g_test_add_func ("/driver/get_cancellable/open", test_driver_action_get_cancellable_open);
+   g_test_add_func ("/driver/get_cancellable/open/internal", test_driver_action_get_cancellable_open_internal);
+   g_test_add_func ("/driver/action_is_cancelled/open", test_driver_action_is_cancelled_open);
++  g_test_add_func ("/driver/open/async_rollback", test_driver_open_async_rollback);
++  g_test_add_func ("/driver/open/committed_cancel", test_driver_open_committed_cancel);
++  g_test_add_func ("/driver/open/rollback_error", test_driver_open_rollback_error);
++  g_test_add_func ("/driver/open/rollback_suspend", test_driver_open_rollback_suspend);
++  g_test_add_func ("/driver/open/rollback_removed", test_driver_open_rollback_removed);
++  g_test_add_func ("/driver/open/normal_suspend", test_driver_open_normal_suspend);
+   g_test_add_func ("/driver/action_is_cancelled/open/internal", test_driver_action_internally_cancelled_open);
+   g_test_add_func ("/driver/action_is_cancelled/error", test_driver_action_is_cancelled_error);
+   g_test_add_func ("/driver/complete_action/all/error", test_driver_complete_actions_errors);

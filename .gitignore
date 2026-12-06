@@ -1,0 +1,45 @@
+# Upstream checkout and generated build artifacts
+/libfprint/
+/build/
+/dist/
+/release/
+/release-candidate/
+
+# Private development material
+/blobs/
+/probes/
+/backup*/
+/AGENTS.md
+
+# Proprietary binaries and archives
+*.dll
+*.DLL
+*.exe
+*.sys
+*.cat
+*.zip
+*.tar.gz
+*.so
+*.so.*
+*.o
+*.a
+
+# Biometric material and diagnostic captures
+*.pgm
+*.raw
+*.bin
+*.pcap
+*.pcapng
+*.log
+*.dump
+*.core
+
+# Private credentials
+.env
+*.pem
+*.key
+
+# Temporary editor files
+*~
+*.swp
+__pycache__/

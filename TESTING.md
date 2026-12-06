@@ -1,0 +1,410 @@
+# FT105 Testing and Validation
+
+Validation completed on December 6, 2026.
+
+This document distinguishes automated regression tests,
+simulated failure scenarios and physical hardware tests.
+
+## 1. Release identification
+
+Upstream libfprint version: 1.94.10
+
+Upstream commit:
+
+    0c97a47d8ef405cd577b87058c1e89cae9d242e7
+
+Final release SHA256 checksums:
+
+    cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0  libfprint-2.so.2.0.0
+    b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9  ma_engine_worker
+
+Installer SHA256:
+
+    dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0
+
+Final consolidated patch SHA256:
+
+    2aef9810c40b860826fe5930070a535051f13ec167e0f6151ee99419c22c507d
+
+The final build was deployed and physically smoke-tested on
+Primary computer on December 6, 2026.
+
+Earlier release binaries were physically tested on both
+computers. Their results are retained in this document but
+are not attributed to the final binary revision.
+
+Earlier single-engine release SHA256:
+
+    774f3637994948799f90408514ab57a2a4b1b6ccf2bbe303bdeddf99a1a9821a  libfprint-2.so.2.0.0
+    ec07c4ea07ce362efd91f6ba5ab34b3523bb5ad9b78579c8df8d07eee968828f  ma_engine_worker
+
+## 2. Test environments
+
+| Property | Primary computer | Secondary computer |
+|----------|------------------|--------------------|
+| Host | Primary computer | Secondary computer |
+| Distribution | Linux Mint 22.3 | Linux Mint 22.3 |
+| Architecture | x86_64 | x86_64 |
+| Desktop | Cinnamon | Cinnamon |
+| Fingerprint reader | Microarray FT105 | Microarray FT105 |
+| USB ID | 3274:8002 | 3274:8002 |
+
+The secondary computer uses a Gigabyte GA-945GCM-S2L
+motherboard and an Intel Core 2 Duo processor.
+
+The same physical fingerprint reader was moved between
+the two computers.
+
+Simultaneous operation of multiple physical FT105 readers
+has not been tested.
+
+## 3. Libfprint regression tests
+
+### Extended development build
+
+- Individual C test cases: 175/175 passed.
+- Extended Meson test suite: 123/124 passed.
+- USB hardware database validation: passed.
+- Offline AppStream metadata validation: passed.
+
+The remaining extended suite failure was caused by an
+unavailable external URL during online AppStream validation.
+Offline metadata validation completed successfully.
+
+### Release build
+
+| Test group | Result |
+|------------|--------|
+| Driver regression tests | 26/26 PASS |
+| Unit test programs | 3/3 PASS |
+| USB hardware database test | PASS |
+| Offline AppStream validation | PASS |
+
+These results do not constitute physical testing of every
+other fingerprint reader supported by libfprint.
+
+## 4. Portable build validation
+
+The portable build successfully verified:
+
+- Pinned upstream revision.
+- Application of the consolidated project patch.
+- Compilation of the isolated worker.
+- OpenSSL 3 header and runtime compatibility.
+- Compilation of libfprint with default drivers and FT105.
+- Driver and unit regression tests.
+- Dynamic library dependencies.
+- Candidate SHA256 manifest.
+
+The final build script also contains explicit checks for
+regression coverage, USB hardware database generation and
+offline AppStream validation.
+
+The final revised build script completed successfully
+from start to finish on December 6, 2026.
+
+Final build results:
+
+- Driver and unit regression tests: 29/29 PASS.
+- USB autosuspend hardware database validation: PASS.
+- Offline AppStream validation: PASS (two informational notices).
+- Worker and library dependency validation: PASS.
+- Candidate SHA256 manifest: PASS.
+
+## 5. Installer regression tests
+
+The installer was tested incrementally throughout
+development.
+
+Covered areas include:
+
+- Configuration conflict detection.
+- Installation ownership and permission validation.
+- Installation manifest generation and verification.
+- Management locking.
+- Enable and disable transactions.
+- Binary update transactions.
+- Rollback mechanisms.
+- Uninstallation.
+- Runtime directory cleanup.
+- Fingerprint purge argument validation.
+- Interactive purge confirmation.
+- Fingerprint storage validation.
+- Mount point safety checks.
+- Offline fingerprint removal.
+- Partial failure handling.
+- Preservation of unrelated fingerprint files.
+
+A cumulative total of 177 installer checks passed during
+development.
+
+This is a historical cumulative count, not the result of
+one complete execution of every test against the final
+installer revision.
+
+Additional dual-engine development checks:
+
+| Test group | Result |
+|------------|--------|
+| FLS compatibility functions | 14/14 PASS |
+| Engine downloader and importer | 26/26 PASS |
+| Installer engine validation | 11/11 PASS |
+| Runtime directory cleanup | 7/7 PASS |
+| Configuration transactions | 11/11 PASS |
+| Update transactions | 15/15 PASS |
+
+The configuration and update transaction suites were rerun
+against the final installer: 26/26 PASS.
+
+Failure injection and rollback scenarios include simulated
+operations. They must not be interpreted as physical tests
+of every possible production failure.
+
+## 6. PAM test script
+
+The isolated PAM test environment was physically validated
+using the release candidate.
+
+Validated operations:
+
+- Temporary isolated fprintd storage.
+- Enrollment of 15 fingerprint samples.
+- Positive fingerprint authentication.
+- Negative fingerprint authentication.
+- Cleanup of temporary services and files.
+- Restoration of the original production environment.
+
+The English-only revision was subsequently validated
+with synthetic input events.
+
+| Display scenario | Result |
+|------------------|--------|
+| Enrollment progress | PASS |
+| Enrollment retry events | PASS |
+| Premature enrollment completion | PASS |
+| Excessive enrollment stage count | PASS |
+| Positive PAM display | PASS |
+| Negative PAM display | PASS |
+| Verification timeout | PASS |
+| Output without trailing newline | PASS |
+
+Each scenario was tested under both C and Czech locale
+settings.
+
+Result: 16/16 PASS.
+
+Output, ANSI color sequences, return codes and generated
+synthetic logs matched the original English implementation.
+
+The language change did not modify the release binaries
+or the installer.
+
+These display tests do not represent new biometric tests.
+
+A subsequent physical isolated PAM test used engine 16.4.29.7.
+Enrollment completed with 15 samples, the correct finger was
+accepted, the incorrect finger was rejected, and temporary
+environment cleanup completed successfully.
+
+This test used the pre-final dual-engine candidate.
+
+## 7. Physical hardware validation
+
+| Test | Result |
+|------|--------|
+| Clean installation | PASS |
+| Enrollment with 15 samples | PASS |
+| Correct fingerprint verification | PASS |
+| Unregistered fingerprint rejection | PASS |
+| Identification | PASS |
+| PAM authentication | PASS |
+| Cinnamon fingerprint unlocking | PASS |
+| Password fallback | PASS |
+| USB hotplug and recovery | PASS |
+| System restart | PASS |
+| Driver disable and enable | PASS |
+| Binary update | PASS |
+| Fingerprint preservation during update | PASS |
+| Uninstallation preserving fingerprints | PASS |
+| Cancelled fingerprint purge | PASS |
+| Confirmed fingerprint purge | PASS |
+| Clean reinstallation after purge | PASS |
+| Final uninstallation and cleanup | PASS |
+
+Normal fingerprint rejection may occur even when the
+correct finger is presented.
+
+A rejected sample is not automatically evidence of a USB
+communication or driver failure.
+
+## 8. Power management
+
+| Sleep mode | Primary computer | Secondary computer |
+|------------|---------|---------|
+| Suspend-to-idle (s2idle) | Not tested | PASS |
+| Standby (S1) | Not tested | Not tested |
+| Suspend-to-RAM (S3) | PASS | Unsupported |
+| Hibernation (S4) | PASS | PASS |
+
+Physical validation included fingerprint authentication
+after resume and unlocking the Cinnamon desktop.
+
+The secondary computer completed two suspend-to-idle
+cycles and two hibernation cycles with FT105 connected.
+
+The final cycle of each mode included successful
+fingerprint-based desktop unlocking.
+
+Both the earlier single-engine release and the pre-final
+dual-engine candidate were validated on Primary computer using native
+S3 and S4.
+
+The kernel journal confirmed ACPI S3 and ACPI S4 on December
+6, 2026. Desktop unlocking and subsequent verification
+succeeded in both modes.
+
+After S4, USB and fprintd device identifiers changed.
+The driver recovered and authentication remained functional.
+
+The final recompiled binaries subsequently passed a physical
+production smoke test. Dedicated S3 and S4 tests have not
+yet been repeated with those exact final binaries.
+
+No failed FT105 services were observed during the final
+system checks.
+
+USB runtime autosuspend is intentionally excluded from
+the generated FT105 hardware database configuration.
+
+## 9. Final production deployment
+
+The development installation on Primary computer was migrated to
+the standard managed installation format.
+
+Validated operations:
+
+- Recovery backup creation.
+- Installation manifest generation.
+- Configuration conflict detection.
+- Standard installer update transaction.
+- Candidate binary verification.
+- Fingerprint preservation.
+- Final installation integrity verification.
+
+Four previously enrolled fingerprints were successfully
+authenticated after migration and update:
+
+- Right index finger.
+- Right middle finger.
+- Right ring finger.
+- Right little finger.
+
+An unenrolled finger was rejected.
+
+Password fallback remained functional.
+
+Earlier release authentication result: 6/6 PASS.
+
+The dual-engine candidate was subsequently installed with
+engine 16.4.29.7 using normal uninstallation and reinstallation
+without purging the enrolled fingerprints.
+
+All four existing fingerprints remained usable, an unenrolled
+finger was rejected, and password fallback succeeded.
+
+Dual-engine candidate authentication result: 6/6 PASS.
+
+The final recompiled release was then installed using the
+standard update transaction.
+
+The installed engine and all existing biometric templates
+remained byte-for-byte unchanged.
+
+Final production smoke test:
+
+| Operation | Result |
+|-----------|--------|
+| Correct fingerprint verification | PASS |
+| Incorrect fingerprint rejection | PASS |
+| PAM authentication without password | PASS |
+
+Final production smoke test: 3/3 PASS.
+
+## 10. Secondary computer cleanup
+
+After physical testing, the FT105 installation and enrolled
+FT105 fingerprints were removed from the secondary computer.
+
+The original PAM configuration was restored.
+
+All five common PAM configuration files matched their
+original backup byte for byte.
+
+Temporary passwordless sudo configuration and temporary
+FT105 installation files were removed.
+
+The separately configured swap file, hibernation support,
+screen locking and SSH access were retained.
+
+## 11. Test evidence
+
+Development and validation logs are retained privately.
+
+Sensitive biometric test material, proprietary components
+and private development logs are not included in this
+source distribution.
+
+The reported results distinguish automated tests,
+simulated failures and physical hardware validation.
+
+## 12. Dual-engine compatibility
+
+Both supported engine versions completed lifecycle tests
+and enrollment with 15 samples.
+
+The final worker was tested with enrollment templates
+generated by each engine and verified by both engines.
+
+| Enrollment engine | 17.26.33.81 verification | 16.4.29.7 verification |
+|-------------------|--------------------------|-------------------------|
+| 17.26.33.81 | 10/10 PASS | 10/10 PASS |
+| 16.4.29.7 | 10/10 PASS | 10/10 PASS |
+
+Each combination included five positive and five negative
+verification samples.
+
+Final results:
+
+- Engine lifecycle: 2/2 PASS.
+- Enrollment samples: 30/30 PASS.
+- Compatibility combinations: 4/4 PASS.
+- Biometric verification: 40/40 PASS.
+
+The final worker ran inside a restricted Bubblewrap
+environment during these tests.
+
+Biometric templates generated for the matrix remained in
+process memory. No biometric payloads were printed.
+
+The results demonstrate compatibility for the tested samples.
+They are not statistical estimates of biometric accuracy.
+
+## 13. Validation limitations
+
+The completed testing does not establish:
+
+- Statistical false acceptance rates.
+- Statistical false rejection rates.
+- Resistance to fingerprint spoofing.
+- Independent security certification.
+- Compatibility with every Linux distribution.
+- Compatibility with every hardware configuration.
+- Correct operation with multiple physical FT105 readers.
+- Physical compatibility with every other libfprint driver.
+- Successful recovery from every possible system failure.
+- Compatibility with future libfprint or fprintd versions.
+
+Further development must preserve the tested release
+baseline and distinguish simulated tests from physical
+biometric validation.
+
