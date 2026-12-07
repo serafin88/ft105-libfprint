@@ -4,7 +4,7 @@
   "release": "1.0.0",
   "created_utc": "2026-12-07T20:18:03.888406+00:00",
   "scope": "Maintainer validation evidence summary",
-  "public_source_revision": null,
+  "public_source_revision": "10243c066ce98f9b8e11be083776e197fb141b7d",
   "original_audited_revision": "635118eaded41085b4453e3e440b73167f573d3e",
   "upstream": {
     "version": "1.94.10",
@@ -23,7 +23,10 @@
       "unprivileged_cases": 110,
       "isolated_ownership_cases": 47,
       "historical_cumulative_checks": 177,
-      "report_sha256": "66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae"
+      "report_sha256": "66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae",
+      "public_report": "evidence/installer-fixtures.json",
+      "public_report_sha256": "66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae",
+      "publication_format": "original"
     },
     "synthetic_image": {
       "status": "PASS",
@@ -33,13 +36,19 @@
         "-O0": 27,
         "-O2": 27
       },
-      "report_sha256": "0965d8a7861a749a1d711f55bbab7c0dfb4991a9188e0c1444b63557edd69918"
+      "report_sha256": "0965d8a7861a749a1d711f55bbab7c0dfb4991a9188e0c1444b63557edd69918",
+      "public_report": "evidence/synthetic-image.json",
+      "public_report_sha256": "0965d8a7861a749a1d711f55bbab7c0dfb4991a9188e0c1444b63557edd69918",
+      "publication_format": "original"
     },
     "final_build_regression": {
       "status": "PASS",
       "passed": 29,
       "total": 29,
-      "report_sha256": "044dea2ce96c66dc2427332b5178ab99bd0ec06cf80e8e7427f2b3053ad7506f"
+      "report_sha256": "044dea2ce96c66dc2427332b5178ab99bd0ec06cf80e8e7427f2b3053ad7506f",
+      "public_report": "evidence/meson-regression.json",
+      "public_report_sha256": "e604044d30ab8e6cefbe0cb4b8330ae95a5e4d79e44f9e5eb59f6c2458563ec1",
+      "publication_format": "sanitized"
     }
   },
   "physical_validation": {
@@ -130,7 +139,7 @@
   },
   "audit_resolution": {
     "documentation": "AUDIT_RESOLUTION.md",
-    "documentation_sha256": "97337faeb6a8298d7e2ce096a4838302be235e91378cb1ba97376827b6897f97"
+    "documentation_sha256": "2901ebc2fa3ee9db237beb495446cc5533ff563017413ef7aeff103b06885f53"
   },
   "limitations": [
     "Not an independent technical or security acceptance",
@@ -141,7 +150,20 @@
     "No demonstrated binary reproducibility",
     "No independent clean-system dependency validation",
     "Historical validation categories remain separate",
-    "Not a complete machine-generated physical test transcript",
-    "Public documentation revision not yet assigned"
-  ]
+    "Not a complete machine-generated physical test transcript"
+  ],
+  "public_source_revision_role": "Published evidence baseline audited on December 7, 2026; recorded retrospectively in a subsequent documentation update.",
+  "validation_provenance": "Historical maintainer validation results. Revision binding does not represent newly executed tests or independent runtime verification.",
+  "public_evidence": {
+    "documentation": "evidence/README.md",
+    "documentation_sha256": "742e78a938f54ce967113af17b2e2892a1abc08bad3c95eb229419ca2ea37e77",
+    "manifest": "evidence/SHA256SUMS",
+    "manifest_sha256": "5ae68a174b6014b86d768e658632ee296c12e984fec6736201434938b24fae88",
+    "reports": 3,
+    "original_reports": 2,
+    "sanitized_reports": 1,
+    "tests_rerun": false,
+    "raw_diagnostic_logs_published": false,
+    "installer_input_run_reports_published": false
+  }
 }

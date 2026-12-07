@@ -21,6 +21,7 @@ Before proposing significant changes, consult:
 | Document | Purpose |
 |----------|---------|
 | README.md | Installation, building and operation |
+| BUILD_ENVIRONMENT.md | Build environment, dependencies and reproducibility |
 | ARCHITECTURE.md | Production architecture and source inventory |
 | PROTOCOL.md | USB protocol and image processing |
 | ENGINE.md | Windows engine integration |
@@ -31,6 +32,7 @@ Before proposing significant changes, consult:
 | IPC_AND_REBASE.md | IPC compatibility and upstream rebase policy |
 | AUDIT_RESOLUTION.md | Independent audit findings and resolution status |
 | VALIDATION_SUMMARY.json | Machine-readable validation evidence summary |
+| evidence/README.md | Public validation reports and provenance |
 | TROUBLESHOOTING.md | Diagnostics and recovery |
 | THIRD_PARTY.md | Provenance and licensing |
 | CHANGELOG.md | Release history |
@@ -45,6 +47,13 @@ Report and resolve inconsistencies explicitly.
 ## 3. Development principles
 
 - Preserve the validated production baseline.
+- Use the active context-based sensor and capture interfaces.
+- Do not use historical declarations in ma_sensor.h or
+  ma_capture.h as production APIs.
+- Preserve ma_sensor_validate_calibration and actively
+  used constants and result values in both headers.
+- See ARCHITECTURE.md, Active and historical sensor/capture
+  interfaces, before modifying these headers.
 - Inspect actual source code before editing.
 - Identify the failing subsystem before changing it.
 - Prefer small, reviewable and justified changes.

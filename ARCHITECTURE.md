@@ -437,3 +437,129 @@ template formats and worker interfaces.
 Do not assume that FT9201 or another Microarray
 device is compatible with FT105 implementation
 details.
+
+
+## Active and historical sensor/capture interfaces
+
+The validated v1.0.0 source baseline retains several
+historical function declarations in ma_sensor.h and
+ma_capture.h.
+
+Their presence does not indicate that these interfaces
+are implemented or supported by the production driver.
+
+### Active production interface
+
+The production driver uses per-device contexts:
+
+- MaSensorContext
+- MaCaptureContext
+
+The active context interface is declared in ma_context.h
+and implemented in ma_context.c.
+
+USB operations and asynchronous device lifecycle
+management are implemented in ft105.c.
+
+The following non-context function remains active:
+
+    ma_sensor_validate_calibration()
+
+It is declared in ma_sensor.h, implemented in
+ma_context.c and used by both ft105.c and ma_context.c.
+
+Do not remove or classify this function as obsolete.
+
+### Historical sensor declarations
+
+The following declarations in ma_sensor.h have no
+corresponding implementation or call reference in the
+reviewed public production source inventory:
+
+- ma_sensor_open
+- ma_sensor_close
+- ma_sensor_reset
+- ma_sensor_chip_id
+- ma_sensor_read_calibration
+- ma_sensor_configure
+- ma_sensor_capture
+
+### Historical capture declarations
+
+The following declarations in ma_capture.h have no
+corresponding implementation or call reference in the
+reviewed public production source inventory:
+
+- ma_capture_open
+- ma_capture_close
+- ma_capture_wait_finger
+- ma_capture_get_image
+- ma_capture_feed_frame
+- ma_capture_process_current
+- ma_capture_is_ready
+- ma_capture_invalidate
+- ma_capture_commit_open
+
+New production code must use the active context-based
+interfaces rather than these historical declarations.
+
+### Active header contents
+
+Both headers remain necessary.
+
+ma_sensor.h provides actively used constants:
+
+- MA_CALIBRATION_SIZE
+- MA_RAW_FRAME_SIZE
+
+It also declares the active calibration validator.
+
+ma_capture.h provides actively used result constants:
+
+- MA_CAPTURE_ERROR
+- MA_CAPTURE_OK
+- MA_CAPTURE_BAD_IMAGE
+
+No direct production references were found for
+MA_USB_VENDOR, MA_USB_PRODUCT, MA_CAPTURE_TIMEOUT
+or the MaCaptureResult typedef in the reviewed inventory.
+
+### Verification evidence
+
+Reviewed on December 7, 2026 against public commit:
+
+    10243c066ce98f9b8e11be083776e197fb141b7d
+
+The review included:
+
+- Public source and patch symbol references.
+- Header inclusion references.
+- Build source inventory.
+- Constant and type references.
+- Symbol inspection of the existing final release
+  library and matching worker using nm.
+
+The final libfprint library contains eleven active
+context functions and ma_sensor_validate_calibration.
+
+None of the sixteen historical function names were
+found in the inspected final release symbols.
+
+No new compilation or runtime test was performed
+for this documentation review.
+
+### Maintenance policy
+
+The historical declarations are deliberately retained
+in this documentation-only revision to preserve the
+validated v1.0.0 source baseline.
+
+Their removal is deferred to a separate, reviewed
+source cleanup change with build and regression
+validation.
+
+Do not remove either header wholesale.
+
+This addresses the interface ambiguity identified
+as F-03 in the second independent handover audit.
+Physical source cleanup remains deferred.

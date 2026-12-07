@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic ma_image API only",
+  "timestamp_utc": "2026-12-07T20:10:21.843828+00:00",
+  "source_sha256": {
+    "src/ma_image.c": "df6ed437048150d2edd84a915c8ce734210f611089c6e4e6929382be7c2e0df3",
+    "src/ma_image.h": "5e2620c0303739e5dd6d06329f47f05e2a9438ecbd0e421611130c2e001acff2",
+    "src/ma_sensor.h": "7a03bedd4087338a895bc1aa195f77a21c8377e8788e237be1edfcd050da2860"
+  },
+  "test_sha256": "a7bd8de90961d247ffcd8692986aae13b72ebb17f45f13ebe95eca2254ccee1d",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "profiles": [
+    {
+      "optimization": "-O0",
+      "cases": [
+        {
+          "name": "raw-all-pixels",
+          "status": "PASS"
+        },
+        {
+          "name": "raw-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-all-pixels",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-chip-marker",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-0-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2013-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-7744-64-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-7744-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-76-11",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-53--12",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-0",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-300",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-4095",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-region",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture-mask-discriminates",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture-nonuniform",
+          "status": "PASS"
+        },
+        {
+          "name": "process-uniform",
+          "status": "PASS"
+        },
+        {
+          "name": "process-stripes",
+          "status": "PASS"
+        },
+        {
+          "name": "process-signed-wrap",
+          "status": "PASS"
+        },
+        {
+          "name": "process-saturation",
+          "status": "PASS"
+        },
+        {
+          "name": "process-mask-boundary",
+          "status": "PASS"
+        },
+        {
+          "name": "process-mask-offset-sensitive",
+          "status": "PASS"
+        },
+        {
+          "name": "process-invalid-arguments",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "optimization": "-O2",
+      "cases": [
+        {
+          "name": "raw-all-pixels",
+          "status": "PASS"
+        },
+        {
+          "name": "raw-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-all-pixels",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "reference-chip-marker",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-0-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2013-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-7744-64-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-7744-65-0",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-76-11",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-2014-53--12",
+          "status": "PASS"
+        },
+        {
+          "name": "detect-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-0",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-300",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-uniform-4095",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-region",
+          "status": "PASS"
+        },
+        {
+          "name": "metric-invalid-arguments",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture-mask-discriminates",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture-nonuniform",
+          "status": "PASS"
+        },
+        {
+          "name": "process-uniform",
+          "status": "PASS"
+        },
+        {
+          "name": "process-stripes",
+          "status": "PASS"
+        },
+        {
+          "name": "process-signed-wrap",
+          "status": "PASS"
+        },
+        {
+          "name": "process-saturation",
+          "status": "PASS"
+        },
+        {
+          "name": "process-mask-boundary",
+          "status": "PASS"
+        },
+        {
+          "name": "process-mask-offset-sensitive",
+          "status": "PASS"
+        },
+        {
+          "name": "process-invalid-arguments",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "source_unchanged": true,
+  "passed": 54,
+  "total": 54,
+  "status": "PASS"
+}

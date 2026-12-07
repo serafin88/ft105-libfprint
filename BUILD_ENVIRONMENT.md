@@ -429,12 +429,24 @@ Original public source commit:
 
     bc371a0
 
-Audited documentation revision:
+First audited documentation revision:
 
     635118eaded41085b4453e3e440b73167f573d3e
 
-The production source files are identical between
-these two revisions.
+Second audited documentation and validation baseline:
+
+    10243c066ce98f9b8e11be083776e197fb141b7d
+
+The production source files are identical across
+these three public revisions.
+
+The second audited revision adds documentation
+and validation tools without changing the validated
+v1.0.0 production implementation.
+
+The environment inventory describes historical
+build and validation environments. It does not
+establish an independently reproduced clean build.
 
 Verify the source distribution:
 

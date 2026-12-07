@@ -10,6 +10,8 @@
 /probes/
 /backup*/
 /AGENTS.local.md
+/HANDOVER.md
+/audits/
 
 # Proprietary binaries and archives
 *.dll

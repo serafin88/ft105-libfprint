@@ -66,6 +66,23 @@ Validation evidence is maintained in TESTING.md.
 - Matched the final production binaries to the preserved
   build artifacts and their 29/29 regression results.
 
+### Second independent handover audit
+
+- Bound historical validation evidence to its
+  published source revision.
+- Completed build environment documentation references.
+- Clarified active and historical sensor/capture APIs.
+- Published original installer and synthetic image
+  reports and a sanitized Meson regression report.
+- Added a public evidence integrity manifest.
+- Recorded the resolution status of all twelve
+  second-audit findings.
+- Planned isolated multi-distribution build validation.
+- Deferred historical declaration cleanup until
+  standalone FT9201 development is completed.
+- Preserved the validated FT105 production baseline.
+- Recorded remaining security and engineering priorities.
+
 ### Release impact
 
 The changes listed in this section concern documentation,

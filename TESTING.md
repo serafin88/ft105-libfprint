@@ -538,3 +538,40 @@ resolution status and remaining limitations.
 See [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json)
 for the consolidated machine-readable validation
 summary, source hashes and release artifact identity.
+
+## Public validation report archive
+
+The [public evidence directory](evidence/README.md)
+contains the following historical validation reports:
+
+- [Installer fixtures](evidence/installer-fixtures.json):
+  157/157 checks across ten suites.
+- [Synthetic image regression](evidence/synthetic-image.json):
+  54/54 checks across two compiler optimization profiles.
+- [Meson regression](evidence/meson-regression.json):
+  29/29 test programs.
+
+The installer and synthetic image reports are original,
+byte-identical validation reports.
+
+The Meson report is a sanitized derivative of the
+original JSON Lines report. Environment variables,
+command lines, timestamps and diagnostic output
+are excluded from the public version.
+
+Verify the published evidence from the project root:
+
+    (cd evidence && sha256sum --strict -c SHA256SUMS)
+
+See [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json)
+for the source revision, original report hashes,
+public report hashes and validated artifact identities.
+
+The reports were published retrospectively.
+No validation tests were rerun for their publication.
+
+These records remain maintainer validation evidence,
+not independent runtime verification.
+
+Raw diagnostic logs and original installer input-run
+reports remain private.

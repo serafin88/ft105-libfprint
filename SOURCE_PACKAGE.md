@@ -26,7 +26,14 @@ Expected commit:
 
 ## Build and install
 
-Follow the build requirements in README.md.
+Follow the build requirements in [README.md](README.md).
+
+See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md)
+for dependency versions, environment requirements
+and the [clean build procedure](BUILD_ENVIRONMENT.md#12-clean-build-procedure).
+
+The documented clean build procedure has not yet
+been independently validated on a clean system.
 
 Build as a regular user:
 

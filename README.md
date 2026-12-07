@@ -350,6 +350,7 @@ original development conversations.
 | Document | Purpose |
 |----------|---------|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Production architecture and source inventory |
+| [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) | Build environment, dependencies and reproducibility |
 | [PROTOCOL.md](PROTOCOL.md) | USB protocol, calibration and image processing |
 | [ENGINE.md](ENGINE.md) | Windows engine integration and compatibility layer |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Engineering history and design decisions |
@@ -361,6 +362,7 @@ original development conversations.
 | [IPC_AND_REBASE.md](IPC_AND_REBASE.md) | IPC compatibility and upstream rebase policy |
 | [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md) | Independent audit findings and resolution status |
 | [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json) | Machine-readable validation evidence summary |
+| [evidence/README.md](evidence/README.md) | Public validation reports and integrity manifest |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Source provenance and licensing |
 | [AGENTS.md](AGENTS.md) | Maintainer and AI agent instructions |
 

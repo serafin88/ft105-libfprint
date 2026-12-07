@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "report_type": "sanitized_meson_regression",
+  "public_source_revision": "10243c066ce98f9b8e11be083776e197fb141b7d",
+  "upstream": {
+    "version": "1.94.10",
+    "commit": "0c97a47d8ef405cd577b87058c1e89cae9d242e7"
+  },
+  "release_artifacts": {
+    "libfprint-2.so.2.0.0": "cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0",
+    "ma_engine_worker": "b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9"
+  },
+  "original_report_sha256": "044dea2ce96c66dc2427332b5178ab99bd0ec06cf80e8e7427f2b3053ad7506f",
+  "original_format": "JSON Lines",
+  "status": "PASS",
+  "passed": 29,
+  "failed": 0,
+  "total": 29,
+  "omitted_fields": [
+    "command",
+    "env",
+    "starttime",
+    "stdout",
+    "stderr"
+  ],
+  "provenance": "Historical maintainer test evidence. Sanitized from an existing report. No tests were rerun.",
+  "tests": [
+    {
+      "name": "libfprint:drivers / aes3500",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3348720073699951
+    },
+    {
+      "name": "libfprint:drivers / elanmoc",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.1901378631591797
+    },
+    {
+      "name": "libfprint:drivers / elan-cobo",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.9171202182769775
+    },
+    {
+      "name": "libfprint:drivers / elan",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.9314322471618652
+    },
+    {
+      "name": "libfprint:drivers / synaptics",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.18977904319763184
+    },
+    {
+      "name": "libfprint:drivers / upektc_img",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.2631340026855469
+    },
+    {
+      "name": "libfprint:drivers / upektc_img-tcs1s",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.2829411029815674
+    },
+    {
+      "name": "libfprint:drivers / uru4000-msv2",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3574199676513672
+    },
+    {
+      "name": "libfprint:drivers / uru4000-4500",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.31169772148132324
+    },
+    {
+      "name": "libfprint:drivers / aes2501",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 1.7458055019378662
+    },
+    {
+      "name": "libfprint:drivers / vfs0050",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.48132991790771484
+    },
+    {
+      "name": "libfprint:drivers / vfs5011",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3050873279571533
+    },
+    {
+      "name": "libfprint:drivers / goodixmoc",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.22350096702575684
+    },
+    {
+      "name": "libfprint:drivers / nb1010",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.33272600173950195
+    },
+    {
+      "name": "libfprint:drivers / vfs301",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.9214737415313721
+    },
+    {
+      "name": "libfprint:drivers / egismoc",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.2865750789642334
+    },
+    {
+      "name": "libfprint:drivers / egismoc-05a1",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3026714324951172
+    },
+    {
+      "name": "libfprint:drivers / egismoc-0586",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3299691677093506
+    },
+    {
+      "name": "libfprint:drivers / egis0570",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.9718482494354248
+    },
+    {
+      "name": "libfprint:drivers / fpcmoc",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.17768168449401855
+    },
+    {
+      "name": "libfprint:drivers / egismoc-0587",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.3130452632904053
+    },
+    {
+      "name": "libfprint:drivers / realtek",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.17459774017333984
+    },
+    {
+      "name": "libfprint:drivers / realtek-5816",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.17816781997680664
+    },
+    {
+      "name": "libfprint:drivers / vfs7552",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 2.099886894226074
+    },
+    {
+      "name": "libfprint:drivers / elanspi",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 3.924063205718994
+    },
+    {
+      "name": "libfprint:unit-tests / fpi-assembling",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 0.23325181007385254
+    },
+    {
+      "name": "libfprint:unit-tests / fpi-ssm",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 1.0412747859954834
+    },
+    {
+      "name": "libfprint:drivers / focaltech_moc",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 2.119086265563965
+    },
+    {
+      "name": "libfprint:unit-tests / fpi-device",
+      "result": "OK",
+      "returncode": 0,
+      "duration_seconds": 7.925635099411011
+    }
+  ]
+}
