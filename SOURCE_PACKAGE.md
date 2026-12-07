@@ -1,6 +1,7 @@
 # FT105 Source Distribution
 
-Prepared on December 6, 2026.
+Original release: December 6, 2026.
+Documentation revision: December 7, 2026.
 
 This package contains the FT105 driver source code,
 worker source code, upstream patch, build scripts,
@@ -53,5 +54,28 @@ The proprietary fingerprint engine is not included.
 Public binary redistribution requires separate review
 of the applicable dependency and linking conditions.
 
-This source archive is prepared for local review.
-Its creation does not constitute public publication.
+The source archive contains only the reviewed
+public source inventory.
+
+Archive creation and public publication are
+separate release management operations.
+
+## Maintainer documentation
+
+This documentation revision includes:
+
+- ARCHITECTURE.md
+- PROTOCOL.md
+- ENGINE.md
+- DEVELOPMENT.md
+- TROUBLESHOOTING.md
+- CHANGELOG.md
+- AGENTS.md
+
+The production driver and worker sources remain
+unchanged from the original v1.0.0 source release.
+
+See the documentation index in README.md.
+
+Private environment-specific handover notes,
+including AGENTS.local.md, are excluded.

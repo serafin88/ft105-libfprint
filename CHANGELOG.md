@@ -1,0 +1,268 @@
+# FT105 Changelog
+
+This document records significant project changes.
+
+Detailed engineering decisions and development history
+are maintained in DEVELOPMENT.md.
+
+Validation evidence is maintained in TESTING.md.
+
+## [Unreleased]
+
+### Documentation
+
+- Added ARCHITECTURE.md with a detailed production
+  architecture and canonical source inventory.
+- Added PROTOCOL.md documenting USB communication,
+  calibration and image processing.
+- Added ENGINE.md documenting proprietary engine
+  integration, PE loading and compatibility functions.
+- Added DEVELOPMENT.md preserving engineering history,
+  design decisions and maintenance requirements.
+- Added TROUBLESHOOTING.md with diagnostic procedures
+  and recovery guidance.
+- Added CHANGELOG.md to track future project revisions.
+- Established independent project maintainability
+  as a documentation completion requirement.
+
+### Maintenance
+
+- Documented the distinction between canonical
+  production sources and historical experiments.
+- Documented the requirements for preserving
+  validated biometric compatibility.
+- Identified future PE loader hardening opportunities.
+- Documented limitations of Windows API emulation.
+- Documented safe proprietary binary analysis.
+- Established requirements for future shared
+  FT105 and FT9201 infrastructure.
+
+### Release impact
+
+The changes listed in this section are documentation
+changes.
+
+They do not modify the validated v1.0.0 driver,
+matching worker, installer or proprietary engine.
+
+No new physical biometric validation is claimed.
+
+## [1.0.0] - 2026-12-06
+
+Initial public FT105 source release.
+
+### Hardware support
+
+- Added native support for Microarray FT105.
+- Supported USB identifier 3274:8002.
+- Restricted device access to USB interface 2.
+- Preserved existing HID interfaces.
+- Implemented sensor initialization.
+- Implemented calibration acquisition and validation.
+- Implemented raw image acquisition and decoding.
+- Implemented reference-based image processing.
+- Implemented stable finger placement and removal
+  detection.
+
+### Biometric operations
+
+- Added fingerprint enrollment.
+- Added verification of individual fingerprints.
+- Added identification across enrolled fingerprints.
+- Required 15 accepted enrollment samples.
+- Implemented standard fprintd template storage.
+- Validated existing fingerprint compatibility
+  across supported engine versions.
+- Integrated with PAM and Linux Mint Fingwit.
+
+### Reliability
+
+- Implemented asynchronous USB communication.
+- Implemented asynchronous biometric operations.
+- Added per-device sensor and capture contexts.
+- Added bounded USB and worker communication.
+- Added cancellation handling.
+- Added short-transfer detection.
+- Added capture context invalidation and recovery.
+- Added USB hotplug recovery.
+- Added suspend and resume handling.
+- Excluded FT105 from USB runtime autosuspend.
+
+### Engine integration
+
+- Integrated the original Microarray Windows
+  fingerprint matching engine.
+- Adapted the existing FT9201 native PE loader.
+- Implemented required Microsoft x64 ABI calls.
+- Implemented engine lifecycle management.
+- Implemented temporary storage adapter callbacks.
+- Added GS base preservation and restoration.
+- Added limited single-threaded FLS support.
+- Added real SHA1 and SHA256 hashing through
+  system OpenSSL 3.
+- Added explicit engine result validation.
+
+### Supported engine versions
+
+- 17.26.33.81: local import.
+- 16.4.29.7: manufacturer download or local import.
+
+Both supported binaries are identified by pinned
+file sizes and SHA256 checksums.
+
+### Security
+
+- Separated proprietary matching from privileged
+  fprintd execution.
+- Added an unprivileged matching worker.
+- Added restricted Unix-domain socket communication.
+- Added systemd socket activation.
+- Added worker sandboxing.
+- Added socket ownership and permission validation.
+- Added peer credential validation.
+- Prevented root execution of the matching worker.
+- Prevented privileged fallback to a user-controlled
+  local worker.
+- Distinguished valid matches, mismatches and errors.
+- Preserved password authentication fallback.
+
+### Installation management
+
+- Added compatibility checks.
+- Added service configuration conflict checks.
+- Added installation integrity manifests.
+- Added exclusive management locking.
+- Added transactional installation and updates.
+- Added enable and disable operations.
+- Added rollback mechanisms.
+- Preserved enrolled fingerprints during updates.
+- Preserved enrolled fingerprints during normal
+  uninstallation.
+- Added explicitly confirmed fingerprint purge.
+- Preserved unrelated fingerprint drivers.
+- Preserved distribution-owned libfprint binaries.
+
+### Engine acquisition
+
+- Added supported engine inventory.
+- Added manufacturer archive download.
+- Added local DLL and ZIP import.
+- Added bounded archive processing.
+- Added pinned archive and DLL integrity validation.
+- Preserved existing valid engine files.
+- Rejected unsupported or modified engines.
+
+### Libfprint core changes
+
+The release includes five general libfprint changes:
+
+- Cleanup following failed USB OPEN.
+- Rollback following cancelled OPEN.
+- Deferred suspend completion and state handling.
+- Rejection of OPEN on removed devices.
+- Optional idle-resume callback support.
+
+These changes require independent upstream review.
+
+They are not represented as accepted upstream changes.
+
+### Build and distribution
+
+- Pinned libfprint 1.94.10.
+- Added a consolidated project patch.
+- Added an explicit production source inventory.
+- Added independent clean source builds.
+- Added system OpenSSL dependency validation.
+- Added release candidate generation.
+- Added SHA256 release manifests.
+- Preserved existing releases during candidate builds.
+
+### Validation highlights
+
+- Final build regression tests: 29/29 PASS.
+- USB hardware database validation: PASS.
+- Offline AppStream validation: PASS.
+- Final installer transaction tests: 26/26 PASS.
+- Dual-engine compatibility comparisons: 40/40 PASS.
+- Final production smoke test: 3/3 PASS.
+- Physical testing performed on two computers.
+- Earlier release revisions validated with S3,
+  S4 and suspend-to-idle where supported.
+
+See TESTING.md for exact release revisions,
+test conditions and validation limitations.
+
+### Known limitations
+
+- Linux x86_64 only.
+- Requires a supported proprietary engine.
+- No comprehensive independent security audit.
+- No independently established biometric error rates.
+- No comprehensive malformed PE validation.
+- No general PE relocation support.
+- No verified simultaneous multi-reader operation.
+- Limited Windows API compatibility.
+- Runtime USB autosuspend remains disabled.
+
+### Publication
+
+- Published open-source project sources.
+- Included licensing and source provenance information.
+- Excluded proprietary Windows binaries.
+- Excluded biometric samples and private logs.
+- Preserved a separate private recovery archive.
+
+## Versioning guidelines
+
+Future releases should follow semantic versioning
+where practical.
+
+### Major version
+
+Use for incompatible public interfaces, storage
+formats or major architectural transitions.
+
+### Minor version
+
+Use for backward-compatible functionality,
+additional hardware support or significant features.
+
+### Patch version
+
+Use for backward-compatible reliability,
+security, compatibility or maintenance fixes.
+
+Documentation-only updates may be published without
+rebuilding unchanged production binaries.
+
+Document the exact source revision and binary
+checksums associated with each validated release.
+
+Do not reuse an existing release tag for modified
+source content.
+
+Do not describe a proposed or untested change
+as a validated release feature.
+
+## Maintenance rules
+
+For every significant change, record:
+
+- What changed.
+- Why it changed.
+- Compatibility implications.
+- Validation status.
+- Known remaining limitations.
+
+Use DEVELOPMENT.md for detailed engineering decisions.
+
+Use TESTING.md for test evidence.
+
+Use SECURITY.md for security implications.
+
+Update the relevant technical documentation when
+implementation behavior changes.
+
+Never include credentials, biometric data,
+proprietary binaries or sensitive private logs
+in the changelog.

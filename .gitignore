@@ -9,7 +9,7 @@
 /blobs/
 /probes/
 /backup*/
-/AGENTS.md
+/AGENTS.local.md
 
 # Proprietary binaries and archives
 *.dll

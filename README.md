@@ -340,6 +340,33 @@ captures or other sensitive authentication data.
 - The current portable build is based on a pinned libfprint
   release and requires validation when rebased.
 
+## Documentation index
+
+The project documentation is intended to support
+independent maintenance without access to the
+original development conversations.
+
+| Document | Purpose |
+|----------|---------|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Production architecture and source inventory |
+| [PROTOCOL.md](PROTOCOL.md) | USB protocol, calibration and image processing |
+| [ENGINE.md](ENGINE.md) | Windows engine integration and compatibility layer |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Engineering history and design decisions |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Diagnostics and recovery procedures |
+| [CHANGELOG.md](CHANGELOG.md) | Release history and significant changes |
+| [SECURITY.md](SECURITY.md) | Security architecture and limitations |
+| [TESTING.md](TESTING.md) | Automated and physical validation evidence |
+| [THIRD_PARTY.md](THIRD_PARTY.md) | Source provenance and licensing |
+| [AGENTS.md](AGENTS.md) | Maintainer and AI agent instructions |
+
+New maintainers should begin with ARCHITECTURE.md
+and DEVELOPMENT.md before making significant changes.
+
+The production source code remains authoritative.
+
+Documentation updates must distinguish confirmed
+behavior, experimental results and unresolved questions.
+
 ## License
 
 See LICENSE and the applicable upstream license notices.
