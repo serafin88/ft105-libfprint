@@ -741,7 +741,9 @@ Potential future improvements include:
 - Review of partial loader initialization failures.
 - Improved compatibility API validation.
 - Review of sensitive-memory cleanup.
-- IPC protocol versioning.
+- IPC protocol versioning. See
+  [IPC_AND_REBASE.md](IPC_AND_REBASE.md) for the proposed
+  versioning and upstream rebase policy.
 - Additional malformed-input regression tests.
 - Simultaneous multi-device hardware validation.
 - Independent security review.

@@ -503,10 +503,12 @@ Verify a selected registered finger:
 
     fprintd-verify -f right-index-finger
 
-For identification testing, invoke verification
-without selecting a particular finger:
+For identification testing, explicitly select any finger:
 
-    fprintd-verify
+    fprintd-verify -f any
+
+With fprintd 1.94.3, omitting -f may select a specific
+enrolled finger instead of requesting identification.
 
 Test both an enrolled finger and a finger that
 is not enrolled.

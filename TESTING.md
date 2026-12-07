@@ -1,6 +1,10 @@
 # FT105 Testing and Validation
 
-Validation completed on December 6, 2026.
+Historical validation completed on December 6, 2026.
+
+Additional final-build physical validation was completed
+on December 7, 2026. See
+[PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md).
 
 This document distinguishes automated regression tests,
 simulated failure scenarios and physical hardware tests.
@@ -27,7 +31,7 @@ Final consolidated patch SHA256:
     2aef9810c40b860826fe5930070a535051f13ec167e0f6151ee99419c22c507d
 
 The final build was deployed and physically smoke-tested on
-Primary computer on December 6, 2026.
+Serafin on December 6, 2026.
 
 Earlier release binaries were physically tested on both
 computers. Their results are retained in this document but
@@ -42,7 +46,7 @@ Earlier single-engine release SHA256:
 
 | Property | Primary computer | Secondary computer |
 |----------|------------------|--------------------|
-| Host | Primary computer | Secondary computer |
+| Host | Serafin | Veteran |
 | Distribution | Linux Mint 22.3 | Linux Mint 22.3 |
 | Architecture | x86_64 | x86_64 |
 | Desktop | Cinnamon | Cinnamon |
@@ -239,7 +243,7 @@ communication or driver failure.
 
 ## 8. Power management
 
-| Sleep mode | Primary computer | Secondary computer |
+| Sleep mode | Serafin | Veteran |
 |------------|---------|---------|
 | Suspend-to-idle (s2idle) | Not tested | PASS |
 | Standby (S1) | Not tested | Not tested |
@@ -256,7 +260,7 @@ The final cycle of each mode included successful
 fingerprint-based desktop unlocking.
 
 Both the earlier single-engine release and the pre-final
-dual-engine candidate were validated on Primary computer using native
+dual-engine candidate were validated on Serafin using native
 S3 and S4.
 
 The kernel journal confirmed ACPI S3 and ACPI S4 on December
@@ -267,8 +271,9 @@ After S4, USB and fprintd device identifiers changed.
 The driver recovered and authentication remained functional.
 
 The final recompiled binaries subsequently passed a physical
-production smoke test. Dedicated S3 and S4 tests have not
-yet been repeated with those exact final binaries.
+production smoke test. Dedicated sleep and resume tests were repeated with
+those exact final binaries on December 7, 2026.
+See PHYSICAL_VALIDATION.md for the results.
 
 No failed FT105 services were observed during the final
 system checks.
@@ -278,7 +283,7 @@ the generated FT105 hardware database configuration.
 
 ## 9. Final production deployment
 
-The development installation on Primary computer was migrated to
+The development installation on Serafin was migrated to
 the standard managed installation format.
 
 Validated operations:
@@ -348,14 +353,27 @@ screen locking and SSH access were retained.
 
 ## 11. Test evidence
 
-Development and validation logs are retained privately.
+Development and validation logs are retained locally.
 
-Sensitive biometric test material, proprietary components
-and private development logs are not included in this
-source distribution.
+Important locations include:
 
-The reported results distinguish automated tests,
-simulated failures and physical hardware validation.
+    build/remote-lifecycle/
+    build/live-pam-tests/
+    build/dual-engine.d3oc3z/logs/
+    build/portable.0ylpXH/libfprint-build/validation-logs/
+    build/final-build.PgAwlS/build.log
+    probes/full-regression-20261206/
+    probes/
+
+Some final physical test results were recorded manually
+during interactive testing rather than in dedicated
+standalone log files.
+
+Development directories may contain sensitive biometric
+test material and proprietary components.
+
+Do not publish complete development directories or logs
+without reviewing their contents.
 
 ## 12. Dual-engine compatibility
 
@@ -408,3 +426,115 @@ Further development must preserve the tested release
 baseline and distinguish simulated tests from physical
 biometric validation.
 
+## Additional validation completed on December 7, 2026
+
+### Unified installer fixture regression
+
+| Scope | Result |
+|-------|--------|
+| Unprivileged | 110/110 PASS |
+| Ownership-only | 47/47 PASS |
+| Combined | 157/157 PASS |
+
+All ten fixture suites passed.
+
+Test tools:
+
+    scripts/run-installer-tests.py
+    scripts/merge-installer-reports.py
+
+#### Reproducing the installer fixture regression
+
+Run the eight unprivileged suites as an ordinary user:
+
+    python3 scripts/run-installer-tests.py
+
+Expected result:
+
+    Selected suites: 8/8 PASS
+    Selected expected cases: 110
+    Selected scope: PASS
+
+The runner prints the generated report path.
+
+The two ownership suites require an isolated disposable
+test environment with functional root ownership changes.
+
+Run the following command only inside that environment,
+using the same source revision:
+
+    python3 scripts/run-installer-tests.py \
+        --ownership-only --isolated-test-system
+
+Expected result:
+
+    Selected suites: 2/2 PASS
+    Selected expected cases: 47
+    Selected scope: PASS
+
+Do not run the ownership suites on a production system.
+
+Preserve each generated report.json together with its
+suite log files. Transfer the ownership report directory
+back to the ordinary-user review environment.
+
+Combine both reports as an ordinary user:
+
+    python3 scripts/merge-installer-reports.py \
+        /path/to/unprivileged/report.json \
+        /path/to/ownership/report.json
+
+Expected result:
+
+    Suites: 10/10 PASS
+    Cases: 157/157 PASS
+
+The merger verifies the recorded source hashes,
+suite inventory, execution scopes and log summaries.
+
+The resulting JSON report identifies the tested source
+files and the input reports by SHA256.
+
+These fixture tests are separate from physical hardware,
+interactive PAM and production installation validation.
+
+Combined report SHA256:
+
+    66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae
+
+All twelve recorded source hashes were subsequently
+verified against the current project files.
+
+The historical cumulative count of 177 installer checks
+is distinct from this unified 157-case fixture regression.
+
+### Synthetic image regression
+
+Run as an ordinary user:
+
+    python3 scripts/test-image.py
+
+| Compiler profile | Result |
+|------------------|--------|
+| -O0 | 27/27 PASS |
+| -O2 | 27/27 PASS |
+| Combined | 54/54 PASS |
+
+Report SHA256:
+
+    0965d8a7861a749a1d711f55bbab7c0dfb4991a9188e0c1444b63557edd69918
+
+Production source files remained unchanged.
+
+The tests use deterministic non-biometric fixtures.
+They do not require a physical reader or proprietary engine.
+
+### Audit resolution
+
+See [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md)
+for the original audit findings, supporting evidence,
+resolution status and remaining limitations.
+
+See [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json)
+for the consolidated machine-readable validation
+summary, source hashes and release artifact identity.

@@ -515,6 +515,9 @@ confused with the selected Linux fingerprint record.
 
 ## 18. Worker protocol
 
+See [IPC_AND_REBASE.md](IPC_AND_REBASE.md) for IPC
+compatibility rules and proposed future versioning.
+
 The native driver communicates with the engine
 worker using the binary protocol described in
 ARCHITECTURE.md.

@@ -37,15 +37,52 @@ Validation evidence is maintained in TESTING.md.
 - Established requirements for future shared
   FT105 and FT9201 infrastructure.
 
+### Validation and audit resolution
+
+- Added BUILD_ENVIRONMENT.md with reference package
+  requirements and recovered build environment metadata.
+- Added a unified installer fixture regression runner.
+- Added combined machine-readable installer reporting.
+- Validated all ten installer fixture suites: 157/157 PASS.
+- Verified all twelve recorded installer test source hashes.
+- Added deterministic non-biometric image regression tests.
+- Validated image processing under -O0 and -O2:
+  54/54 PASS.
+- Repeated physical validation using the exact final
+  v1.0.0 production binaries.
+- Repeated S3, S4 and suspend-to-idle validation
+  on applicable reference hardware.
+- Documented unresolved HID suspend warnings.
+- Added PHYSICAL_VALIDATION.md with detailed results,
+  binary identities, anomalies and limitations.
+- Added IPC_AND_REBASE.md with IPC compatibility rules,
+  proposed versioning and upstream maintenance policy.
+- Added AUDIT_RESOLUTION.md recording the original
+  independent audit findings and resolution status.
+- Verified the integrity of the original source distribution.
+- Confirmed that all 39 original distributed source,
+  script and patch files remain unchanged.
+- Confirmed final release and release candidate identity.
+- Matched the final production binaries to the preserved
+  build artifacts and their 29/29 regression results.
+
 ### Release impact
 
-The changes listed in this section are documentation
-changes.
+The changes listed in this section concern documentation,
+test infrastructure and additional validation evidence.
 
 They do not modify the validated v1.0.0 driver,
 matching worker, installer or proprietary engine.
 
-No new physical biometric validation is claimed.
+Additional physical validation was completed on
+December 7, 2026, using the exact final production
+binaries.
+
+See PHYSICAL_VALIDATION.md, TESTING.md and
+AUDIT_RESOLUTION.md for results and limitations.
+
+No new runtime release or independent security
+certification is claimed.
 
 ## [1.0.0] - 2026-12-06
 

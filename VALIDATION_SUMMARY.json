@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "project": "FT105 libfprint",
+  "release": "1.0.0",
+  "created_utc": "2026-12-07T20:18:03.888406+00:00",
+  "scope": "Maintainer validation evidence summary",
+  "public_source_revision": null,
+  "original_audited_revision": "635118eaded41085b4453e3e440b73167f573d3e",
+  "upstream": {
+    "version": "1.94.10",
+    "commit": "0c97a47d8ef405cd577b87058c1e89cae9d242e7"
+  },
+  "release_artifacts": {
+    "libfprint-2.so.2.0.0": "cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0",
+    "ma_engine_worker": "b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9"
+  },
+  "automated_validation": {
+    "installer_fixtures": {
+      "status": "PASS",
+      "passed": 157,
+      "total": 157,
+      "suites": 10,
+      "unprivileged_cases": 110,
+      "isolated_ownership_cases": 47,
+      "historical_cumulative_checks": 177,
+      "report_sha256": "66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae"
+    },
+    "synthetic_image": {
+      "status": "PASS",
+      "passed": 54,
+      "total": 54,
+      "compiler_profiles": {
+        "-O0": 27,
+        "-O2": 27
+      },
+      "report_sha256": "0965d8a7861a749a1d711f55bbab7c0dfb4991a9188e0c1444b63557edd69918"
+    },
+    "final_build_regression": {
+      "status": "PASS",
+      "passed": 29,
+      "total": 29,
+      "report_sha256": "044dea2ce96c66dc2427332b5178ab99bd0ec06cf80e8e7427f2b3053ad7506f"
+    }
+  },
+  "physical_validation": {
+    "date": "2026-12-07",
+    "physical_reader_specimens": 1,
+    "test_hosts": 2,
+    "engine_version": "16.4.29.7",
+    "engine_sha256": "309447451e7f6a7a020f11af9c2fa5fd6f88f6b0015e370d09af5c10f0f8a9cb",
+    "final_binary_validation": true,
+    "power_states": {
+      "S3": "PASS on supported host",
+      "S4": "PASS on both hosts",
+      "s2idle": "PASS on secondary host"
+    },
+    "observed_incidents": [
+      "Initial identification 3/5; repeat 5/5",
+      "Enrollment USB error; subsequent retry passed",
+      "Initial KVM hotplug failure; direct USB test passed",
+      "Unresolved HID suspend warnings"
+    ],
+    "operator_reported_results_included": true,
+    "documentation": "PHYSICAL_VALIDATION.md",
+    "documentation_sha256": "13408615645bd8a753adf7f705158a310241851cb219747617ab0c451590f075"
+  },
+  "source_integrity": {
+    "original_distribution_files_verified": 39,
+    "changed": 0,
+    "missing": 0,
+    "original_distribution_sha256": {
+      "src/bio_task.c": "4c88f089162b509d8dc3bfe088a555570a197e043bfceb7596bf7cdff6b4cf0a",
+      "src/bio_task.h": "c54b95148b22a932d859051e05f517b0a2f6225fc433fbfca8c83c82b94a52f4",
+      "src/ft105.c": "abea01a1a90929af36cef9dd9d70167f9e1660a9e64f0770982e041056c21748",
+      "src/ma_bcrypt.c": "bda17192fe2d39cbdff661682a8e98c87255f6100ea7f4524c9effbba2ca3ec6",
+      "src/ma_bcrypt.h": "0488db8ca06c364903df0ba0c8f1a83482526e0a85a041ed17a33a2147a7e313",
+      "src/ma_capture.h": "fc98d6ce620bcddc0cfeba18e844eb27e6ef7d76791f266df45d782676829b48",
+      "src/ma_client.c": "51ff6e1b22c4789c03fc8308433d883118ac9513cc34a1f0fa09730f695b4c7d",
+      "src/ma_client.h": "ab5dad4b894e7607f6c9b2bc16cfa9a0da056c18a9da369f83bacd45988ab0f3",
+      "src/ma_context.c": "339784302f409590670e66ebe0ca01a9a85a4bebc0a925fc5001b6218f84a6ec",
+      "src/ma_context.h": "ec9f2728f71086cd87cc1cb6fe1f6c2f7ba5b7c5d06e28f0088d461b45c1dfc9",
+      "src/ma_crypto.c": "ec247a72e23cacb97deed58fe14d0062a4ad9406c49de6a0a47fa77fd0eda592",
+      "src/ma_crypto.h": "d2038bdd747745888dbc3815b9274905883f1c6c4125d3b1dfcbcc9ef6edadc5",
+      "src/ma_engine.c": "7379706c08aed3afede2b4710782a200102c1ced1e0dab3f8c7536d0c23cb619",
+      "src/ma_engine.h": "ba87b036ac52a2b831d25d3fe7b9808bc9494eefbe9b7ab2519bae9637cde8d6",
+      "src/ma_engine_worker.c": "c5423bd21dcbd98e29a147ea88eca6b41faebe7eccf3150a85f5d5b51a111203",
+      "src/ma_enroll_session.c": "2514ea3956f1eeccc1eb86b880d9b18fb84c11308172384954c793efa444d28e",
+      "src/ma_enroll_session.h": "6373b5c18d0c0be956533e1c7d584f505c4dee244416ce4d337be8a1f5d1f12b",
+      "src/ma_image.c": "df6ed437048150d2edd84a915c8ce734210f611089c6e4e6929382be7c2e0df3",
+      "src/ma_image.h": "5e2620c0303739e5dd6d06329f47f05e2a9438ecbd0e421611130c2e001acff2",
+      "src/ma_loader.c": "030a36e5b60ebfa10307dd49f7c05b87b34329663e1a29ff77875ae46b0b4b66",
+      "src/ma_loader.h": "281af388eecc382f785fe5accb7219c018b099b4eaa1b7b3b93cf491987f33f8",
+      "src/ma_sensor.h": "7a03bedd4087338a895bc1aa195f77a21c8377e8788e237be1edfcd050da2860",
+      "src/ma_winapi.c": "0058068811826b388c63f6c6010df0ab0d573db259f9255dbff174f90d70ceff",
+      "src/ma_winapi.h": "79bb45245d0658795143483601d9002a514333aa1c770c2cd724f6e98b0981c8",
+      "scripts/build.sh": "abb3647872e09b47efb2c8131127d4d7ee697d91a2661905166d10f2edd148ee",
+      "scripts/fetch-engine.sh": "e7402b726666a5e4cec80ede7c5ef329ef24d000b809c34ca832b6671f5d24d5",
+      "scripts/install-ft105.sh": "dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0",
+      "scripts/test-installer-conflicts.sh": "33a4979445db274f0091b6abcdb1bd92b24f0152a5e0d3388adcdacb9f12adb0",
+      "scripts/test-installer-manifest.sh": "f0768d2a0729aaa5d98dd2770a4c3cb0d60e955b128d8e3d35320b21279d7292",
+      "scripts/test-installer-purge-failure.sh": "c25c6357d16796fa42e83f10ba0dd4cb3a35e6aeef3bfc8029de42d9f177a080",
+      "scripts/test-installer-purge-integration.sh": "84010db435f7db74a782f104885d5fa5abce7934a053e9bbfda25bee57d30868",
+      "scripts/test-installer-purge-offline.sh": "950c5b57d09b62879256fc109c967f44c677d717382fc795b3628960462f49cc",
+      "scripts/test-installer-purge-storage.sh": "d15fb0ef07909a172e1c278ee78c2ee143ece14f847bf8157248faecc7de350e",
+      "scripts/test-installer-purge.sh": "d2f2f6a2f10cc7baedcaa79eec32fcbbfdfb3110d6f794cc017f9314ce7e544d",
+      "scripts/test-installer-transactions.sh": "89d47aa266c1948ff7e106e084d22d9101559fd248478371f63ef1596f2c992c",
+      "scripts/test-installer-uninstall.sh": "523885e116dd590914382540816c3ea62ca26f2663e2cabd8da67697de6f5e3e",
+      "scripts/test-installer-update.sh": "80d8df3e841ecf071b15b2b8a17d5e5edb2d7b30bf7c63af6b436e13ac011574",
+      "scripts/test-pam.sh": "c6342520b9ae45c67dfec9db83dd552661cfb9c6a64cbbb0fc7ed2d08dfc9315",
+      "patches/libfprint-1.94.10-ft105.patch": "2aef9810c40b860826fe5930070a535051f13ec167e0f6151ee99419c22c507d"
+    },
+    "test_source_sha256": {
+      "scripts/install-ft105.sh": "dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0",
+      "scripts/run-installer-tests.py": "05157f78ffd9616cc727efbeed85b9b610a7415f7098c1ffe4f35f8014c65d20",
+      "scripts/test-installer-conflicts.sh": "33a4979445db274f0091b6abcdb1bd92b24f0152a5e0d3388adcdacb9f12adb0",
+      "scripts/test-installer-manifest.sh": "f0768d2a0729aaa5d98dd2770a4c3cb0d60e955b128d8e3d35320b21279d7292",
+      "scripts/test-installer-purge-failure.sh": "c25c6357d16796fa42e83f10ba0dd4cb3a35e6aeef3bfc8029de42d9f177a080",
+      "scripts/test-installer-purge-integration.sh": "84010db435f7db74a782f104885d5fa5abce7934a053e9bbfda25bee57d30868",
+      "scripts/test-installer-purge-offline.sh": "950c5b57d09b62879256fc109c967f44c677d717382fc795b3628960462f49cc",
+      "scripts/test-installer-purge-storage.sh": "d15fb0ef07909a172e1c278ee78c2ee143ece14f847bf8157248faecc7de350e",
+      "scripts/test-installer-purge.sh": "d2f2f6a2f10cc7baedcaa79eec32fcbbfdfb3110d6f794cc017f9314ce7e544d",
+      "scripts/test-installer-transactions.sh": "89d47aa266c1948ff7e106e084d22d9101559fd248478371f63ef1596f2c992c",
+      "scripts/test-installer-uninstall.sh": "523885e116dd590914382540816c3ea62ca26f2663e2cabd8da67697de6f5e3e",
+      "scripts/test-installer-update.sh": "80d8df3e841ecf071b15b2b8a17d5e5edb2d7b30bf7c63af6b436e13ac011574",
+      "src/ma_image.c": "df6ed437048150d2edd84a915c8ce734210f611089c6e4e6929382be7c2e0df3",
+      "src/ma_image.h": "5e2620c0303739e5dd6d06329f47f05e2a9438ecbd0e421611130c2e001acff2",
+      "src/ma_sensor.h": "7a03bedd4087338a895bc1aa195f77a21c8377e8788e237be1edfcd050da2860",
+      "scripts/test-image.py": "a7bd8de90961d247ffcd8692986aae13b72ebb17f45f13ebe95eca2254ccee1d"
+    }
+  },
+  "audit_resolution": {
+    "documentation": "AUDIT_RESOLUTION.md",
+    "documentation_sha256": "97337faeb6a8298d7e2ce096a4838302be235e91378cb1ba97376827b6897f97"
+  },
+  "limitations": [
+    "Not an independent technical or security acceptance",
+    "No statistical biometric accuracy assessment",
+    "Only one physical reader specimen",
+    "No validated simultaneous multi-reader operation",
+    "No comprehensive malformed PE validation",
+    "No demonstrated binary reproducibility",
+    "No independent clean-system dependency validation",
+    "Historical validation categories remain separate",
+    "Not a complete machine-generated physical test transcript",
+    "Public documentation revision not yet assigned"
+  ]
+}

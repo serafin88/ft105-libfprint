@@ -354,8 +354,15 @@ Security-related reports should include:
 Do not include fingerprint images, templates, passwords,
 private keys or other sensitive information.
 
-A dedicated security reporting channel has not yet been
-established.
+GitHub private vulnerability reporting is enabled
+for this project.
+
+Report potential security vulnerabilities privately:
+
+https://github.com/serafin88/ft105-libfprint/security/advisories/new
+
+Do not disclose potential authentication bypasses
+through public issues.
 
 Potential authentication bypasses should be handled
 privately until their impact and remediation have been

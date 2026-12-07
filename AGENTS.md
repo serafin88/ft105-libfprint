@@ -27,6 +27,10 @@ Before proposing significant changes, consult:
 | DEVELOPMENT.md | Engineering history and design decisions |
 | SECURITY.md | Security model and limitations |
 | TESTING.md | Validation evidence |
+| PHYSICAL_VALIDATION.md | Final-build physical validation |
+| IPC_AND_REBASE.md | IPC compatibility and upstream rebase policy |
+| AUDIT_RESOLUTION.md | Independent audit findings and resolution status |
+| VALIDATION_SUMMARY.json | Machine-readable validation evidence summary |
 | TROUBLESHOOTING.md | Diagnostics and recovery |
 | THIRD_PARTY.md | Provenance and licensing |
 | CHANGELOG.md | Release history |

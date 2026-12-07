@@ -55,9 +55,10 @@ The current release targets:
 Development and release validation included two computers
 running Linux Mint 22.3.
 
-The final dual-engine build was deployed and physically
-smoke-tested on the primary computer. See TESTING.md for
-the distinction between tested release revisions.
+The final dual-engine build was physically validated on
+both computers using engine 16.4.29.7.
+See [PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md)
+for results, anomalies and limitations.
 
 Compatibility with other Linux distributions is subject to
 dependency, ABI and functional validation. Compatibility
@@ -356,6 +357,10 @@ original development conversations.
 | [CHANGELOG.md](CHANGELOG.md) | Release history and significant changes |
 | [SECURITY.md](SECURITY.md) | Security architecture and limitations |
 | [TESTING.md](TESTING.md) | Automated and physical validation evidence |
+| [PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md) | Final-build physical validation |
+| [IPC_AND_REBASE.md](IPC_AND_REBASE.md) | IPC compatibility and upstream rebase policy |
+| [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md) | Independent audit findings and resolution status |
+| [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json) | Machine-readable validation evidence summary |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Source provenance and licensing |
 | [AGENTS.md](AGENTS.md) | Maintainer and AI agent instructions |
 

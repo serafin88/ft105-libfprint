@@ -43,3 +43,11 @@
 *~
 *.swp
 __pycache__/
+
+# Historical source variants and reference projects
+/libfprint-microarray/
+/mafp8800-fingerprint-driver/
+/src/system-include/
+/src/*_working.*
+/src/*.before-*
+/scripts/*.before-*
