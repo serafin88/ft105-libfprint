@@ -1,7 +1,15 @@
 # FT105 Architecture
 
-Baseline: FT105 v1.0.0
+Production implementation baseline: FT105 v1.0.0
+Applicable source release: FT105 v1.0.1
 Documented: December 7, 2026
+Release applicability updated: December 9, 2026
+
+Version 1.0.1 changes the installer test fixture,
+documentation and validation evidence only.
+
+The production architecture and implementation
+described in this document remain unchanged.
 
 ## 1. Purpose
 
@@ -551,12 +559,25 @@ for this documentation review.
 ### Maintenance policy
 
 The historical declarations are deliberately retained
-in this documentation-only revision to preserve the
-validated v1.0.0 source baseline.
+in source release v1.0.1 to preserve the validated
+v1.0.0 production implementation baseline.
 
 Their removal is deferred to a separate, reviewed
 source cleanup change with build and regression
 validation.
+
+Under the approved development sequence, this
+cleanup follows PE loader hardening and validation.
+
+The sixteen historical declarations must be removed
+without disturbing active interfaces, required
+constants or context definitions.
+
+FT105 must complete its final validation and stable
+release preparation before standalone FT9201
+development resumes.
+
+See DEVELOPMENT.md and AUDIT_RESOLUTION.md.
 
 Do not remove either header wholesale.
 

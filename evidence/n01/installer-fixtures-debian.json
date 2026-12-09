@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "report_type": "combined-installer-fixtures",
+  "created_utc": "2026-12-09T19:46:44.597983+00:00",
+  "status": "PASS",
+  "source_sha256": {
+    "scripts/install-ft105.sh": "dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0",
+    "scripts/run-installer-tests.py": "05157f78ffd9616cc727efbeed85b9b610a7415f7098c1ffe4f35f8014c65d20",
+    "scripts/test-installer-conflicts.sh": "33a4979445db274f0091b6abcdb1bd92b24f0152a5e0d3388adcdacb9f12adb0",
+    "scripts/test-installer-manifest.sh": "f0768d2a0729aaa5d98dd2770a4c3cb0d60e955b128d8e3d35320b21279d7292",
+    "scripts/test-installer-purge-failure.sh": "c25c6357d16796fa42e83f10ba0dd4cb3a35e6aeef3bfc8029de42d9f177a080",
+    "scripts/test-installer-purge-integration.sh": "84010db435f7db74a782f104885d5fa5abce7934a053e9bbfda25bee57d30868",
+    "scripts/test-installer-purge-offline.sh": "950c5b57d09b62879256fc109c967f44c677d717382fc795b3628960462f49cc",
+    "scripts/test-installer-purge-storage.sh": "9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f",
+    "scripts/test-installer-purge.sh": "d2f2f6a2f10cc7baedcaa79eec32fcbbfdfb3110d6f794cc017f9314ce7e544d",
+    "scripts/test-installer-transactions.sh": "89d47aa266c1948ff7e106e084d22d9101559fd248478371f63ef1596f2c992c",
+    "scripts/test-installer-uninstall.sh": "523885e116dd590914382540816c3ea62ca26f2663e2cabd8da67697de6f5e3e",
+    "scripts/test-installer-update.sh": "80d8df3e841ecf071b15b2b8a17d5e5edb2d7b30bf7c63af6b436e13ac011574"
+  },
+  "input_runs": [
+    {
+      "scope": "unprivileged",
+      "report_sha256": "e8569e7c8d8ee026c9b2e8a7f84b94c09d13f7c7fbcfeb7c545acff9fb378677",
+      "started_utc": "2026-12-09T19:41:12.176823+00:00",
+      "finished_utc": "2026-12-09T19:41:14.591983+00:00",
+      "cases": 110
+    },
+    {
+      "scope": "ownership-only",
+      "report_sha256": "eacad9d98d4233df08d87d3c87ffc260b43cb44897206976c25d4cebfa2cb418",
+      "started_utc": "2026-12-09T19:45:27.461617+00:00",
+      "finished_utc": "2026-12-09T19:45:31.023540+00:00",
+      "cases": 47
+    }
+  ],
+  "suites": [
+    {
+      "name": "conflicts",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "total": 25,
+      "duration_seconds": 0.469,
+      "log_sha256": "f8c345b00e94cd7cee926c1db33277e84ce25fb38310d2a546d6f2778be1c919"
+    },
+    {
+      "name": "manifest",
+      "scope": "ownership-only",
+      "status": "PASS",
+      "passed": 30,
+      "failed": 0,
+      "total": 30,
+      "duration_seconds": 2.781,
+      "log_sha256": "5b2a0f784e5775d84a7d93cd803a44652c0bde28eb6f32d0db3e1603ca0b9ac9"
+    },
+    {
+      "name": "purge-failure",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "duration_seconds": 0.124,
+      "log_sha256": "9ba26c697e4a0a45665414a2d84907920e7a8d8005830d504755c2fa90a6ee75"
+    },
+    {
+      "name": "purge-integration",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "total": 9,
+      "duration_seconds": 0.118,
+      "log_sha256": "0b431239444b691cfcc830c30fe801e75e17d4fda6f4bf7ab32d5ebfa8f1a5e6"
+    },
+    {
+      "name": "purge-offline",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "total": 12,
+      "duration_seconds": 0.225,
+      "log_sha256": "283bb122ab52011fc8f4c0ffb8322a9ff95d49f4ecf7d7b9aa8a00f8cc801702"
+    },
+    {
+      "name": "purge-storage",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "total": 17,
+      "duration_seconds": 0.168,
+      "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821"
+    },
+    {
+      "name": "purge",
+      "scope": "ownership-only",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "total": 17,
+      "duration_seconds": 0.779,
+      "log_sha256": "8ce69bec1a46c45739f862e08d0868730248275cc3e6fcfa58c94e4c243d0bc0"
+    },
+    {
+      "name": "transactions",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "total": 11,
+      "duration_seconds": 0.219,
+      "log_sha256": "1f3bdb3430b611c7d73a602930d8af49111399dede1db19802854e4d68a2debf"
+    },
+    {
+      "name": "uninstall",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "total": 18,
+      "duration_seconds": 0.623,
+      "log_sha256": "21f1f562f53edfbf48aa32265ed070eb7cbde320bbe61d6f6cb0bdd415f0b1d2"
+    },
+    {
+      "name": "update",
+      "scope": "unprivileged",
+      "status": "PASS",
+      "passed": 15,
+      "failed": 0,
+      "total": 15,
+      "duration_seconds": 0.469,
+      "log_sha256": "1c85f5e93c75e7a8c4663defe844260cd522375e5711fe5e1ecc57ee195d2a27"
+    }
+  ],
+  "passed_suites": 10,
+  "failed_suites": 0,
+  "passed_cases": 157,
+  "failed_cases": 0,
+  "total_cases": 157,
+  "limitations": [
+    "Mock and filesystem fixture tests only.",
+    "No production installation, biometric hardware or release binary validation.",
+    "Ownership isolation is an operator procedure, not attested by input JSON.",
+    "Hashes identify input files but are not digital signatures."
+  ]
+}

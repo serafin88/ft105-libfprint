@@ -1,5 +1,24 @@
 # FT105 Security Architecture
 
+Production implementation baseline: FT105 v1.0.0.
+Applicable source release: FT105 v1.0.1.
+Release applicability updated: December 9, 2026.
+
+The N-01 correction affects only an installer
+regression fixture. It does not change production
+authentication, storage validation, privilege
+boundaries or worker isolation.
+
+Successful fixture regression is not equivalent to
+independent security assurance.
+
+The separate Git discovery build defect remains
+open. A build candidate must not be installed
+until functional inclusion of FT105 is verified.
+
+See BUILD_ENVIRONMENT.md and AUDIT_RESOLUTION.md
+for the build acceptance requirements.
+
 ## 1. Security status
 
 The FT105 driver implements multiple security controls
@@ -324,7 +343,8 @@ be established separately.
 
 ## 11. Known security limitations
 
-The current release does not establish:
+Neither the original production validation nor
+the v1.0.1 maintenance release establishes:
 
 - Independent security certification.
 - Formal verification of the worker sandbox.

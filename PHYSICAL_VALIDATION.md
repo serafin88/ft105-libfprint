@@ -2,6 +2,27 @@
 
 Date: 2026-12-07
 
+## Applicability to source release v1.0.1
+
+This document retains the historical physical
+validation of the original v1.0.0 production
+binaries.
+
+The v1.0.1 maintenance release modifies an installer
+test fixture, documentation and validation evidence,
+not the production implementation.
+
+No additional physical biometric, PAM or production
+installation validation was performed for v1.0.1.
+
+The December 9 multidistribution results concern
+isolated laboratory validation and are documented
+separately in TESTING.md.
+
+The original test date, tested component identities,
+results, incidents and acceptance boundaries below
+remain unchanged.
+
 ## Scope and tested configuration
 
 One physical Microarray FT105 reader (USB `3274:8002`) was tested on two computers. Both ran Linux Mint 22.3 (Zena), Linux 7.0.0-44-generic, x86_64, and glibc 2.39. The primary computer used an xHCI controller; the secondary computer was a Gigabyte GA-945GCM-S2L system with UHCI/EHCI controllers. This is cross-host testing, not independent validation of multiple reader specimens.

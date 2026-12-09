@@ -9,6 +9,99 @@ Validation evidence is maintained in TESTING.md.
 
 ## [Unreleased]
 
+No additional changes recorded.
+
+## [1.0.1] - 2026-12-09
+
+Source maintenance release.
+
+Production implementation baseline: v1.0.0.
+Upstream libfprint: v1.94.10.
+
+### Fixed
+
+- Resolved N-01 installer purge-storage fixture
+  portability.
+- Removed the fixture's dependency on the existence
+  of the real fingerprint storage directory.
+- Added controlled temporary present and absent
+  storage conditions.
+- Added explicit verification that the expected
+  ownership validation and redirected-storage
+  rejection branches are exercised.
+
+The correction modifies only:
+
+    scripts/test-installer-purge-storage.sh
+
+Corrected fixture SHA256:
+
+    9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f
+
+The production installer and driver remain unchanged.
+
+### Multidistribution validation
+
+- Completed the initial clean-system laboratory
+  campaign on Linux Mint 22.3 XFCE, Debian 13.8 GNOME
+  and Mageia 10 KDE.
+- Passed 241/241 recorded automated checks on each
+  reference distribution after the documented
+  temporary workarounds.
+- Independently validated the corrected N-01 fixture
+  with real fingerprint storage present and absent.
+- Passed 102/102 separate targeted regression
+  executions across the three distributions.
+- Passed 157/157 complete installer fixture cases
+  on each distribution without the temporary
+  storage workaround.
+- Verified byte-identical targeted regression logs
+  and ownership suite logs across all distributions.
+- Preserved and independently verified all three
+  original evidence archives.
+
+### Public validation evidence
+
+- Added three original combined installer reports
+  under evidence/n01/.
+- Added a derived targeted regression summary.
+- Added a separate public evidence checksum manifest.
+- Added VALIDATION_SUMMARY_1.0.1.json.
+- Preserved historical v1.0.0 validation evidence
+  with its original source and artifact identities.
+
+### Known build infrastructure defect
+
+The initial laboratory campaign identified a Git
+repository discovery defect in the portable build.
+
+The defect can cause Git to skip all eight intended
+patch target files without returning an error.
+
+A build may therefore complete without FT105 being
+registered or compiled into libfprint.
+
+The build script remains unchanged in this release.
+
+Temporary workaround, from the project root:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+Independent functional build acceptance is required
+before candidate promotion.
+
+The permanent build correction and full clean-system
+revalidation remain pending.
+
+See BUILD_ENVIRONMENT.md and TROUBLESHOOTING.md.
+
+### Documentation and audit history
+
+The following subsections also incorporate the
+documentation and audit-resolution changes prepared
+after the original v1.0.0 source publication.
+
 ### Documentation
 
 - Added ARCHITECTURE.md with a detailed production
@@ -60,8 +153,12 @@ Validation evidence is maintained in TESTING.md.
 - Added AUDIT_RESOLUTION.md recording the original
   independent audit findings and resolution status.
 - Verified the integrity of the original source distribution.
-- Confirmed that all 39 original distributed source,
-  script and patch files remain unchanged.
+- Confirmed during the December 7 audit resolution
+  that all 39 original distributed source, script
+  and patch files remained unchanged.
+- Subsequently corrected one original test fixture
+  for v1.0.1. Production sources, the consolidated
+  patch and production installer remain unchanged.
 - Confirmed final release and release candidate identity.
 - Matched the final production binaries to the preserved
   build artifacts and their 29/29 regression results.
@@ -77,9 +174,12 @@ Validation evidence is maintained in TESTING.md.
 - Added a public evidence integrity manifest.
 - Recorded the resolution status of all twelve
   second-audit findings.
-- Planned isolated multi-distribution build validation.
-- Deferred historical declaration cleanup until
-  standalone FT9201 development is completed.
+- Planned isolated multi-distribution build validation,
+  subsequently executed on December 9, 2026.
+- Documented historical declaration cleanup requirements.
+- Revised the development sequence to complete FT105,
+  including its declaration cleanup and final validation,
+  before resuming standalone FT9201 development.
 - Preserved the validated FT105 production baseline.
 - Recorded remaining security and engineering priorities.
 
@@ -98,8 +198,19 @@ binaries.
 See PHYSICAL_VALIDATION.md, TESTING.md and
 AUDIT_RESOLUTION.md for results and limitations.
 
-No new runtime release or independent security
-certification is claimed.
+Version 1.0.1 is a source maintenance release,
+not a new validated production binary revision.
+
+No new production binaries, physical biometric
+validation, PAM validation, production installation
+or independent security certification are claimed
+for this maintenance release.
+
+N-01 is resolved at the standalone fixture
+validation level.
+
+F-04 remains open until permanent build correction
+and full clean-system revalidation are completed.
 
 ## [1.0.0] - 2026-12-06
 

@@ -2,6 +2,22 @@
 
 Last reviewed: December 6, 2026.
 
+Release applicability updated: December 9, 2026.
+
+The v1.0.1 source maintenance release does not change
+the third-party component versions, upstream
+libfprint baseline, proprietary engine identities
+or production source provenance.
+
+The original provenance and licensing review below
+remains applicable to the unchanged components.
+
+This release does not introduce new third-party
+dependencies or proprietary binary redistribution.
+
+This applicability update is not a new independent
+legal or licensing review.
+
 ## libfprint
 
 Repository:

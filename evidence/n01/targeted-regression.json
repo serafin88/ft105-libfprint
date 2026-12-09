@@ -1,0 +1,94 @@
+{
+  "baseline_source_revision": "3b2426a735f116c21aa96fed76a2052df6a9c8bb",
+  "distributions": [
+    {
+      "distribution": "Debian 13.8 GNOME",
+      "runs": [
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "present",
+          "status": "PASS",
+          "total_cases": 17
+        },
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "absent",
+          "status": "PASS",
+          "total_cases": 17
+        }
+      ]
+    },
+    {
+      "distribution": "Linux Mint 22.3 XFCE",
+      "runs": [
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "present",
+          "status": "PASS",
+          "total_cases": 17
+        },
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "absent",
+          "status": "PASS",
+          "total_cases": 17
+        }
+      ]
+    },
+    {
+      "distribution": "Mageia 10 KDE",
+      "runs": [
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "present",
+          "status": "PASS",
+          "total_cases": 17
+        },
+        {
+          "exit_status": 0,
+          "failed_cases": 0,
+          "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+          "passed_cases": 17,
+          "real_storage_state": "absent",
+          "status": "PASS",
+          "total_cases": 17
+        }
+      ]
+    }
+  ],
+  "failed_cases": 0,
+  "fixture": "scripts/test-installer-purge-storage.sh",
+  "fixture_sha256": "9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f",
+  "limitations": [
+    "Derived from verified original targeted regression logs.",
+    "Separate executions from the combined installer reports.",
+    "No physical biometric validation.",
+    "No production installation validation.",
+    "Full clean-system release validation remains pending."
+  ],
+  "passed_cases": 102,
+  "project_release": "1.0.1",
+  "publication_format": "derived-summary",
+  "raw_logs_published": false,
+  "report_type": "targeted-n01-fixture-regression-summary",
+  "schema_version": 1,
+  "scope": "Installer fixture regression only",
+  "status": "PASS",
+  "total_cases": 102,
+  "validation_date": "2026-12-09"
+}

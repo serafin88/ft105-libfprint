@@ -1,6 +1,7 @@
 # FT105 Build Environment and Dependencies
 
-Baseline: FT105 v1.0.0
+Source release: FT105 v1.0.1
+Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
 ## 1. Purpose
@@ -201,8 +202,14 @@ the reference system package inventory.
 APT package resolution was checked on the existing
 reference system.
 
-A separate clean-system build using only this package
-profile remains to be validated.
+The December 9 laboratory campaign demonstrated
+build feasibility with the documented workarounds.
+
+It did not establish that this exact package profile
+alone is sufficient on every clean reference system.
+
+Validation of the package profile and permanent build
+correction remains necessary.
 
 Distribution security updates should not be disabled
 merely to reproduce old package revision numbers.
@@ -416,10 +423,21 @@ for the complete compilation commands.
 
 ## 12. Clean build procedure
 
+Ensure that Git is installed before attempting
+to clone either repository.
+
+On a clean reference system, review the dependency
+profile in section 6 before proceeding.
+
+That APT profile targets Linux Mint 22.3 and
+its Ubuntu 24.04 package base. Other distributions
+require their corresponding package names.
+
 Obtain the project:
 
     git clone https://github.com/serafin88/ft105-libfprint.git
     cd ft105-libfprint
+    git checkout v1.0.1
 
 For reproduction of the original production sources,
 select the original release commit or the audited
@@ -444,9 +462,30 @@ The second audited revision adds documentation
 and validation tools without changing the validated
 v1.0.0 production implementation.
 
-The environment inventory describes historical
-build and validation environments. It does not
-establish an independently reproduced clean build.
+The earlier environment inventory describes historical
+build and validation environments.
+
+On December 9, 2026, separate clean-system laboratory
+validation was performed on Debian 13.8 GNOME,
+Linux Mint 22.3 XFCE and Mageia 10 KDE.
+
+The tested public source baseline was:
+
+    3b2426a735f116c21aa96fed76a2052df6a9c8bb
+
+All three distributions reproduced a build defect
+involving Git discovery of the enclosing project
+repository.
+
+Successful reference builds were obtained using a
+temporary Git discovery isolation workaround.
+
+These results establish build feasibility under the
+documented laboratory conditions, but not successful
+execution of the original unmodified build procedure.
+
+A complete clean-system validation without temporary
+workarounds remains pending.
 
 Verify the source distribution:
 
@@ -462,9 +501,23 @@ Verify the pinned upstream revision:
 
 Install the required development packages.
 
-Run the production build as a regular user:
+Run the production build as a regular user from
+the project root, using the required temporary
+Git discovery isolation workaround:
 
-    bash scripts/build.sh
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+The enclosing project Git repository can otherwise
+cause git apply to skip all eight patch target files
+while returning a successful exit status.
+
+The resulting build may omit FT105 even though
+compilation and existing build checks complete.
+
+This issue was reproduced on all three reference
+distributions. The underlying build script has
+not been corrected in v1.0.1.
 
 The build generates:
 
@@ -484,11 +537,21 @@ A successful reference build requires:
 
 - Correct upstream commit.
 - Successful consolidated patch application.
+- Independent confirmation that all intended patch
+  targets were actually modified.
+- Confirmation that the generated build configuration
+  registers FT105 and selects its required sources.
+- Confirmation that the required FT105 objects and
+  symbols are present in the compiled implementation.
+- Confirmation that USB identifier 3274:8002 is
+  registered as supported by the resulting library.
 - Successful OpenSSL compatibility validation.
 - Successful worker compilation.
 - Successful libfprint compilation.
 - All 29 expected regression test programs passing.
-- Successful USB hardware database validation.
+- Successful USB hardware database validation,
+  including confirmation that FT105 is supported
+  before checking its runtime autosuspend exclusion.
 - Successful offline AppStream validation.
 - Resolved runtime library dependencies.
 - Valid release candidate SHA256 manifest.
@@ -500,11 +563,197 @@ Verify the release candidate:
         sha256sum --strict -c SHA256SUMS
     )
 
+Successful compilation, a zero exit status,
+29 passing regression programs and a valid candidate
+manifest do not independently establish that FT105
+was included in the build.
+
+Do not promote a candidate until all functional
+build acceptance criteria have been verified.
+
 Successful compilation does not establish
 physical biometric correctness.
 
 See TESTING.md for the documented physical
 validation and its limitations.
+
+### 13.1 Functional FT105 build acceptance
+
+Run the following checks after a successful build
+and before promoting or installing the candidate.
+
+Use Bash as a regular user from the project root.
+
+When prompted, enter the exact build directory
+printed by the build script. Do not select an
+unrelated or earlier build directory.
+
+The checks inspect the extracted source tree,
+generated driver registration, compiled objects,
+unstripped build library, supported-device generator,
+hardware database and candidate artifacts.
+
+They do not require a physical fingerprint reader
+or a proprietary fingerprint engine.
+
+```bash
+(
+    set -e
+    set -o pipefail
+    export LC_ALL=C
+
+    test "$(id -u)" -ne 0
+
+    PROJECT="$(pwd -P)"
+
+    read -r -p 'Build directory: ' WORK
+    WORK="$(realpath -e "$WORK")"
+
+    SOURCE="$WORK/libfprint"
+    BUILD="$WORK/libfprint-build"
+    PATCH="$PROJECT/patches/libfprint-1.94.10-ft105.patch"
+    ARTIFACTS="$PROJECT/release-candidate"
+    LIBRARY="$BUILD/libfprint/libfprint-2.so.2.0.0"
+
+    test -d "$SOURCE"
+    test -d "$BUILD"
+
+    PATCH_CHECK=$(
+        cd "$SOURCE"
+
+        unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+        export GIT_CEILING_DIRECTORIES="$PROJECT/build"
+
+        if git rev-parse --is-inside-work-tree \
+            >/dev/null 2>&1
+        then
+            echo "ERROR: Unexpected Git repository discovery." >&2
+            exit 1
+        fi
+
+        git apply --reverse --check --verbose "$PATCH" 2>&1
+    )
+
+    printf '%s\n' "$PATCH_CHECK"
+
+    test "$(grep -c '^Checking patch ' \
+        <<< "$PATCH_CHECK")" -eq 8
+
+    if grep -qi 'Skipped patch' <<< "$PATCH_CHECK"; then
+        echo "ERROR: Skipped patch target." >&2
+        exit 1
+    fi
+
+    echo "PATCH TARGETS: 8/8 PASS"
+
+    grep -nE \
+        '=[[:space:]]*fpi_device_ft105_get_type[[:space:]]*\(' \
+        "$BUILD/libfprint/fpi-drivers.c"
+
+    echo "DRIVER REGISTRATION: PASS"
+
+    OBJECTS="$BUILD/libfprint/libfprint-drivers.a.p"
+
+    for NAME in \
+        ft105 ma_context ma_image \
+        ma_client bio_task ma_enroll_session
+    do
+        OBJECT="$OBJECTS/drivers_${NAME}.c.o"
+
+        test -f "$OBJECT"
+        test -s "$OBJECT"
+
+        printf 'PASS: %s\n' "$(basename "$OBJECT")"
+    done
+
+    echo "COMPILATION OBJECTS: 6/6 PASS"
+
+    readelf -Ws "$LIBRARY" |
+        awk '
+            $4 == "FUNC" &&
+            $7 != "UND" &&
+            $8 == "fpi_device_ft105_get_type" {
+                print
+                found = 1
+            }
+
+            END {
+                if (!found)
+                    exit 1
+            }
+        '
+
+    echo "LINKED DRIVER SYMBOL: PASS"
+
+    DEVICES=$(
+        LD_LIBRARY_PATH="$BUILD/libfprint" \
+            "$BUILD/libfprint/fprint-list-supported-devices"
+    )
+
+    grep -iE '3274:8002.*Microarray FT105' \
+        <<< "$DEVICES"
+
+    echo "USB DEVICE REGISTRATION: PASS"
+
+    HWDB=$(
+        LD_LIBRARY_PATH="$BUILD/libfprint" \
+            "$BUILD/libfprint/fprint-list-udev-hwdb"
+    )
+
+    test -n "$HWDB"
+    grep -qi 'usb:v' <<< "$HWDB"
+
+    if grep -qi 'v3274p8002' <<< "$HWDB"; then
+        echo "ERROR: Unexpected FT105 autosuspend entry." >&2
+        exit 1
+    fi
+
+    echo "AUTOSUSPEND EXCLUSION: PASS"
+
+    cmp "$LIBRARY" \
+        "$ARTIFACTS/libfprint-2.so.2.0.0"
+
+    cmp "$WORK/ma_engine_worker" \
+        "$ARTIFACTS/ma_engine_worker"
+
+    (
+        cd "$ARTIFACTS"
+        sha256sum --strict -c SHA256SUMS
+    )
+
+    echo "BUILT AND CANDIDATE ARTIFACTS: IDENTICAL"
+    echo "FT105 FUNCTIONAL BUILD ACCEPTANCE: PASS"
+)
+```
+
+The final PASS message must be present.
+
+If any check fails, stop and investigate. Do not
+promote the candidate or install its artifacts.
+
+The reverse patch check verifies applicability of
+the reverse patch without modifying the source tree.
+
+The ELF check requires the defined driver type
+function, not an exact total number of FT105
+symbols, which may depend on compiler optimization.
+
+The supported-device generator provides a positive
+registration check before the negative autosuspend
+exclusion check.
+
+The artifact comparison binds the inspected build
+outputs to the release candidate.
+
+These commands were verified against the preserved
+final v1.0.0 production build on December 9, 2026,
+using its historical release artifact directory.
+
+This was a verification of existing build outputs,
+not a new v1.0.1 compilation or physical test.
+
+The permanent build-script correction and automated
+integration of these checks remain outstanding.
 
 ## 14. Validated binary identity
 
@@ -585,13 +834,18 @@ resolution simulation on the reference system.
 
 Remaining work includes:
 
-- Independent clean-system validation of the package
-  installation profile.
+- Permanent correction of the Git discovery defect.
+- Regression coverage for patch application isolation
+  and independent functional build acceptance.
+- Full clean-system revalidation on all three reference
+  distributions without temporary workarounds.
 - Automated collection of release environment metadata.
 - Unified execution and reporting across all validation
   categories. Installer fixture regression execution and
   combined reporting are already implemented and validated:
-  157/157 cases across ten suites.
+  157/157 cases across ten suites on each of
+  three reference distributions (471/471 total),
+  plus 102 separate targeted N-01 executions.
   See scripts/run-installer-tests.py and
   scripts/merge-installer-reports.py.
 - Validation on additional supported distributions.
@@ -600,3 +854,46 @@ Do not describe these outstanding tasks as completed.
 
 See DEVELOPMENT.md, TESTING.md and AGENTS.md
 for the broader maintenance requirements.
+
+## 18. Multidistribution laboratory validation
+
+| Component | Debian 13.8 | Mint 22.3 | Mageia 10 |
+|-----------|-------------|-----------|-----------|
+| Desktop | GNOME | XFCE | KDE |
+| Bash | 5.2.37 | 5.2.21 | 5.3.0 |
+| Python | 3.13.5 | 3.12.3 | 3.13.17 |
+| Git | 2.47.3 | 2.43.0 | 2.52.1 |
+
+Debian tool versions were recorded separately
+after N-01 validation.
+
+The original baseline campaign completed the following
+validation categories on each distribution, after
+the documented temporary workarounds:
+
+| Category | Result per distribution |
+|----------|-------------------------|
+| Meson regression programs | 29/29 PASS |
+| Hardware database | 1/1 PASS |
+| Synthetic image | 54/54 PASS |
+| Unprivileged installer fixtures | 110/110 PASS |
+| Ownership installer fixtures | 47/47 PASS |
+
+The original N-01 fixture depended on the existence
+of the real fingerprint storage directory.
+
+This defect was reproduced on Debian and Mageia.
+The corrected fixture is included in v1.0.1.
+
+The separate N-01 validation confirmed identical
+results with the real storage directory present
+and absent on all three distributions.
+
+The production installer was not modified.
+
+See TESTING.md and evidence/n01/README.md.
+
+The laboratory results do not establish physical
+hardware support on Debian or Mageia.
+
+The build infrastructure defect remains open.

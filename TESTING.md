@@ -1,5 +1,8 @@
 # FT105 Testing and Validation
 
+Current source release: v1.0.1.
+Production implementation baseline: v1.0.0.
+
 Historical validation completed on December 6, 2026.
 
 Additional final-build physical validation was completed
@@ -9,6 +12,13 @@ on December 7, 2026. See
 This document distinguishes automated regression tests,
 simulated failure scenarios and physical hardware tests.
 
+The December 9, 2026 laboratory campaigns are
+documented separately from the original production
+validation.
+
+See the multidistribution baseline and N-01
+maintenance release sections below.
+
 ## 1. Release identification
 
 Upstream libfprint version: 1.94.10
@@ -17,7 +27,7 @@ Upstream commit:
 
     0c97a47d8ef405cd577b87058c1e89cae9d242e7
 
-Final release SHA256 checksums:
+Historical v1.0.0 final release SHA256 checksums:
 
     cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0  libfprint-2.so.2.0.0
     b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9  ma_engine_worker
@@ -89,7 +99,8 @@ other fingerprint reader supported by libfprint.
 
 ## 4. Portable build validation
 
-The portable build successfully verified:
+The historical v1.0.0 portable build successfully
+verified:
 
 - Pinned upstream revision.
 - Application of the consolidated project patch.
@@ -428,6 +439,17 @@ biometric validation.
 
 ## Additional validation completed on December 7, 2026
 
+This section retains historical validation evidence.
+
+Its recorded report and source identities predate
+the N-01 fixture correction in v1.0.1.
+
+To reproduce the historical source configuration,
+use the revision identified in VALIDATION_SUMMARY.json.
+
+For current maintenance release regression testing,
+use the corrected v1.0.1 fixture sources.
+
 ### Unified installer fixture regression
 
 | Scope | Result |
@@ -503,7 +525,14 @@ Combined report SHA256:
     66bb35f841c568e5ee973d2d4e00eb4e7bca2951ef259a56842dd13326dcf8ae
 
 All twelve recorded source hashes were subsequently
-verified against the current project files.
+verified against the project files available during
+the December 7 audit resolution.
+
+The historical purge-storage fixture hash is not
+expected to match the corrected v1.0.1 fixture.
+
+The new report identities and source inventories
+are recorded separately below.
 
 The historical cumulative count of 177 installer checks
 is distinct from this unified 157-case fixture regression.
@@ -539,7 +568,7 @@ See [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json)
 for the consolidated machine-readable validation
 summary, source hashes and release artifact identity.
 
-## Public validation report archive
+## Historical v1.0.0 public validation report archive
 
 The [public evidence directory](evidence/README.md)
 contains the following historical validation reports:
@@ -575,3 +604,308 @@ not independent runtime verification.
 
 Raw diagnostic logs and original installer input-run
 reports remain private.
+
+## Historical evidence and document provenance
+
+The original VALIDATION_SUMMARY.json is retained
+byte-identically as historical v1.0.0 evidence.
+
+Its recorded validation source revision is:
+
+    10243c066ce98f9b8e11be083776e197fb141b7d
+
+The historical summary also records a checksum for
+AUDIT_RESOLUTION.md.
+
+That document checksum belongs to the subsequent
+documentation revision:
+
+    3b2426a735f116c21aa96fed76a2052df6a9c8bb
+
+Historical audit document SHA256:
+
+    2901ebc2fa3ee9db237beb495446cc5533ff563017413ef7aeff103b06885f53
+
+This relationship was verified against the Git
+history on December 9, 2026.
+
+The updated audit document in v1.0.1 is not
+expected to have the historical checksum.
+
+The historical summary must therefore be interpreted
+using the recorded evidence and document revisions,
+rather than as an integrity manifest for the current
+working tree.
+
+See VALIDATION_SUMMARY_1.0.1.json for the separate
+maintenance release evidence and current audit
+documentation identity.
+
+## Multidistribution baseline validation - December 9, 2026
+
+### Scope and source identity
+
+The initial laboratory campaign was performed against
+the unchanged public source revision:
+
+    3b2426a735f116c21aa96fed76a2052df6a9c8bb
+
+Each reference distribution was prepared in a
+separate VirtualBox environment.
+
+Original clean-system snapshots and completed
+baseline validation snapshots were preserved.
+
+No physical fingerprint reader was used for these
+virtual machine regression campaigns.
+
+### Reference environments
+
+| Component | Debian 13.8 | Mint 22.3 | Mageia 10 |
+|-----------|-------------|-----------|-----------|
+| Desktop | GNOME | XFCE | KDE |
+| Bash | 5.2.37 | 5.2.21 | 5.3.0 |
+| Python | 3.13.5 | 3.12.3 | 3.13.17 |
+| Git | 2.47.3 | 2.43.0 | 2.52.1 |
+
+The tool versions above identify the recorded
+N-01 validation environments.
+
+Debian tool versions were recorded separately
+after validation.
+
+### Defects identified
+
+Two separate infrastructure defects were identified:
+
+- Git discovery during consolidated patch application.
+- N-01 purge-storage fixture portability.
+
+The Git discovery defect was reproduced on all
+three reference distributions.
+
+The N-01 defect was reproduced on Debian and
+Mageia, where real fingerprint storage was absent.
+
+Successful baseline validation required temporary
+workarounds for the applicable defects.
+
+### Baseline regression results
+
+| Scope | Debian | Mint | Mageia |
+|-------|--------|------|--------|
+| Meson regression programs | 29/29 | 29/29 | 29/29 |
+| Hardware database | 1/1 | 1/1 | 1/1 |
+| Synthetic image | 54/54 | 54/54 | 54/54 |
+| Unprivileged installer | 110/110 | 110/110 | 110/110 |
+| Ownership installer | 47/47 | 47/47 | 47/47 |
+
+The campaign recorded 241/241 successful checks
+per distribution after the documented workarounds.
+
+The aggregate execution count was 723/723.
+
+These counts combine separate validation categories
+for campaign accounting only. They are not a measure
+of unique test coverage or comprehensive correctness.
+
+The original build procedure did not pass without
+the Git discovery workaround.
+
+Final clean-system acceptance remains pending.
+
+## v1.0.1 - N-01 fixture portability validation
+
+Validation date: December 9, 2026.
+
+### Correction identity
+
+The validated correction modifies only:
+
+    scripts/test-installer-purge-storage.sh
+
+Original fixture SHA256:
+
+    d15fb0ef07909a172e1c278ee78c2ee143ece14f847bf8157248faecc7de350e
+
+Corrected fixture SHA256:
+
+    9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f
+
+Correction patch SHA256:
+
+    c820150e5e33ed1f88d00f1ff782c82d2ed297daf016d939a2a053964bcb64af
+
+The tested configuration consists of the original
+public baseline and the corrected fixture.
+
+Release documentation was prepared after validation.
+
+The production installer SHA256 remains:
+
+    dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0
+
+No production installer behavior was modified.
+
+### Targeted regression
+
+The corrected fixture was executed independently
+with real fingerprint storage present and absent
+on each reference distribution.
+
+| Condition | Debian | Mint | Mageia | Total |
+|-----------|--------|------|--------|-------|
+| Real storage present | 17/17 | 17/17 | 17/17 | 51/51 |
+| Real storage absent | 17/17 | 17/17 | 17/17 | 51/51 |
+
+All six executions passed.
+
+All six logs were byte-identical.
+
+Common log SHA256:
+
+    e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821
+
+The targeted regression can be executed as an
+ordinary user:
+
+    bash scripts/test-installer-purge-storage.sh
+
+Expected result:
+
+    PASS: 17/17
+    FAIL: 0/17
+
+Do not modify real fingerprint storage merely
+to satisfy this test fixture.
+
+Present and absent real storage validation
+was performed in controlled laboratory systems.
+
+### Complete installer fixture regression
+
+| Suite | Debian | Mint | Mageia | Total |
+|-------|--------|------|--------|-------|
+| conflicts | 25/25 | 25/25 | 25/25 | 75/75 |
+| manifest | 30/30 | 30/30 | 30/30 | 90/90 |
+| purge-failure | 3/3 | 3/3 | 3/3 | 9/9 |
+| purge-integration | 9/9 | 9/9 | 9/9 | 27/27 |
+| purge-offline | 12/12 | 12/12 | 12/12 | 36/36 |
+| purge-storage | 17/17 | 17/17 | 17/17 | 51/51 |
+| purge | 17/17 | 17/17 | 17/17 | 51/51 |
+| transactions | 11/11 | 11/11 | 11/11 | 33/33 |
+| uninstall | 18/18 | 18/18 | 18/18 | 54/54 |
+| update | 15/15 | 15/15 | 15/15 | 45/45 |
+| Combined | 157/157 | 157/157 | 157/157 | 471/471 |
+
+All thirty selected suite executions passed.
+
+Each distribution completed 110 unprivileged
+cases and 47 isolated ownership cases.
+
+All complete installer regressions were performed
+without the real fingerprint storage directory.
+
+Privileged ownership fixtures were executed using
+sudo on Debian and Mint.
+
+On Mageia, the laboratory user was not authorized
+through sudoers. The required privileged execution
+was completed using su instead.
+
+No privilege configuration changes were made.
+
+Both ownership suite logs were byte-identical
+across the three distributions.
+
+Common manifest.log SHA256:
+
+    5b2a0f784e5775d84a7d93cd803a44652c0bde28eb6f32d0db3e1603ca0b9ac9
+
+Common purge.log SHA256:
+
+    8ce69bec1a46c45739f862e08d0868730248275cc3e6fcfa58c94e4c243d0bc0
+
+### Public report identities
+
+Debian combined report:
+
+    21211e40659428f0fd356bfcb79255dc7dc836157c0cb238dfb3da507ed41399
+
+Mint combined report:
+
+    7a5cc0a5b2159d850ee9669cba86629388257fd3dd664c8c9e5178abe5ac7bd2
+
+Mageia combined report:
+
+    ea35b8570865c52008aa815e9ba3d4e68f80e861bd53335bf801fe2c46d879c2
+
+Derived targeted regression summary:
+
+    33dae9621a4991a56d5a47ac5850755f1a5b3e8a7afa95634e7964e46eb095d9
+
+The three combined reports are original,
+byte-identical machine-readable reports.
+
+Their twelve-source hash inventories are identical
+and match the corrected release sources.
+
+All six original input reports and all thirty
+selected suite logs were verified.
+
+The targeted regression summary is a derived
+record, not an original runner report.
+
+See [N-01 evidence](evidence/n01/README.md).
+
+Verify the new evidence directory:
+
+    (cd evidence/n01 && sha256sum --strict -c SHA256SUMS)
+
+### Evidence preservation
+
+All three evidence archives were copied to the
+maintainer host and independently extracted.
+
+All 111 evidence manifest entries were verified.
+
+All nine laboratory snapshots were preserved:
+
+- Three original clean-system snapshots.
+- Three original baseline validation snapshots.
+- Three N-01 validation snapshots.
+
+The public distribution excludes private recovery
+archives, raw diagnostic logs, original input-run
+reports and environment-specific handover notes.
+
+### Acceptance boundaries
+
+N-01 standalone fixture validation is complete.
+
+The 471 complete installer fixture cases and 102
+separate targeted executions must remain distinct
+from the original baseline campaign.
+
+The production implementation and existing validated
+production binary artifacts remain unchanged.
+
+No new physical biometric tests, PAM validation
+or production installation tests are claimed for
+v1.0.1.
+
+These are maintainer laboratory validation results,
+not independent third-party runtime verification
+or security certification.
+
+The build infrastructure defect remains open.
+
+The original baseline must be revalidated from
+clean reference systems after permanent build
+correction, without temporary workarounds.
+
+See [VALIDATION_SUMMARY_1.0.1.json](VALIDATION_SUMMARY_1.0.1.json)
+for machine-readable maintenance release evidence.
+
+Historical v1.0.0 evidence remains available in
+[VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json).

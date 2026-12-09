@@ -1,6 +1,7 @@
 # FT105 Development History and Design Decisions
 
-Baseline: FT105 v1.0.0
+Source release: FT105 v1.0.1
+Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
 ## 1. Purpose
@@ -728,12 +729,36 @@ to redistribute third-party proprietary components.
 Dependency licensing and public binary distribution
 require separate consideration.
 
+The v1.0.1 source maintenance release incorporates
+the N-01 fixture portability correction, documentation
+updates and multidistribution validation evidence.
+
+The production implementation and existing validated
+binary artifacts remain unchanged from v1.0.0.
+
 ## 27. Remaining engineering work
 
-The current release is functional and validated
-within its documented test scope.
+The original production implementation is functional
+within its documented validation scope.
 
-Potential future improvements include:
+The initial multidistribution laboratory campaign
+revealed a separate build infrastructure defect.
+
+Permanent build correction and clean-system
+revalidation are required before final FT105
+release acceptance.
+
+Current engineering priorities include:
+
+- Permanent Git discovery isolation during patch
+  application and independent build acceptance.
+- Negative IPC and PE loader regression tests
+  before substantial loader hardening.
+- PE loader hardening and validation.
+- Removal of sixteen historical declarations after
+  validation of the hardened FT105 implementation.
+
+Further engineering improvements include:
 
 - Comprehensive PE format validation.
 - Explicit rejection of writable-executable sections.
@@ -762,15 +787,39 @@ FT9201 is a separate fingerprint driver project.
 
     USB ID: 2808:93a9
 
-The intended development sequence is:
+The approved development sequence is:
 
-1. Preserve and document the FT105 baseline.
-2. Complete FT9201 independently.
-3. Validate FT9201 independently.
-4. Integrate both drivers into one libfprint build.
-5. Review opportunities for shared infrastructure.
-6. Validate both devices and shared components.
-7. Prepare general libfprint corrections for review.
+1. Validate the unchanged FT105 baseline across
+   the three reference distributions.
+2. Correct and validate N-01 fixture portability.
+3. Add negative IPC and PE loader regression tests.
+4. Harden the PE loader.
+5. Validate the hardened FT105 implementation.
+6. Remove sixteen historical declarations from
+   ma_sensor.h and ma_capture.h, preserve active
+   interfaces and constants, complete final FT105
+   validation, documentation and recovery material,
+   and prepare a stable FT105 release.
+7. Resume, complete and independently validate
+   standalone FT9201.
+8. Integrate FT105 and FT9201.
+9. Validate the shared architecture.
+10. Prepare general libfprint corrections for
+    independent upstream review.
+
+The initial laboratory execution of step 1 and
+the standalone N-01 validation under step 2
+were completed on December 9, 2026.
+
+Permanent build infrastructure correction and
+full clean-system revalidation are required as
+additional work before proceeding to step 3.
+
+The original production implementation and
+validated artifacts must be preserved throughout.
+
+FT105 will be completed before standalone FT9201
+development resumes.
 
 Shared infrastructure may include the PE loader,
 Windows compatibility functions, worker isolation,
@@ -831,3 +880,45 @@ public documentation.
 
 Never include fingerprint images, templates,
 credentials or authentication memory dumps.
+
+## 31. N-01 fixture portability correction
+
+The multidistribution laboratory campaign identified
+an incorrect dependency of the purge-storage
+fixture on real system storage.
+
+The production installer intentionally checks
+whether real fingerprint storage exists before
+performing its ownership and redirected-path
+validation.
+
+The original fixture mocked the validation helpers
+but did not control this existence condition.
+
+The corrected fixture establishes temporary
+present and absent storage scenarios and limits
+the existence-check substitution to the tested
+storage path.
+
+The fixture also checks that the expected ownership
+validation and redirected-storage rejection branches
+are actually exercised.
+
+No production installer behavior was changed.
+
+The corrected fixture passed identical targeted
+regressions on Debian 13.8, Mint 22.3 and Mageia 10
+with real fingerprint storage present and absent.
+
+All three complete installer fixture regressions
+passed without the temporary storage workaround.
+
+The v1.0.1 source release includes this correction
+and its public evidence.
+
+See AUDIT_RESOLUTION.md, TESTING.md and
+evidence/n01/README.md.
+
+The separate Git discovery build defect remains
+open and requires a permanent correction before
+further FT105 engineering stages.

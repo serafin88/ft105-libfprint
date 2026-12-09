@@ -1,0 +1,158 @@
+{
+  "documentation_sha256": {
+    "AGENTS.md": "542536198f9c56979739a930bf37afccf4d658deae9ef91c226a519c7a86fd1f",
+    "ARCHITECTURE.md": "d6d28ee764f757a34e461bf85a132a029e8e7827e3d52625448fcd87ade6ffa2",
+    "AUDIT_RESOLUTION.md": "390abcb13a7a839c2243707bda79ba25afea5fa1dcb5ab7fd3d941c87e141240",
+    "BUILD_ENVIRONMENT.md": "0dfafa688246a5e76a466a99dfa3977fc0b03b5505f638f088478532c79e8f0f",
+    "CHANGELOG.md": "1f1979d29b4c0e5ac106928df38af91a2a140a23902b3f2cb4f648f34fd8ab34",
+    "DEVELOPMENT.md": "794e9ff7b39fa52310fdfb408252b95ab65fc261805d93715bd4bbd6dba647fa",
+    "ENGINE.md": "e770073119858db0126468c19c22ec0d94a4acd970fefa9a08b43374b3a6aa90",
+    "IPC_AND_REBASE.md": "7515f585581187e99df08d80008a53ea1590209701b3afd4b3a89d50eeb00e0a",
+    "PHYSICAL_VALIDATION.md": "1a7913d443bbd6daf9c3f05c27ab6eef9047235bc103586ef8e1ae29620d83e6",
+    "PROTOCOL.md": "86d0f762909b8039d2b058cc2fa186a0cfbf3ecea62d494a8fd61fc1070f9c3e",
+    "README.md": "67d91fa03632017387036169ac0aa5eb16b737f4ca9721b744f014e036828c70",
+    "SECURITY.md": "ebc7155d7cdeff6f02119ae789e47a54da24cac8692dbaa242a776ce00895563",
+    "SOURCE_PACKAGE.md": "5a06e1b308b8c2469adf02b0e5650d69e30ddd5bbf9f9e5a83c0c3bbfc824fec",
+    "TESTING.md": "e0d82b80f9b1c14abc4dc335ce52c54513ac9be138eb60b028a1f45eec7ef24a",
+    "THIRD_PARTY.md": "01f81b341e045e68dc0bf4c6522487ba87456a320c2392338183b016a2d6e49e",
+    "TROUBLESHOOTING.md": "598e72324950e4a9f01d3829ee0834f6d20f1dc268ba519e465734db8c1108e9"
+  },
+  "functional_build_acceptance": {
+    "diagnostic_commands_verified": true,
+    "document": "BUILD_ENVIRONMENT.md",
+    "new_compilation_performed": false,
+    "section": "13.1",
+    "verification_reference": "Preserved v1.0.0 build"
+  },
+  "historical_evidence": {
+    "audit_document_revision": "3b2426a735f116c21aa96fed76a2052df6a9c8bb",
+    "audit_document_sha256": "2901ebc2fa3ee9db237beb495446cc5533ff563017413ef7aeff103b06885f53",
+    "summary": "VALIDATION_SUMMARY.json",
+    "summary_sha256": "c8cf4c6ed36f575ed983ac3ac8b679590833d2d3f70bc91e7654de51f5c7ec55",
+    "validated_artifacts": {
+      "libfprint-2.so.2.0.0": "cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0",
+      "ma_engine_worker": "b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9"
+    },
+    "validated_runtime_release": "1.0.0",
+    "validation_source_revision": "10243c066ce98f9b8e11be083776e197fb141b7d"
+  },
+  "initial_laboratory_campaign": {
+    "aggregate_recorded_checks": 723,
+    "distributions": [
+      "Linux Mint 22.3 XFCE",
+      "Debian 13.8 GNOME",
+      "Mageia 10 KDE"
+    ],
+    "failed_checks_after_workarounds": 0,
+    "full_clean_system_acceptance": false,
+    "results_per_distribution": {
+      "hardware_database_checks": 1,
+      "meson_regression_programs": 29,
+      "ownership_installer_cases": 47,
+      "synthetic_image_cases": 54,
+      "total_recorded_checks": 241,
+      "unprivileged_installer_cases": 110
+    },
+    "source_revision": "3b2426a735f116c21aa96fed76a2052df6a9c8bb",
+    "temporary_workarounds_required": true
+  },
+  "limitations": [
+    "No new production binaries.",
+    "No new physical biometric validation.",
+    "No new PAM or production installation validation.",
+    "No independent third-party runtime verification.",
+    "No independent security certification.",
+    "Full clean-system revalidation remains pending.",
+    "Historical, baseline and N-01 test counts are separate."
+  ],
+  "n01_validation": {
+    "combined_installer": {
+      "failed": 0,
+      "ownership_cases": 141,
+      "passed": 471,
+      "passed_suites": 30,
+      "total": 471,
+      "unprivileged_cases": 330
+    },
+    "evidence_integrity": {
+      "archives_verified": 3,
+      "input_reports_verified": 6,
+      "manifest_entries_verified": 111,
+      "source_hash_checks": 36,
+      "suite_logs_verified": 30
+    },
+    "priority": "P2",
+    "scope": "Standalone fixture validation",
+    "separate_targeted_regression": {
+      "failed": 0,
+      "passed": 102,
+      "storage_absent_cases": 51,
+      "storage_present_cases": 51,
+      "total": 102
+    },
+    "status": "RESOLVED"
+  },
+  "open_findings": {
+    "F-04_A-03": "OPEN",
+    "F-06_A-01": "OPEN",
+    "F-08_A-02": "OPEN",
+    "build_infrastructure": {
+      "proposed_priority": "P1",
+      "reproduced_distributions": 3,
+      "status": "OPEN",
+      "workaround_documented": true
+    }
+  },
+  "production_changes": {
+    "build_script": false,
+    "driver": false,
+    "installer": false,
+    "upstream_patch": false,
+    "worker": false
+  },
+  "production_implementation_baseline": "1.0.0",
+  "project": "FT105 libfprint",
+  "public_evidence": {
+    "derived_targeted_summaries": 1,
+    "directory": "evidence/n01",
+    "manifest_sha256": "98d5ffc88493ea799d2392a8170b74213ef541b4628edd44c22f04544b67ca0a",
+    "original_combined_reports": 3,
+    "original_input_reports_published": false,
+    "raw_logs_published": false,
+    "reports_sha256": {
+      "installer-fixtures-debian.json": "21211e40659428f0fd356bfcb79255dc7dc836157c0cb238dfb3da507ed41399",
+      "installer-fixtures-mageia.json": "ea35b8570865c52008aa815e9ba3d4e68f80e861bd53335bf801fe2c46d879c2",
+      "installer-fixtures-mint.json": "7a5cc0a5b2159d850ee9669cba86629388257fd3dd664c8c9e5178abe5ac7bd2",
+      "targeted-regression.json": "33dae9621a4991a56d5a47ac5850755f1a5b3e8a7afa95634e7964e46eb095d9"
+    },
+    "sanitized_combined_reports": 0
+  },
+  "release": "1.0.1",
+  "release_type": "source-maintenance",
+  "schema_version": 1,
+  "tested_source_configuration": {
+    "baseline_revision": "3b2426a735f116c21aa96fed76a2052df6a9c8bb",
+    "corrected_fixture": "scripts/test-installer-purge-storage.sh",
+    "corrected_fixture_sha256": "9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f",
+    "documentation_prepared_after_validation": true,
+    "test_source_sha256": {
+      "scripts/install-ft105.sh": "dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0",
+      "scripts/run-installer-tests.py": "05157f78ffd9616cc727efbeed85b9b610a7415f7098c1ffe4f35f8014c65d20",
+      "scripts/test-installer-conflicts.sh": "33a4979445db274f0091b6abcdb1bd92b24f0152a5e0d3388adcdacb9f12adb0",
+      "scripts/test-installer-manifest.sh": "f0768d2a0729aaa5d98dd2770a4c3cb0d60e955b128d8e3d35320b21279d7292",
+      "scripts/test-installer-purge-failure.sh": "c25c6357d16796fa42e83f10ba0dd4cb3a35e6aeef3bfc8029de42d9f177a080",
+      "scripts/test-installer-purge-integration.sh": "84010db435f7db74a782f104885d5fa5abce7934a053e9bbfda25bee57d30868",
+      "scripts/test-installer-purge-offline.sh": "950c5b57d09b62879256fc109c967f44c677d717382fc795b3628960462f49cc",
+      "scripts/test-installer-purge-storage.sh": "9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f",
+      "scripts/test-installer-purge.sh": "d2f2f6a2f10cc7baedcaa79eec32fcbbfdfb3110d6f794cc017f9314ce7e544d",
+      "scripts/test-installer-transactions.sh": "89d47aa266c1948ff7e106e084d22d9101559fd248478371f63ef1596f2c992c",
+      "scripts/test-installer-uninstall.sh": "523885e116dd590914382540816c3ea62ca26f2663e2cabd8da67697de6f5e3e",
+      "scripts/test-installer-update.sh": "80d8df3e841ecf071b15b2b8a17d5e5edb2d7b30bf7c63af6b436e13ac011574"
+    }
+  },
+  "upstream": {
+    "commit": "0c97a47d8ef405cd577b87058c1e89cae9d242e7",
+    "version": "1.94.10"
+  },
+  "validation_date": "2026-12-09"
+}

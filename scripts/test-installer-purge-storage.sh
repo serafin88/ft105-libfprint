@@ -12,6 +12,9 @@ source scripts/install-ft105.sh
 TEMP="$(mktemp -d)"
 trap 'rm -rf -- "$TEMP"' EXIT
 
+# Keep simulated storage independent of the host filesystem.
+mkdir "$TEMP/present-storage"
+
 PASS=0
 FAIL=0
 TOTAL=0
@@ -21,14 +24,42 @@ test_case() (
     local TEST_FAILURE="$2"
     local EXPECTED="$3"
     local RC=0
+    local STORAGE_MODE="${4:-present}"
+    local FIXTURE_STATE
 
     STATE="/var/lib/fprint"
+
+    case "$STORAGE_MODE" in
+        present)
+            FIXTURE_STATE="$TEMP/present-storage"
+            ;;
+        absent)
+            FIXTURE_STATE="$TEMP/absent-storage"
+            ;;
+        *)
+            echo "ERROR: Invalid fixture storage mode." >&2
+            exit 1
+            ;;
+    esac
+
+    # Redirect only the storage existence predicates.
+    # All other tests retain the original Bash semantics.
+    function [ {
+        if [[ $# == 3 && $3 == ']' &&
+              $2 == /var/lib/fprint &&
+              ( $1 == -e || $1 == -L ) ]]; then
+            builtin [ "$1" "$FIXTURE_STATE" ]
+        else
+            builtin [ "$@"
+        fi
+    }
 
     check_conflicts() {
         test "$TEST_FAILURE" != conflicts
     }
 
     validate_owned_directory() {
+        echo "FIXTURE: Storage ownership check." >&2
         test "$TEST_FAILURE" != unsafe-directory
     }
 
@@ -105,6 +136,33 @@ test_case() (
 
     cat "$TEMP/result.log"
 
+    # Verify that the relevant storage branch was exercised.
+    case "$TEST_FAILURE" in
+        none|unsafe-directory|redirected-storage)
+            if ! grep -Fxq \
+                'FIXTURE: Storage ownership check.' \
+                "$TEMP/result.log"; then
+                echo "RESULT: FAIL (storage check not reached)"
+                exit 1
+            fi
+            ;;
+        empty-environment)
+            if grep -Fxq \
+                'FIXTURE: Storage ownership check.' \
+                "$TEMP/result.log"; then
+                echo "RESULT: FAIL (absent storage checked)"
+                exit 1
+            fi
+            ;;
+    esac
+
+    if [ "$TEST_FAILURE" = redirected-storage ] &&
+       ! grep -Fxq 'ERROR: Redirected fingerprint storage.' \
+           "$TEMP/result.log"; then
+        echo "RESULT: FAIL (redirected storage not detected)"
+        exit 1
+    fi
+
     if [ "$RC" -eq "$EXPECTED" ]; then
         if [ "$EXPECTED" -ne 0 ] ||
            grep -qx 'STANDARD PURGE STORAGE: PASS' \
@@ -129,8 +187,8 @@ run_case() {
     fi
 }
 
-run_case "01 STANDARD ENABLED CONFIGURATION" none 0
-run_case "02 STANDARD DISTRIBUTION CONFIGURATION" empty-environment 0
+run_case "01 STANDARD ENABLED CONFIGURATION" none 0 present
+run_case "02 STANDARD DISTRIBUTION CONFIGURATION" empty-environment 0 absent
 run_case "03 REJECT CONFIGURATION CONFLICT" conflicts 1
 run_case "04 REJECT CUSTOM STORAGE PATH" custom-path 1
 run_case "05 REJECT CUSTOM STATE DIRECTORY" state-directory 1

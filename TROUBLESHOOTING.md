@@ -1,6 +1,7 @@
 # FT105 Troubleshooting and Recovery
 
-Baseline: FT105 v1.0.0
+Source release: FT105 v1.0.1
+Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
 ## 1. Purpose
@@ -667,9 +668,16 @@ Verify the upstream tag:
 
     git -C libfprint rev-parse 'v1.94.10^{commit}'
 
-Use the portable build script:
+Use the portable build script with the required
+temporary Git discovery isolation workaround.
 
-    bash scripts/build.sh
+Run from the project root:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+See section 34 for diagnosis of the known
+Git discovery build defect.
 
 Run the build as a regular user.
 
@@ -757,6 +765,13 @@ the coverage requirement.
 
 Do not remove failing tests simply to obtain
 a successful release.
+
+If all expected tests pass but FT105 is absent
+from the compiled library, investigate the known
+Git discovery defect described in section 34.
+
+Passing the existing build checks is not sufficient
+to establish functional inclusion of FT105.
 
 ## 27. ABI compatibility problems
 
@@ -942,3 +957,92 @@ that used simulated data.
 
 The objective is reliable and maintainable
 authentication, not merely a successful test run.
+
+## 34. Build succeeds but FT105 is missing
+
+### Symptoms
+
+The build script reports success and creates a
+release candidate, but FT105 is missing from the
+generated driver registration or compiled library.
+
+The normal regression programs and hardware database
+checks may still pass.
+
+### Cause
+
+Git can discover the enclosing project repository
+when applying the consolidated patch to the extracted
+upstream source.
+
+The patch application may skip all eight intended
+target files and still return success.
+
+The defect was reproduced on Debian 13.8,
+Linux Mint 22.3 and Mageia 10.
+
+### Temporary workaround
+
+Do not install the affected candidate.
+
+Preserve it separately as diagnostic evidence.
+The build script will not overwrite an existing
+release-candidate directory.
+
+From the project root, as a regular user:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+This restricts Git repository discovery during
+the build and prevents discovery of the enclosing
+project repository from the extracted source tree.
+
+### Acceptance
+
+Independently verify:
+
+- Actual application of the consolidated patch.
+- FT105 registration in the generated configuration.
+- Required FT105 compiled objects and symbols.
+- Registration of USB identifier 3274:8002.
+- Correct FT105 runtime autosuspend exclusion.
+
+Do not rely only on a successful exit status,
+the existing regression count or the candidate
+checksum manifest.
+
+The permanent correction remains pending in v1.0.1.
+
+## 35. Installer purge-storage fixture portability
+
+The original N-01 fixture depended on the existence
+of the real /var/lib/fprint directory.
+
+It could therefore report false failures when testing
+redirected or unsafe fingerprint storage on systems
+without that directory.
+
+Version 1.0.1 corrects the test fixture by using
+controlled temporary storage conditions.
+
+The production installer and its ownership and
+storage validation checks remain unchanged.
+
+The corrected fixture can be executed as a regular
+user:
+
+    bash scripts/test-installer-purge-storage.sh
+
+Expected result:
+
+    PASS: 17/17
+    FAIL: 0/17
+
+Do not create, remove or change the real fingerprint
+storage directory merely to satisfy the fixture.
+
+The corrected fixture passed with real storage both
+present and absent on all three reference systems.
+
+See evidence/n01/README.md for validation evidence.

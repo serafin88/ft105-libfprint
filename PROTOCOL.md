@@ -1,7 +1,16 @@
 # FT105 USB Protocol and Image Processing
 
-Baseline: FT105 v1.0.0
+Production implementation baseline: FT105 v1.0.0
+Applicable source release: FT105 v1.0.1
 Documented: December 7, 2026
+Release applicability updated: December 9, 2026
+
+The v1.0.1 source maintenance release does not
+modify the FT105 USB protocol, sensor initialization,
+calibration, capture or image processing.
+
+The documented production behavior remains that
+of the validated v1.0.0 implementation.
 
 ## 1. Scope
 

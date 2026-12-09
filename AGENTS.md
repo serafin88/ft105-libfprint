@@ -1,7 +1,8 @@
 # FT105 Maintainer and AI Agent Instructions
 
-Baseline: FT105 v1.0.0
-Updated: December 7, 2026
+Source release: FT105 v1.0.1
+Production implementation baseline: FT105 v1.0.0
+Updated: December 9, 2026
 
 ## 1. Project purpose
 
@@ -31,7 +32,10 @@ Before proposing significant changes, consult:
 | PHYSICAL_VALIDATION.md | Final-build physical validation |
 | IPC_AND_REBASE.md | IPC compatibility and upstream rebase policy |
 | AUDIT_RESOLUTION.md | Independent audit findings and resolution status |
-| VALIDATION_SUMMARY.json | Machine-readable validation evidence summary |
+| VALIDATION_SUMMARY.json | Historical v1.0.0 validation evidence |
+| VALIDATION_SUMMARY_1.0.1.json | Maintenance release validation evidence |
+| evidence/n01/README.md | N-01 multidistribution evidence |
+| SOURCE_PACKAGE.md | Source distribution identity |
 | evidence/README.md | Public validation reports and provenance |
 | TROUBLESHOOTING.md | Diagnostics and recovery |
 | THIRD_PARTY.md | Provenance and licensing |
@@ -128,11 +132,11 @@ Consolidated patch:
 
     patches/libfprint-1.94.10-ft105.patch
 
-Final validated library SHA256:
+Historical v1.0.0 final validated library SHA256:
 
     cbb828970e74a492b86fbbf3800caa61bd26fe1cfb0bbbcd987cf3aedbe5a1c0
 
-Final validated worker SHA256:
+Historical v1.0.0 final validated worker SHA256:
 
     b50747fc32d1d50d5b26bef108e7c1c7c02667465e6d189d59144e903b2f0fc9
 
@@ -244,9 +248,18 @@ See ENGINE.md and THIRD_PARTY.md.
 
 ## 11. Build and release management
 
-Build as an ordinary user:
+Build as an ordinary user from the project root.
 
-    bash scripts/build.sh
+Until permanent correction of the known Git
+discovery build defect, use:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+The unchanged build script may otherwise skip
+patch targets without reporting failure.
+
+See BUILD_ENVIRONMENT.md and TROUBLESHOOTING.md.
 
 Preserve the pinned upstream baseline.
 
@@ -257,6 +270,17 @@ Preserve the explicit production source inventory.
 Build independent release candidates.
 
 Verify candidate checksums before promotion.
+
+Independently verify actual patch application,
+FT105 driver registration, required compiled
+objects and symbols, USB ID 3274:8002 support,
+and the FT105 runtime autosuspend exclusion.
+
+Do not accept a build solely because compilation,
+existing regression tests or manifest verification
+succeeded.
+
+A candidate missing FT105 must not be promoted.
 
 The current release build expects 29 passing
 driver and unit regression test programs.
@@ -339,6 +363,19 @@ physical hardware testing.
 Never claim that all historical tests were
 performed against the latest binary revision.
 
+The corrected N-01 fixture is independent of
+the existence of real fingerprint storage.
+
+Do not create, remove or change real fingerprint
+storage merely to satisfy the fixture.
+
+Preserve the distinction between historical
+v1.0.0 evidence and v1.0.1 fixture validation.
+
+N-01 standalone validation is complete.
+Full clean-system release validation remains
+pending after permanent build correction.
+
 See TESTING.md for existing evidence.
 
 ## 15. Biometric privacy
@@ -386,6 +423,12 @@ security audit.
 FT9201 is a separate FocalTech driver project.
 
     USB ID: 2808:93a9
+
+Complete FT105 before resuming standalone
+FT9201 development.
+
+Follow the approved development sequence in
+DEVELOPMENT.md.
 
 Preserve and validate both drivers independently
 before combining them.

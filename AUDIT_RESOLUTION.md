@@ -1,8 +1,15 @@
 # FT105 Independent Audit Resolution
 
-Date: December 7, 2026
+Original audit date: December 7, 2026
 Project: FT105 libfprint
-Release: 1.0.0
+Audited production baseline: 1.0.0
+Current source release: 1.0.1
+
+Sections 1 through 16 retain the original audit
+context and subsequent resolution updates.
+
+Section 17 records the December 9 maintainer
+laboratory campaigns and maintenance release status.
 
 ## 1. Original audit
 
@@ -51,8 +58,9 @@ resolution testing.
 Remaining limitations:
 
 - No complete historical package snapshot.
-- No independent clean-system validation using
-  only the recommended dependency profile.
+- No demonstrated clean-system build using only
+  the exact recommended dependency profile, without
+  the documented temporary build workaround.
 - No demonstrated binary reproducibility.
 
 ## 4. Installer regression
@@ -345,7 +353,7 @@ response to its findings.
 | F-01 | Validation evidence revision binding | Addressed |
 | F-02 | Documentation indexes | Addressed |
 | F-03 | Historical API declarations | Documented; source cleanup deferred |
-| F-04 | Clean-system build verification | Open; validation planned |
+| F-04 | Clean-system build verification | Open; initial campaign completed with workarounds |
 | F-05 | External engine availability | Open; maintenance planning |
 | F-06 | PE loader hardening | Open; priority P1 |
 | F-07 | Public validation reports | Addressed within publication scope |
@@ -397,15 +405,19 @@ recorded separately.
 Raw diagnostic logs and original installer input-run
 reports remain private.
 
-### 16.3 Planned clean-system build validation
+### 16.3 Clean-system build validation
 
 F-04 remains open.
 
-The maintainer plans to establish an isolated,
-multi-distribution build validation environment
-on a separate physical computer.
+The initial multidistribution laboratory campaign
+was completed on December 9, 2026.
 
-Reference virtual machine configuration:
+The original planning parameters are retained below
+for historical context. See section 17 for the
+actual reference distributions, results and
+remaining acceptance requirements.
+
+Originally proposed virtual machine configuration:
 
 - Hypervisor: VirtualBox.
 - Architecture: x86_64.
@@ -417,13 +429,13 @@ Reference virtual machine configuration:
 - Parallel build jobs: 2.
 - One active virtual machine at a time.
 
-Initial distribution targets:
+Originally proposed distribution targets:
 
 - Linux Mint 22.3.
 - Ubuntu 24.04 LTS.
 - Debian 13.
 
-Additional distribution targets:
+Originally proposed additional distribution targets:
 
 - Fedora.
 - openSUSE.
@@ -452,17 +464,28 @@ Successful compilation does not establish physical
 reader compatibility, PAM integration, statistical
 biometric accuracy or bit-for-bit reproducibility.
 
-The validation environment is planned, not yet
-established or tested.
+The laboratory environment has now been established
+and used for the initial reference campaign.
+
+Successful builds required temporary Git discovery
+isolation. Final clean-system acceptance remains
+pending after permanent build infrastructure
+correction.
 
 See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md).
 
 ### 16.4 Deferred historical declaration cleanup
 
 The historical declarations identified under F-03
-will be removed in a separate source change after
-standalone FT9201 development is completed,
-preferably before shared architecture work begins.
+will be removed in a separate FT105 source change
+after PE loader hardening and validation.
+
+FT105 must complete its final validation and stable
+release preparation before standalone FT9201
+development resumes.
+
+This supersedes the earlier development sequence
+that placed the declaration cleanup after FT9201.
 
 The existing validated FT105 baseline must remain
 available.
@@ -531,7 +554,7 @@ Expand validation to additional physical reader
 specimens, Linux distributions and continuous
 integration infrastructure.
 
-The planned virtual build laboratory contributes
+The established virtual build laboratory contributes
 to distribution-level build validation but does
 not replace physical hardware testing.
 
@@ -540,8 +563,12 @@ not replace physical hardware testing.
 The second audit documentation corrections preserve
 the validated FT105 v1.0.0 production implementation.
 
-No production source changes, replacement binaries
-or newly executed validation tests are claimed.
+The December 7 documentation corrections did not
+include production source changes, replacement
+binaries or newly executed validation tests.
+
+The subsequent December 9 laboratory campaigns
+are recorded separately in section 17.
 
 Historical validation evidence remains associated
 with its recorded source and artifact identities.
@@ -551,3 +578,172 @@ Open engineering and security findings remain open.
 This section records the maintainer's response
 to the second audit, not an independent audit
 verdict or security certification.
+
+## 17. Multidistribution validation and v1.0.1
+
+Validation date: December 9, 2026.
+
+This section records subsequent maintainer laboratory
+validation, not a new independent third-party audit.
+
+### 17.1 Initial reference campaign
+
+Tested public source revision:
+
+    3b2426a735f116c21aa96fed76a2052df6a9c8bb
+
+Actual reference distributions:
+
+- Linux Mint 22.3 XFCE.
+- Debian 13.8 GNOME.
+- Mageia 10 KDE.
+
+The original clean-system snapshots and completed
+validation snapshots were preserved.
+
+All three distributions reproduced a build
+infrastructure defect involving Git repository
+discovery during consolidated patch application.
+
+The N-01 fixture portability defect was reproduced
+on Debian and Mageia.
+
+After the documented temporary workarounds, each
+distribution passed:
+
+- Meson regression: 29/29.
+- Hardware database validation: 1/1.
+- Synthetic image regression: 54/54.
+- Installer fixtures: 157/157.
+
+These results describe the original baseline
+campaign with workarounds. They do not establish
+successful execution of the unchanged build
+procedure without workarounds.
+
+### 17.2 N-01 - Installer fixture portability
+
+Priority: P2.
+Status: RESOLVED - standalone validation complete.
+
+The original purge-storage fixture depended on
+the existence of the real fingerprint storage
+directory.
+
+On systems without that directory, the mocked
+ownership and redirected-storage checks could
+be bypassed, producing false regression failures.
+
+The corrected fixture uses controlled temporary
+storage conditions and explicitly verifies that
+the expected validation branch is exercised.
+
+Only the test fixture was modified:
+
+    scripts/test-installer-purge-storage.sh
+
+Corrected fixture SHA256:
+
+    9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f
+
+The production installer remains unchanged.
+
+| Scope | Debian | Mint | Mageia |
+|-------|--------|------|--------|
+| Real storage present | 17/17 | 17/17 | 17/17 |
+| Real storage absent | 17/17 | 17/17 | 17/17 |
+| Unprivileged | 110/110 | 110/110 | 110/110 |
+| Ownership | 47/47 | 47/47 | 47/47 |
+| Combined | 157/157 | 157/157 | 157/157 |
+
+Combined installer cases: 471/471 PASS.
+
+Separate targeted executions: 102/102 PASS.
+
+All six targeted regression logs were byte-identical.
+Both ownership suite logs were also byte-identical
+across the three distributions.
+
+The complete corrected installer regressions
+required no real fingerprint storage workaround.
+
+All three original evidence archives were copied
+to the maintainer host. All 111 manifest entries,
+six original input reports and thirty selected
+suite logs were verified.
+
+The three original combined reports and a derived
+targeted regression summary are available in:
+
+    evidence/n01/
+
+The corrected fixture is included in source
+release v1.0.1.
+
+### 17.3 Build infrastructure defect
+
+Status: OPEN.
+Proposed priority: P1.
+
+The unchanged build script may discover the
+enclosing project Git repository when applying
+the consolidated patch to extracted upstream sources.
+
+Git can skip all eight intended patch target files
+while returning a successful exit status.
+
+The resulting build may omit FT105 registration,
+required compiled objects and symbols, and support
+for USB identifier 3274:8002.
+
+The existing autosuspend exclusion check can pass
+even when FT105 itself is absent.
+
+The defect was reproduced on all three reference
+distributions.
+
+Temporary workaround, from the project root:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+The permanent correction must include regression
+coverage for Git discovery isolation and independent
+functional verification that FT105 was included.
+
+Do not promote an affected build candidate.
+
+The build script remains unchanged in v1.0.1.
+
+The executable functional build acceptance
+procedure is documented in BUILD_ENVIRONMENT.md,
+section 13.1.
+
+Its diagnostic commands were verified against the
+preserved final v1.0.0 production build.
+
+This does not constitute a new compilation or
+resolution of the underlying build defect.
+
+### 17.4 Remaining acceptance requirements
+
+F-04 / A-03 remain OPEN.
+
+Full clean-system multidistribution revalidation
+is required after permanent build correction.
+
+F-06 / A-01 and F-08 / A-02 remain open
+priority P1 engineering items.
+
+The N-01 correction does not resolve these
+separate engineering findings.
+
+No new production binaries, production installation,
+PAM validation or physical biometric validation
+are claimed for v1.0.1.
+
+Historical v1.0.0 evidence retains its original
+source and binary identities.
+
+See TESTING.md, BUILD_ENVIRONMENT.md and
+VALIDATION_SUMMARY_1.0.1.json.

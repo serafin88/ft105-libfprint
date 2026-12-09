@@ -1,11 +1,43 @@
 # Microarray FT105 Linux Driver
 
+Current source release: **v1.0.1**.
+Release type: maintenance and test infrastructure update.
+Production implementation baseline: v1.0.0.
+Upstream libfprint: v1.94.10.
+
 Linux fingerprint reader support for the Microarray FT105
 (USB ID `3274:8002`), integrated with libfprint and fprintd.
 
 The project provides fingerprint enrollment, verification,
 identification and integration with standard Linux biometric
 authentication mechanisms.
+
+## Release status
+
+Version 1.0.1 resolves the N-01 installer fixture
+portability defect. The production driver, matching
+worker, installer and proprietary engine integration
+remain unchanged.
+
+The corrected fixture passed all 157 installer cases
+on each of Debian 13.8, Linux Mint 22.3 and Mageia 10.
+
+A further 102 targeted regression executions passed
+with the real fingerprint storage directory present
+and absent.
+
+**Known build issue:** when building from a Git checkout,
+the enclosing repository may cause Git to skip the
+project patch without reporting failure.
+
+Use the documented temporary workaround in the
+[build instructions](#building-from-source).
+
+Do not install a candidate merely because compilation
+and the existing automated build checks succeeded.
+
+Full clean-system release validation remains pending
+after permanent correction of this build defect.
 
 ## Features
 
@@ -264,9 +296,38 @@ The development libraries required by libfprint and OpenSSL 3
 must also be installed. Exact package names depend on the
 distribution.
 
-Run the build as a regular user:
+### Required build workaround
 
-    bash scripts/build.sh
+The unchanged build script has a known Git repository
+discovery defect.
+
+The upstream source is extracted below the project
+build directory. Git may discover the enclosing
+project repository when applying the consolidated
+patch.
+
+The patch can then be skipped while Git reports
+success. Compilation may complete without FT105
+being registered or linked into libfprint.
+
+The defect was reproduced on all three laboratory
+reference distributions.
+
+Until the permanent correction is available, run
+the following commands from the project root as
+a regular user:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+This isolates Git discovery from the enclosing
+project repository during the build.
+
+The workaround does not modify production sources
+or the installed system.
+
+See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md)
+for additional build acceptance requirements.
 
 The build script:
 
@@ -290,8 +351,23 @@ Building does not modify the installed system driver.
 
 The build creates release-candidate/, not release/.
 
-For a first installation with no existing release directory,
-validate and promote the candidate:
+Before promotion, independently verify that FT105
+is registered and compiled into libfprint, that the
+USB identifier 3274:8002 is supported, and that the
+generated hardware database correctly excludes FT105
+from runtime autosuspend.
+
+The absence of FT105 from the hardware database alone
+is insufficient: a build without FT105 could also
+appear to satisfy that exclusion.
+
+See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md)
+section 13.1 for the executable acceptance checks. A candidate that fails these checks must
+not be installed.
+
+Only after functional build acceptance, for a first
+installation with no existing release directory,
+validate the manifest and promote the candidate:
 
     (cd release-candidate && sha256sum --strict -c SHA256SUMS)
     test ! -e release && test ! -L release && mv release-candidate release
@@ -301,14 +377,32 @@ Preserve an existing release before promoting a replacement.
 ## Testing
 
 The project has undergone automated regression testing and
-physical testing on two independent computers.
+physical testing of one FT105 reader on two computers.
 
 Validated operations include installation, updates,
 enrollment, verification, password fallback, hotplug,
 restarts, suspend-to-idle, suspend-to-RAM, hibernation
 and uninstallation.
 
-See TESTING.md for detailed results and test limitations.
+The v1.0.1 maintenance release adds the following
+installer fixture validation:
+
+- Debian 13.8 GNOME: 157/157 PASS.
+- Linux Mint 22.3 XFCE: 157/157 PASS.
+- Mageia 10 KDE: 157/157 PASS.
+- Separate targeted storage regressions: 102/102 PASS.
+
+All six targeted regression logs were byte-identical.
+No workaround involving the real fingerprint storage
+directory was required for the complete corrected
+installer regressions.
+
+These are isolated fixture tests, not new physical
+biometric or production installation tests.
+
+See [TESTING.md](TESTING.md) and
+[evidence/n01/README.md](evidence/n01/README.md)
+for detailed results and test limitations.
 
 ## Security and privacy
 
@@ -340,6 +434,10 @@ captures or other sensitive authentication data.
   for the FT105.
 - The current portable build is based on a pinned libfprint
   release and requires validation when rebased.
+- The known Git discovery build defect requires the
+  documented temporary workaround.
+- Full clean-system release validation after permanent
+  build correction remains pending.
 
 ## Documentation index
 
@@ -361,7 +459,10 @@ original development conversations.
 | [PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md) | Final-build physical validation |
 | [IPC_AND_REBASE.md](IPC_AND_REBASE.md) | IPC compatibility and upstream rebase policy |
 | [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md) | Independent audit findings and resolution status |
-| [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json) | Machine-readable validation evidence summary |
+| [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json) | Historical v1.0.0 validation evidence |
+| [VALIDATION_SUMMARY_1.0.1.json](VALIDATION_SUMMARY_1.0.1.json) | v1.0.1 maintenance release validation |
+| [evidence/n01/README.md](evidence/n01/README.md) | N-01 multidistribution evidence |
+| [SOURCE_PACKAGE.md](SOURCE_PACKAGE.md) | Source distribution identity and preparation |
 | [evidence/README.md](evidence/README.md) | Public validation reports and integrity manifest |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Source provenance and licensing |
 | [AGENTS.md](AGENTS.md) | Maintainer and AI agent instructions |
