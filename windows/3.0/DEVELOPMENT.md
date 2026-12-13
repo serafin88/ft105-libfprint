@@ -38,3 +38,21 @@ release updates the visible version label. The same 3.0 executable passed
 startup, Help and bound-driver diagnostics on Windows 10 build 19045 and
 Windows 11 build 26300. Real driver changes require separate authorization.
 Check both readers after any maintenance affecting a shared test system.
+
+## Resume from a fresh checkout
+
+Start in `windows/3.0`. Verify `downloads/SHA256SUMS` and
+`source/CHECKPOINT-SHA256SUMS` from their respective directories. The build
+runs directly from this tree on Windows with the prerequisites above.
+It does not require the old checkpoint ZIPs, external DevTools or prior
+operator logs. Use the same built EXE for the second-OS smoke test and
+verify its SHA256 before execution.
+
+When changing runtime source, update dependent literal hashes and sizes
+from the changed files toward the launcher. Refresh the package manifest
+and its build-script pin, then regenerate the checkpoint manifest last.
+
+Historical test logs, harnesses and screenshots are outside this source
+snapshot. The upstream driver package is acquired separately. Keep the
+published binary and SHA256 for release provenance. The protected
+deployment path was outside the final portable 3.0 smoke test.
