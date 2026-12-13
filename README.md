@@ -12,6 +12,19 @@ The project provides fingerprint enrollment, verification,
 identification and integration with standard Linux biometric
 authentication mechanisms.
 
+## Windows 10 and 11
+
+**FT105 Fingerprint Driver Manager 3.0** is a portable Windows x64 application
+for the Microarray FT105 (USB ID `3274:8002`). Extract the ZIP to a writable
+folder and run `FT105.exe` from a standard user session. The application
+can download and verify the Microarray driver package separately.
+
+- [Download portable ZIP](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105-3.0-x64.zip)
+- [Download standalone EXE](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105.exe)
+- [SHA256 checksums](windows/3.0/downloads/SHA256SUMS)
+- [English user guide](windows/3.0/source/README-EN.txt) · [Český návod](windows/3.0/source/README-CZ.txt)
+- [Windows source code](windows/3.0/source) · [Build and maintenance guide](windows/3.0/DEVELOPMENT.md)
+
 ## Release status
 
 Version 1.0.1 resolves the N-01 installer fixture
