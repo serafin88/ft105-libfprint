@@ -1,0 +1,33 @@
+FT105 Fingerprint Driver Manager 3.0
+Copyright (C) 2026 Tomas Vafek
+
+SPDX-License-Identifier: LGPL-2.1-or-later
+
+The original FT105 manager code, PowerShell scripts,
+C# launcher, build and deployment tools, documentation
+and application icon are licensed under the GNU Lesser
+General Public License, version 2.1 or, at your option,
+any later version.
+
+This software is distributed in the hope that it will
+be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+See LICENSE for the complete license text.
+
+The FT105 application icon (FT105.ico) was created
+with ChatGPT assistance specifically for this project.
+
+The proprietary Microarray fingerprint driver is not
+covered by this license and is not included in this
+distribution. It must be obtained separately.
+
+Corresponding source code and build instructions:
+https://github.com/serafin88/ft105-libfprint/tree/main/windows/3.0
+
+See THIRD_PARTY.md in the repository for additional
+component provenance and licensing information.
+
+Original validated release source:
+https://github.com/serafin88/ft105-libfprint/tree/d89ed836ede0f65da5a0e4311c3dca409b2b12ef/windows/3.0/source

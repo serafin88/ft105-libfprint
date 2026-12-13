@@ -17,3 +17,18 @@ next to FT105.exe.
 
 The archive contains the application and documentation. Download the
 Microarray 16.4.29.7 driver separately.
+
+License and source code
+-----------------------
+Copyright (C) 2026 Tomas Vafek
+
+The FT105 manager is licensed under LGPL-2.1-or-later
+and is provided without warranty.
+See LICENSE for the complete license text and NOTICE.txt
+for additional licensing information.
+
+This license does not cover the proprietary Microarray
+driver, which must be obtained separately.
+
+Source code and build instructions:
+https://github.com/serafin88/ft105-libfprint/tree/main/windows/3.0

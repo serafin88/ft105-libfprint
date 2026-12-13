@@ -56,3 +56,34 @@ Historical test logs, harnesses and screenshots are outside this source
 snapshot. The upstream driver package is acquired separately. Keep the
 published binary and SHA256 for release provenance. The protected
 deployment path was outside the final portable 3.0 smoke test.
+
+## Licensing and distribution
+
+The portable release ZIP must contain exactly:
+
+- FT105.exe
+- README-CZ.txt
+- README-EN.txt
+- LICENSE
+- NOTICE.txt
+
+The source checkpoint includes LICENSE and NOTICE.txt.
+Its source inventory contains 19 files.
+
+The runtime manifest retains its original nine entries,
+including the six embedded PowerShell scripts.
+
+For licensing-only distribution updates, preserve the
+validated executable and runtime source bytes. Repackage
+the existing executable with the updated documentation
+and verify all archive entries and SHA256 checksums.
+
+Do not redistribute the proprietary Microarray driver.
+
+The original validated Windows 3.0 source and executable
+remain available in commit:
+
+    d89ed836ede0f65da5a0e4311c3dca409b2b12ef
+
+The licensing update does not constitute a new
+functional validation of the executable.

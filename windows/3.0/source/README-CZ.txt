@@ -16,3 +16,17 @@ si ulož diagnostický log. Logy najdeš ve složce Logs vedle EXE.
 
 Archiv obsahuje aplikaci a dokumentaci. Ovladač Microarray
 16.4.29.7 se stahuje zvlášť.
+
+Licence a zdrojový kód
+---------------------
+Copyright (C) 2026 Tomas Vafek
+
+Správce FT105 je poskytován pod licencí LGPL-2.1-or-later,
+bez záruky. Úplný text licence je v souboru LICENSE.
+Další informace jsou v souboru NOTICE.txt.
+
+Licence se nevztahuje na proprietární ovladač Microarray,
+který se získává samostatně.
+
+Zdrojový kód a návod k sestavení:
+https://github.com/serafin88/ft105-libfprint/tree/main/windows/3.0

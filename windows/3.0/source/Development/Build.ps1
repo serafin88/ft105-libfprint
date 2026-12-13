@@ -214,7 +214,7 @@ $release=Join-Path $work 'Release'
 $null=New-Item -ItemType Directory -Path $release
 [IO.File]::Copy($exe,(Join-Path $release 'FT105.exe'),$false)
 $portableFiles=@{'FT105.exe'=$sha}
-foreach($name in 'README-CZ.txt','README-EN.txt'){
+foreach($name in 'README-CZ.txt','README-EN.txt','LICENSE','NOTICE.txt'){
  [IO.File]::Copy((Join-Path $src $name),(Join-Path $release $name),$false)
  $portableFiles[$name]=(Get-FileHash -LiteralPath (Join-Path $release $name)).Hash
 }
@@ -234,7 +234,7 @@ foreach($line in [IO.File]::ReadAllLines((Join-Path $src 'CHECKPOINT-SHA256SUMS'
  if((Get-FileHash -LiteralPath $dest).Hash -ne $digest){throw "Source changed $key"}
  $files[$key]=$digest
 }
-if($files.Count -ne 17){throw 'Checkpoint inventory mismatch'}
+if($files.Count -ne 19){throw 'Checkpoint inventory mismatch'}
 $null=[IO.Directory]::CreateDirectory((Join-Path $bundle '3.0'))
 [IO.File]::Copy($exe,(Join-Path $bundle '3.0\FT105.exe'),$false)
 $files['3.0/FT105.exe']=$sha

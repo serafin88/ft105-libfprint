@@ -192,3 +192,17 @@ Before publishing the project:
 The source comparison is indicative and does not
 constitute a comprehensive legal or copyright audit.
 
+
+## Windows FT105 Fingerprint Driver Manager 3.0
+
+The Windows manager has separate licensing and component
+provenance documentation.
+
+See:
+
+- [Windows 3.0 license](windows/3.0/source/LICENSE)
+- [Windows 3.0 notice](windows/3.0/source/NOTICE.txt)
+- [Windows 3.0 third-party components](windows/3.0/THIRD_PARTY.md)
+
+The original proprietary Microarray driver remains
+excluded from the project license and distribution.
