@@ -1,12 +1,13 @@
 # FT105 Architecture
 
 Production implementation baseline: FT105 v1.0.0
-Applicable source release: FT105 v1.0.1
+Applicable source release: FT105 v1.0.2
 Documented: December 7, 2026
-Release applicability updated: December 9, 2026
+Release applicability updated: December 14, 2026
 
-Version 1.0.1 changes the installer test fixture,
-documentation and validation evidence only.
+Version 1.0.1 corrected the installer test fixture.
+Version 1.0.2 additionally corrects BUILD infrastructure
+and expands software validation evidence.
 
 The production architecture and implementation
 described in this document remain unchanged.
@@ -584,3 +585,13 @@ Do not remove either header wholesale.
 This addresses the interface ambiguity identified
 as F-03 in the second independent handover audit.
 Physical source cleanup remains deferred.
+
+## v1.0.2 build applicability
+
+The corrected portable BUILD implementation performs
+explicit functional acceptance before candidate finalization.
+
+The production architecture, driver and worker source
+inventory remain unchanged.
+
+See BUILD_ENVIRONMENT.md and evidence/p1/README.md.

@@ -1,6 +1,6 @@
 # FT105 Troubleshooting and Recovery
 
-Source release: FT105 v1.0.1
+Source release: FT105 v1.0.2
 Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
@@ -668,16 +668,16 @@ Verify the upstream tag:
 
     git -C libfprint rev-parse 'v1.94.10^{commit}'
 
-Use the portable build script with the required
-temporary Git discovery isolation workaround.
+Use the corrected portable build script.
 
 Run from the project root:
 
-    mkdir -p build
-    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+    bash scripts/build.sh
 
-See section 34 for diagnosis of the known
-Git discovery build defect.
+The previous Git discovery isolation workaround is
+no longer required by v1.0.2.
+
+See section 34 for diagnosis of the historical defect.
 
 Run the build as a regular user.
 
@@ -981,7 +981,12 @@ target files and still return success.
 The defect was reproduced on Debian 13.8,
 Linux Mint 22.3 and Mageia 10.
 
-### Temporary workaround
+<a id="temporary-workaround"></a>
+
+### Historical temporary workaround
+
+The following workaround applies to affected historical
+build versions, including v1.0.1.
 
 Do not install the affected candidate.
 
@@ -1012,7 +1017,23 @@ Do not rely only on a successful exit status,
 the existing regression count or the candidate
 checksum manifest.
 
-The permanent correction remains pending in v1.0.1.
+The permanent correction is included in v1.0.2.
+
+For the corrected release, use:
+
+    bash scripts/build.sh
+
+To verify the BUILD validation fixtures:
+
+    bash scripts/test-build-validation.sh
+
+Expected result:
+
+    BUILD VALIDATION REGRESSION: 38/38 PASS
+
+If a corrected build fails functional validation,
+preserve its diagnostic evidence and investigate
+the failure. Do not bypass the validation checks.
 
 ## 35. Installer purge-storage fixture portability
 

@@ -1,58 +1,73 @@
-# Microarray FT105 Linux Driver
+# Microarray FT105 - Fingerprint Reader Support
 
-Current source release: **v1.0.1**.
-Release type: maintenance and test infrastructure update.
+Fingerprint reader support for the Microarray FT105
+(USB ID `3274:8002`) on Linux and Windows.
+
+Choose the platform appropriate for your operating system.
+
+| Linux | Windows |
+|---|---|
+| **FT105 libfprint driver** | **FT105 Fingerprint Driver Manager** |
+| Source release: **v1.0.2** | Application version: **3.0** |
+| Linux x86_64 | Windows 10 and 11 x64 |
+| Native libfprint and fprintd integration | Portable driver management application |
+| [Linux overview](#linux-ft105-libfprint-driver) | [Windows overview](#windows-ft105-fingerprint-driver-manager) |
+| [Building from source](#building-from-source) | [Download portable ZIP](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105-3.0-x64.zip) |
+| [Installation](#installation) | [Download standalone EXE](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105.exe) |
+| [Validation evidence](evidence/p1/README.md) | [English guide](windows/3.0/source/README-EN.txt) |
+| [Documentation](#documentation-index) | [Český návod](windows/3.0/source/README-CZ.txt) |
+
+---
+
+## Linux: FT105 libfprint driver
+
+Linux fingerprint reader support integrated with libfprint and
+fprintd, providing fingerprint enrollment, verification,
+identification and standard Linux biometric authentication.
+
+### Release status
+
+Current source release: **v1.0.2**.
+
+Release type: source maintenance and build infrastructure correction.
+
 Production implementation baseline: v1.0.0.
+
 Upstream libfprint: v1.94.10.
 
-Linux fingerprint reader support for the Microarray FT105
-(USB ID `3274:8002`), integrated with libfprint and fprintd.
+Version 1.0.2 permanently corrects the Git repository discovery
+defect in the portable build workflow.
 
-The project provides fingerprint enrollment, verification,
-identification and integration with standard Linux biometric
-authentication mechanisms.
+The corrected build validates patch application, driver
+registration, compiled driver objects, ELF symbol definition,
+supported USB device identity, generated HWDB content and
+candidate artifact integrity before accepting a candidate.
 
-## Windows 10 and 11
+The temporary Git discovery isolation workaround required
+by v1.0.1 is no longer necessary.
 
-**FT105 Fingerprint Driver Manager 3.0** is a portable Windows x64 application
-for the Microarray FT105 (USB ID `3274:8002`). Extract the ZIP to a writable
-folder and run `FT105.exe` from a standard user session. The application
-can download and verify the Microarray driver package separately.
+The N-01 installer fixture portability correction from v1.0.1
+is retained.
 
-- [Download portable ZIP](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105-3.0-x64.zip)
-- [Download standalone EXE](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105.exe)
-- [SHA256 checksums](windows/3.0/downloads/SHA256SUMS)
-- [English user guide](windows/3.0/source/README-EN.txt) · [Český návod](windows/3.0/source/README-CZ.txt)
-- [Windows source code](windows/3.0/source) · [Build and maintenance guide](windows/3.0/DEVELOPMENT.md)
+The production driver, matching worker, installer and
+proprietary engine integration remain unchanged.
 
-## Release status
+The December 14, 2026 validation campaign completed
+**1069/1069 software validation checks** across the maintainer
+workstation and three reference virtual machines.
 
-Version 1.0.1 resolves the N-01 installer fixture
-portability defect. The production driver, matching
-worker, installer and proprietary engine integration
-remain unchanged.
+See [P1 validation evidence](evidence/p1/README.md) and
+[VALIDATION_SUMMARY_1.0.2.json](VALIDATION_SUMMARY_1.0.2.json).
 
-The corrected fixture passed all 157 installer cases
-on each of Debian 13.8, Linux Mint 22.3 and Mageia 10.
+This is a source maintenance release, not a new validated
+production binary release.
 
-A further 102 targeted regression executions passed
-with the real fingerprint storage directory present
-and absent.
+Physical hardware validation remains historical evidence
+for the original v1.0.0 production binaries. Clean builds
+exclusively from the final public v1.0.2 revision are a
+separate verification activity.
 
-**Known build issue:** when building from a Git checkout,
-the enclosing repository may cause Git to skip the
-project patch without reporting failure.
-
-Use the documented temporary workaround in the
-[build instructions](#building-from-source).
-
-Do not install a candidate merely because compilation
-and the existing automated build checks succeeded.
-
-Full clean-system release validation remains pending
-after permanent correction of this build defect.
-
-## Features
+### Features
 
 - Native libfprint integration.
 - Asynchronous USB communication.
@@ -74,7 +89,7 @@ after permanent correction of this build defect.
 - Strict engine size and SHA256 validation.
 - Optional fingerprint removal during uninstallation.
 
-## Supported hardware
+### Supported hardware
 
 | Manufacturer | Device | USB ID |
 |--------------|--------|--------|
@@ -86,7 +101,7 @@ USB interface. Existing HID interfaces are left untouched.
 Other Microarray devices are not considered supported unless
 explicitly validated.
 
-## System requirements
+### System requirements
 
 The current release targets:
 
@@ -97,11 +112,15 @@ The current release targets:
 - A compatible distribution-provided libfprint ABI.
 - One of the supported 64-bit Microarray fingerprint engine DLLs.
 
-Development and release validation included two computers
+Historical physical validation included two computers
 running Linux Mint 22.3.
 
-The final dual-engine build was physically validated on
-both computers using engine 16.4.29.7.
+The v1.0.2 software validation campaign additionally covered
+Linux Mint 22.3 XFCE, Debian 13.8 GNOME and Mageia 10 KDE
+in isolated reference virtual machines.
+
+The historical v1.0.0 dual-engine build was physically validated
+on both computers using engine 16.4.29.7.
 See [PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md)
 for results, anomalies and limitations.
 
@@ -109,7 +128,7 @@ Compatibility with other Linux distributions is subject to
 dependency, ABI and functional validation. Compatibility
 checks alone do not guarantee successful operation.
 
-## Architecture
+### Architecture
 
 The project consists of two main components:
 
@@ -126,7 +145,7 @@ a restricted Unix-domain socket and systemd socket activation.
 
 See SECURITY.md for security details and limitations.
 
-## Fingerprint engine
+### Fingerprint engine
 
 The driver requires one supported version of the original
 Windows fingerprint engine:
@@ -186,7 +205,7 @@ The proprietary DLL is not included in the project's
 open-source license. Do not redistribute it or its original
 driver archive without appropriate authorization.
 
-## Installation
+### Installation
 
 Installation requires a validated release/ directory
 and a supported engine in blobs/.
@@ -214,7 +233,7 @@ The installer does not automatically configure PAM.
 Fingerprint authentication must be enabled using the
 appropriate tools provided by the Linux distribution.
 
-## Fingerprint enrollment and verification
+### Fingerprint enrollment and verification
 
 Use the distribution's fingerprint management interface or
 the standard fprintd utilities.
@@ -231,7 +250,7 @@ provided by the enrollment application.
 
 Keep password authentication available as a fallback.
 
-## Driver management
+### Driver management
 
 | Option | Description |
 |--------|-------------|
@@ -261,7 +280,7 @@ fingerprints.
 Installation management includes integrity verification,
 configuration conflict detection and recovery mechanisms.
 
-## Uninstallation
+### Uninstallation
 
 To remove the driver while preserving enrolled fingerprints:
 
@@ -282,7 +301,7 @@ Fingerprints belonging to other drivers are preserved.
 Purging removes fingerprint files from standard fprintd
 storage. It does not provide forensic secure erasure.
 
-## Building from source
+### Building from source
 
 The build is based on libfprint v1.94.10.
 
@@ -309,52 +328,35 @@ The development libraries required by libfprint and OpenSSL 3
 must also be installed. Exact package names depend on the
 distribution.
 
-### Required build workaround
+#### Build procedure
 
-The unchanged build script has a known Git repository
-discovery defect.
+Run the corrected build from the project root as a regular user:
 
-The upstream source is extracted below the project
-build directory. Git may discover the enclosing
-project repository when applying the consolidated
-patch.
+    bash scripts/build.sh
 
-The patch can then be skipped while Git reports
-success. Compilation may complete without FT105
-being registered or linked into libfprint.
+The v1.0.2 build script performs its own Git environment
+and repository discovery isolation.
 
-The defect was reproduced on all three laboratory
-reference distributions.
+See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) for
+dependency preparation and functional acceptance requirements.
 
-Until the permanent correction is available, run
-the following commands from the project root as
-a regular user:
-
-    mkdir -p build
-    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
-
-This isolates Git discovery from the enclosing
-project repository during the build.
-
-The workaround does not modify production sources
-or the installed system.
-
-See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md)
-for additional build acceptance requirements.
-
-The build script:
+The corrected build script:
 
 1. Verifies the pinned upstream revision.
-2. Creates an independent source and build directory.
-3. Applies the project patch.
-4. Copies the FT105 driver sources.
-5. Validates the system OpenSSL headers and runtime.
-6. Builds the fingerprint matching worker.
-7. Builds libfprint with the default driver set and FT105.
-8. Runs driver and unit regression tests.
-9. Validates the generated USB autosuspend hardware database.
-10. Performs offline AppStream validation.
-11. Creates a release candidate and SHA256 manifest.
+2. Creates independent source and build directories.
+3. Isolates Git repository discovery and inherited Git settings.
+4. Validates and applies the complete consolidated patch.
+5. Copies the FT105 driver sources.
+6. Validates the system OpenSSL headers and runtime.
+7. Builds the fingerprint matching worker.
+8. Builds libfprint with the default driver set and FT105.
+9. Verifies driver registration, objects and defined ELF symbol.
+10. Verifies supported USB device identity.
+11. Runs driver and unit regression tests.
+12. Validates the generated USB autosuspend hardware database.
+13. Performs offline AppStream validation.
+14. Validates artifact identities and runtime dependencies.
+15. Finalizes the release candidate and SHA256 manifest.
 
 The build refuses to overwrite an existing release-candidate
 directory. Preserve or move an existing candidate before
@@ -387,37 +389,73 @@ validate the manifest and promote the candidate:
 
 Preserve an existing release before promoting a replacement.
 
-## Testing
+<a id="required-build-workaround"></a>
+
+#### Historical build workaround
+
+The v1.0.1 build could silently skip the consolidated
+patch when executed inside an enclosing Git repository.
+
+The previous temporary workaround was:
+
+    mkdir -p build
+    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+
+This workaround is retained here for historical reference.
+It is not required by the corrected v1.0.2 build.
+
+### Testing
 
 The project has undergone automated regression testing and
-physical testing of one FT105 reader on two computers.
+historical physical testing of one FT105 reader on two computers.
 
-Validated operations include installation, updates,
+Historical physical operations include installation, updates,
 enrollment, verification, password fallback, hotplug,
 restarts, suspend-to-idle, suspend-to-RAM, hibernation
 and uninstallation.
 
-The v1.0.1 maintenance release adds the following
-installer fixture validation:
+#### v1.0.2 software validation
 
-- Debian 13.8 GNOME: 157/157 PASS.
-- Linux Mint 22.3 XFCE: 157/157 PASS.
-- Mageia 10 KDE: 157/157 PASS.
-- Separate targeted storage regressions: 102/102 PASS.
+| Category | Workstation | Mint VM | Debian VM | Mageia VM | Total |
+|---|---:|---:|---:|---:|---:|
+| Meson regression | 29 | 29 | 29 | 29 | 116 |
+| HWDB exclusion | 1 | 1 | 1 | 1 | 4 |
+| BUILD validation | 38 | 38 | 38 | 38 | 152 |
+| Synthetic image | 54 | 54 | 54 | 54 | 216 |
+| Unprivileged installer | 110 | 110 | 110 | 110 | 440 |
+| Privileged ownership | Not run | 47 | 47 | 47 | 141 |
+| **Total passed** | **232** | **279** | **279** | **279** | **1069** |
 
+The workstation deliberately excluded the 47 privileged
+ownership fixture cases. These passed in all three reference
+virtual machines.
+
+The aggregate combines test programs and individual fixture
+cases executed across multiple environments.
+
+Additional repeated N-01 checks (68/68) and supplementary
+workstation BUILD checks (38/38) are excluded from the aggregate.
+
+See [P1 validation evidence](evidence/p1/README.md) for
+report provenance, test accounting and validation limitations.
+
+#### Historical v1.0.1 validation
+
+The N-01 maintenance release passed 157 installer fixture
+cases in each of the three reference distributions.
+
+Separate targeted storage regression: 102/102 PASS.
 All six targeted regression logs were byte-identical.
-No workaround involving the real fingerprint storage
-directory was required for the complete corrected
-installer regressions.
 
-These are isolated fixture tests, not new physical
-biometric or production installation tests.
+See [N-01 evidence](evidence/n01/README.md).
+
+These software fixture campaigns do not establish new
+physical biometric operation or bitwise binary reproducibility.
 
 See [TESTING.md](TESTING.md) and
-[evidence/n01/README.md](evidence/n01/README.md)
-for detailed results and test limitations.
+[PHYSICAL_VALIDATION.md](PHYSICAL_VALIDATION.md).
 
-## Security and privacy
+### Security and privacy
 
 Fingerprint matching is performed in an isolated worker.
 
@@ -427,12 +465,14 @@ failures must never be treated as successful matches.
 The proprietary fingerprint engine remains part of the
 trusted authentication system.
 
-This project has not undergone an independent security audit.
+Independent engineering and documentation audit findings
+are tracked in [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md).
+A comprehensive independent security audit has not been completed.
 
 Never publish fingerprint images, templates, biometric
 captures or other sensitive authentication data.
 
-## Known limitations
+### Known limitations
 
 - The current release targets Linux x86_64.
 - The proprietary Microarray fingerprint engine is required.
@@ -447,12 +487,13 @@ captures or other sensitive authentication data.
   for the FT105.
 - The current portable build is based on a pinned libfprint
   release and requires validation when rebased.
-- The known Git discovery build defect requires the
-  documented temporary workaround.
-- Full clean-system release validation after permanent
-  build correction remains pending.
+- Clean builds exclusively from the final public v1.0.2
+  revision remain a separate verification activity.
+- No new physical reader validation was performed for v1.0.2.
+- Comprehensive negative IPC testing and PE loader
+  hardening remain outstanding.
 
-## Documentation index
+### Documentation index
 
 The project documentation is intended to support
 independent maintenance without access to the
@@ -474,6 +515,8 @@ original development conversations.
 | [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md) | Independent audit findings and resolution status |
 | [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json) | Historical v1.0.0 validation evidence |
 | [VALIDATION_SUMMARY_1.0.1.json](VALIDATION_SUMMARY_1.0.1.json) | v1.0.1 maintenance release validation |
+| [VALIDATION_SUMMARY_1.0.2.json](VALIDATION_SUMMARY_1.0.2.json) | v1.0.2 software validation summary |
+| [evidence/p1/README.md](evidence/p1/README.md) | P1 multidistribution validation evidence |
 | [evidence/n01/README.md](evidence/n01/README.md) | N-01 multidistribution evidence |
 | [SOURCE_PACKAGE.md](SOURCE_PACKAGE.md) | Source distribution identity and preparation |
 | [evidence/README.md](evidence/README.md) | Public validation reports and integrity manifest |
@@ -488,6 +531,48 @@ The production source code remains authoritative.
 Documentation updates must distinguish confirmed
 behavior, experimental results and unresolved questions.
 
+---
+
+## Windows: FT105 Fingerprint Driver Manager
+
+### Windows 10 and 11
+
+**FT105 Fingerprint Driver Manager 3.0** is a portable Windows x64 application
+for the Microarray FT105 (USB ID `3274:8002`). Extract the ZIP to a writable
+folder and run `FT105.exe` from a standard user session. The application
+can download and verify the Microarray driver package separately.
+
+- [Download portable ZIP](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105-3.0-x64.zip)
+- [Download standalone EXE](https://github.com/serafin88/ft105-libfprint/raw/refs/heads/main/windows/3.0/downloads/FT105.exe)
+- [SHA256 checksums](windows/3.0/downloads/SHA256SUMS)
+- [English user guide](windows/3.0/source/README-EN.txt) · [Český návod](windows/3.0/source/README-CZ.txt)
+- [Windows source code](windows/3.0/source) · [Build and maintenance guide](windows/3.0/DEVELOPMENT.md)
+
+### Windows release status
+
+FT105 Fingerprint Driver Manager 3.0 is a separate portable
+Windows application. Its release version and maintenance
+lifecycle are independent of the Linux driver.
+
+The Linux v1.0.2 maintenance release does not modify the
+Windows application, binaries or source code.
+
+### Windows usage and documentation
+
+Extract the portable ZIP to a writable folder and run
+FT105.exe from a non-elevated user session.
+
+Select Diagnostics (8) to inspect the installed driver.
+Driver changes require explicit confirmation and Windows UAC.
+
+The proprietary Microarray driver package is obtained separately
+through the application's download functionality.
+
+See the [Windows project README](windows/3.0/README.md)
+for additional information, source provenance and licensing.
+
+---
+
 ## License
 
 See LICENSE and the applicable upstream license notices.
@@ -498,3 +583,9 @@ components must be reviewed separately.
 The proprietary fingerprint engine is not automatically
 covered by the project's source code license.
 
+Platform-specific licensing and third-party notices:
+
+- [Linux and shared third-party notices](THIRD_PARTY.md)
+- [Windows third-party notices](windows/3.0/THIRD_PARTY.md)
+- [Windows source license](windows/3.0/source/LICENSE)
+- [Windows copyright and licensing notice](windows/3.0/source/NOTICE.txt)

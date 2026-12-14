@@ -3,13 +3,16 @@
 Original audit date: December 7, 2026
 Project: FT105 libfprint
 Audited production baseline: 1.0.0
-Current source release: 1.0.1
+Current source release: 1.0.2
 
 Sections 1 through 16 retain the original audit
 context and subsequent resolution updates.
 
 Section 17 records the December 9 maintainer
-laboratory campaigns and maintenance release status.
+laboratory campaigns and v1.0.1 release status.
+
+Section 18 records the December 14 P1 correction,
+technical acceptance and remaining public revision verification.
 
 ## 1. Original audit
 
@@ -58,9 +61,12 @@ resolution testing.
 Remaining limitations:
 
 - No complete historical package snapshot.
-- No demonstrated clean-system build using only
-  the exact recommended dependency profile, without
-  the documented temporary build workaround.
+- The original campaign did not demonstrate a
+  clean-system build without the temporary workaround.
+  Subsequent corrected-build validation is documented
+  in section 18.
+- The exact recommended package profile alone is not
+  established as sufficient for every clean system.
 - No demonstrated binary reproducibility.
 
 ## 4. Installer regression
@@ -353,7 +359,7 @@ response to its findings.
 | F-01 | Validation evidence revision binding | Addressed |
 | F-02 | Documentation indexes | Addressed |
 | F-03 | Historical API declarations | Documented; source cleanup deferred |
-| F-04 | Clean-system build verification | Open; initial campaign completed with workarounds |
+| F-04 | Clean-system build verification | Technical acceptance complete; see section 18 |
 | F-05 | External engine availability | Open; maintenance planning |
 | F-06 | PE loader hardening | Open; priority P1 |
 | F-07 | Public validation reports | Addressed within publication scope |
@@ -407,7 +413,9 @@ reports remain private.
 
 ### 16.3 Clean-system build validation
 
-F-04 remains open.
+Historical status before the P1 correction: F-04 open.
+
+See section 18 for the December 14 technical acceptance.
 
 The initial multidistribution laboratory campaign
 was completed on December 9, 2026.
@@ -467,10 +475,12 @@ biometric accuracy or bit-for-bit reproducibility.
 The laboratory environment has now been established
 and used for the initial reference campaign.
 
-Successful builds required temporary Git discovery
-isolation. Final clean-system acceptance remains
-pending after permanent build infrastructure
-correction.
+The initial December 9 builds required temporary
+Git discovery isolation.
+
+The December 14 P1 technical acceptance is documented
+in section 18. Verification exclusively from the final
+public revision remains pending.
 
 See [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md).
 
@@ -682,7 +692,8 @@ release v1.0.1.
 
 ### 17.3 Build infrastructure defect
 
-Status: OPEN.
+Historical v1.0.1 status: OPEN.
+See section 18 for the subsequent correction.
 Proposed priority: P1.
 
 The unchanged build script may discover the
@@ -727,10 +738,14 @@ resolution of the underlying build defect.
 
 ### 17.4 Remaining acceptance requirements
 
-F-04 / A-03 remain OPEN.
+Historical v1.0.1 status: F-04 / A-03 open.
+See section 18 for subsequent technical acceptance.
 
-Full clean-system multidistribution revalidation
-is required after permanent build correction.
+At that historical stage, full clean-system
+multidistribution revalidation was still required.
+
+The subsequent P1 technical acceptance and remaining
+public revision verification are documented in section 18.
 
 F-06 / A-01 and F-08 / A-02 remain open
 priority P1 engineering items.
@@ -747,3 +762,65 @@ source and binary identities.
 
 See TESTING.md, BUILD_ENVIRONMENT.md and
 VALIDATION_SUMMARY_1.0.1.json.
+
+## 18. P1 correction and v1.0.2 technical acceptance
+
+Date: December 14, 2026.
+
+The portable BUILD Git discovery defect has been corrected
+without modifying production driver or worker sources.
+
+The corrected build was validated on the maintainer workstation
+and all three prepared reference virtual machines.
+
+The original campaign completed 1069/1069 software checks.
+Repeated targeted N-01 and supplementary BUILD checks are
+reported separately.
+
+### 18.1 Finding status
+
+The following IDs refer to the second independent handover
+audit and, where specified, the third audit.
+
+| Finding | Current maintainer resolution |
+|---|---|
+| F-04 | Resolved within P1 technical acceptance scope |
+| A-03 | Technical acceptance complete; final public revision verification pending |
+| F-03 | Historical declaration cleanup deferred |
+| F-05 | External engine availability remains open |
+| F-06 / A-01 | PE loader hardening remains open |
+| F-08 / A-02 | Negative IPC and loader testing remains open |
+
+Identically numbered findings from other audit documents
+must not be treated as automatically resolved.
+
+The final public revision verification for A-03 requires
+clean builds exclusively from the published source revision
+without private implementation overlays.
+
+### 18.2 Evidence
+
+- [Validation summary](VALIDATION_SUMMARY_1.0.2.json)
+- [Multidistribution evidence](evidence/p1/README.md)
+- [Corrected build environment](BUILD_ENVIRONMENT.md)
+- [Validation procedure](TESTING.md)
+
+The public evidence records selected environment versions,
+source identities, candidate identities and test results.
+
+No independent audit score or third-party security
+certification is assigned by this maintainer update.
+
+### 18.3 Remaining engineering work
+
+External engine availability improvements must preserve
+licensing restrictions and strict engine integrity checks.
+
+Negative IPC and loader regression testing remains the next
+security engineering prerequisite before substantial PE loader
+hardening.
+
+Physical reader validation and binary reproducibility remain
+separate acceptance boundaries.
+
+The remaining audit findings are not closed by this release.

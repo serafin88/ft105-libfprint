@@ -1,8 +1,8 @@
 # FT105 Maintainer and AI Agent Instructions
 
-Source release: FT105 v1.0.1
+Source release: FT105 v1.0.2
 Production implementation baseline: FT105 v1.0.0
-Updated: December 9, 2026
+Updated: December 14, 2026
 
 ## 1. Project purpose
 
@@ -33,7 +33,9 @@ Before proposing significant changes, consult:
 | IPC_AND_REBASE.md | IPC compatibility and upstream rebase policy |
 | AUDIT_RESOLUTION.md | Independent audit findings and resolution status |
 | VALIDATION_SUMMARY.json | Historical v1.0.0 validation evidence |
-| VALIDATION_SUMMARY_1.0.1.json | Maintenance release validation evidence |
+| VALIDATION_SUMMARY_1.0.1.json | Historical N-01 maintenance validation |
+| VALIDATION_SUMMARY_1.0.2.json | P1 maintenance release validation |
+| evidence/p1/README.md | P1 evidence provenance and integrity |
 | evidence/n01/README.md | N-01 multidistribution evidence |
 | SOURCE_PACKAGE.md | Source distribution identity |
 | evidence/README.md | Public validation reports and provenance |
@@ -250,14 +252,20 @@ See ENGINE.md and THIRD_PARTY.md.
 
 Build as an ordinary user from the project root.
 
-Until permanent correction of the known Git
-discovery build defect, use:
+Use the corrected v1.0.2 build:
 
-    mkdir -p build
-    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+    bash scripts/build.sh
 
-The unchanged build script may otherwise skip
-patch targets without reporting failure.
+The build performs internal Git isolation and functional
+validation of complete FT105 inclusion.
+
+Do not bypass or weaken these checks.
+
+Relevant BUILD regression:
+
+    bash scripts/test-build-validation.sh
+
+Expected result: 38/38 PASS.
 
 See BUILD_ENVIRONMENT.md and TROUBLESHOOTING.md.
 
@@ -369,12 +377,23 @@ the existence of real fingerprint storage.
 Do not create, remove or change real fingerprint
 storage merely to satisfy the fixture.
 
-Preserve the distinction between historical
-v1.0.0 evidence and v1.0.1 fixture validation.
+Preserve the distinction between historical v1.0.0
+physical evidence, v1.0.1 fixture validation and v1.0.2
+corrected BUILD validation.
 
 N-01 standalone validation is complete.
-Full clean-system release validation remains
-pending after permanent build correction.
+
+The December 14 P1 software campaign completed 1069/1069
+checks. Repeated targeted N-01 and supplementary BUILD
+checks are excluded from that aggregate.
+
+F-04 technical acceptance is complete.
+
+A-03 technical acceptance is complete, with clean builds
+exclusively from the final public revision pending.
+
+Do not claim new physical validation or bitwise
+reproducibility on the basis of P1 software checks.
 
 See TESTING.md for existing evidence.
 
@@ -399,14 +418,18 @@ Review diagnostic output before sharing it.
 
 ## 16. Publication requirements
 
-Public source distributions must exclude:
+The Linux source distribution must exclude:
 
-- Proprietary Windows binaries and archives.
+- Proprietary Windows driver binaries and archives.
 - Private biometric data.
 - Private development logs.
 - Machine-specific recovery archives.
 - Credentials and access tokens.
 - AGENTS.local.md and other private notes.
+
+The separately maintained Windows application distribution
+under windows/ has its own reviewed source, application
+binaries, licensing documentation and integrity manifests.
 
 Review Git history as well as current files.
 
@@ -415,8 +438,11 @@ Preserve third-party authorship and license notices.
 Review dependency licensing and redistribution
 rights before publishing binary distributions.
 
-The project has not undergone an independent
-security audit.
+Independent engineering and documentation audit
+findings are tracked in AUDIT_RESOLUTION.md.
+
+A comprehensive independent security audit has not
+been completed.
 
 ## 17. Future integration
 

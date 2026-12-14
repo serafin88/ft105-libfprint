@@ -11,6 +11,80 @@ Validation evidence is maintained in TESTING.md.
 
 No additional changes recorded.
 
+## [1.0.2] - 2026-12-14
+
+Linux source maintenance release.
+
+Production implementation baseline: v1.0.0.
+Upstream libfprint: v1.94.10.
+
+### Fixed
+
+- Corrected the portable BUILD Git repository discovery defect.
+- Isolated patch application from enclosing Git repositories
+  and inherited Git repository settings.
+- Added complete forward and reverse patch validation.
+- Added explicit verification of all eight patch targets.
+- Added functional FT105 driver registration, compiled object,
+  defined ELF symbol and supported USB device checks.
+- Strengthened HWDB content and FT105 exclusion validation.
+- Added candidate artifact and runtime dependency validation
+  before finalization.
+- Preserved existing release candidates and installed systems.
+
+### Added
+
+- scripts/lib/build-validation.sh
+- scripts/test-build-validation.sh
+- 38 BUILD validation regression cases.
+
+The corrected build no longer requires the temporary
+Git discovery isolation workaround.
+
+### Validation
+
+The December 14 P1 campaign completed:
+
+| Environment | Result |
+|---|---:|
+| Maintainer workstation | 232/232 PASS |
+| Linux Mint 22.3 XFCE VM | 279/279 PASS |
+| Debian 13.8 GNOME VM | 279/279 PASS |
+| Mageia 10 KDE VM | 279/279 PASS |
+| Total | 1069/1069 PASS |
+
+The workstation intentionally excluded 47 privileged
+ownership fixture cases. These passed in all three VMs.
+
+Repeated targeted N-01 checks (68/68) and supplementary
+workstation BUILD checks (38/38) are excluded from the
+main campaign aggregate.
+
+### Documentation and evidence
+
+- Added VALIDATION_SUMMARY_1.0.2.json.
+- Added sanitized multidistribution evidence under evidence/p1/.
+- Added canonical implementation and public C/H source manifests.
+- Updated build, testing and audit-resolution documentation.
+- Reorganized the repository README into Linux and Windows sections.
+- Preserved historical v1.0.0 and v1.0.1 evidence.
+
+### Release boundaries
+
+The production driver, worker, consolidated upstream patch,
+installer and engine acquisition implementation remain unchanged.
+
+F-04 technical acceptance is complete.
+A-03 technical acceptance is complete, with clean builds from
+the final public revision pending.
+
+No new production binaries, physical reader validation,
+production installation or biometric accuracy claims are made.
+
+Windows FT105 Fingerprint Driver Manager 3.0 remains unchanged.
+
+See AUDIT_RESOLUTION.md and evidence/p1/README.md.
+
 ## [1.0.1] - 2026-12-09
 
 Source maintenance release.

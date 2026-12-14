@@ -1,6 +1,6 @@
 # FT105 Testing and Validation
 
-Current source release: v1.0.1.
+Current source release: v1.0.2.
 Production implementation baseline: v1.0.0.
 
 Historical validation completed on December 6, 2026.
@@ -898,14 +898,90 @@ These are maintainer laboratory validation results,
 not independent third-party runtime verification
 or security certification.
 
-The build infrastructure defect remains open.
+At the conclusion of the v1.0.1 campaign,
+the build infrastructure defect remained open.
 
-The original baseline must be revalidated from
-clean reference systems after permanent build
-correction, without temporary workarounds.
+The subsequent correction and multidistribution
+revalidation are documented in the v1.0.2 section below.
 
 See [VALIDATION_SUMMARY_1.0.1.json](VALIDATION_SUMMARY_1.0.1.json)
 for machine-readable maintenance release evidence.
 
 Historical v1.0.0 evidence remains available in
 [VALIDATION_SUMMARY.json](VALIDATION_SUMMARY.json).
+
+## v1.0.2 - P1 corrected-build validation
+
+Validation date: December 14, 2026.
+
+The BUILD infrastructure correction was validated on the
+maintainer workstation and three reference virtual machines.
+
+The production implementation and pinned upstream revision
+remain unchanged.
+
+### Main campaign
+
+| Category | Workstation | Mint | Debian | Mageia | Total |
+|---|---:|---:|---:|---:|---:|
+| Meson regression | 29 | 29 | 29 | 29 | 116 |
+| HWDB exclusion | 1 | 1 | 1 | 1 | 4 |
+| BUILD regression | 38 | 38 | 38 | 38 | 152 |
+| Synthetic image | 54 | 54 | 54 | 54 | 216 |
+| Unprivileged installer | 110 | 110 | 110 | 110 | 440 |
+| Privileged ownership | Not run | 47 | 47 | 47 | 141 |
+| Total | 232 | 279 | 279 | 279 | 1069 |
+
+Result: **1069/1069 PASS**.
+
+The aggregate combines test programs and individual fixture
+cases executed across multiple environments.
+
+The 47 privileged ownership cases were intentionally excluded
+on the maintainer workstation and passed on all three VMs.
+
+### BUILD regression reproduction
+
+Run as a regular user:
+
+    bash scripts/test-build-validation.sh
+
+Expected result:
+
+    BUILD VALIDATION REGRESSION: 38/38 PASS
+
+The fixture reproduces the original Git false-success defect
+and verifies the corrected validation behavior.
+
+### Supplementary results
+
+- Repeated targeted N-01 regression: 68/68 PASS.
+- Supplementary workstation BUILD regression: 38/38 PASS.
+
+Neither supplementary result is added to the main aggregate.
+
+The supplementary workstation run supplies detailed public
+BUILD case records because the original standalone summary
+log could not be located. Original case logs were preserved.
+
+### Public evidence
+
+- [Validation summary](VALIDATION_SUMMARY_1.0.2.json)
+- [P1 evidence and provenance](evidence/p1/README.md)
+
+From the repository root:
+
+    sha256sum --strict -c evidence/p1/SHA256SUMS
+    sha256sum --strict -c evidence/p1/canonical-implementation.sha256
+    sha256sum --strict -c evidence/p1/public-source-files.sha256
+
+### Acceptance boundaries
+
+No new physical reader, production installation or PAM
+validation is claimed for v1.0.2.
+
+The P1 campaign does not establish binary reproducibility,
+comprehensive security assurance or statistical biometric accuracy.
+
+Clean builds exclusively from the final public revision
+remain a separate verification activity.

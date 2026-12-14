@@ -1,8 +1,8 @@
 # FT105 Security Architecture
 
 Production implementation baseline: FT105 v1.0.0.
-Applicable source release: FT105 v1.0.1.
-Release applicability updated: December 9, 2026.
+Applicable source release: FT105 v1.0.2.
+Release applicability updated: December 14, 2026.
 
 The N-01 correction affects only an installer
 regression fixture. It does not change production
@@ -12,9 +12,15 @@ boundaries or worker isolation.
 Successful fixture regression is not equivalent to
 independent security assurance.
 
-The separate Git discovery build defect remains
-open. A build candidate must not be installed
-until functional inclusion of FT105 is verified.
+Version 1.0.2 corrects the separate Git discovery
+build defect and adds functional build validation.
+
+A build candidate must not be installed until functional
+inclusion of FT105 is verified.
+
+The correction does not change production authentication
+or worker isolation and is not comprehensive security
+validation of the IPC or PE loader.
 
 See BUILD_ENVIRONMENT.md and AUDIT_RESOLUTION.md
 for the build acceptance requirements.
@@ -344,7 +350,7 @@ be established separately.
 ## 11. Known security limitations
 
 Neither the original production validation nor
-the v1.0.1 maintenance release establishes:
+the historical v1.0.1 maintenance campaign established:
 
 - Independent security certification.
 - Formal verification of the worker sandbox.
@@ -388,3 +394,15 @@ Potential authentication bypasses should be handled
 privately until their impact and remediation have been
 assessed.
 
+## v1.0.2 security applicability
+
+The P1 BUILD correction prevents the reproduced
+false-success build condition.
+
+The original production trust boundaries remain unchanged.
+
+Negative IPC and loader regression testing and PE loader
+hardening remain outstanding security engineering tasks.
+
+The software validation campaign does not constitute
+independent security certification.

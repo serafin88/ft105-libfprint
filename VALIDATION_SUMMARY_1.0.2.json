@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "report_type": "p1_multidistribution_validation_summary",
+  "release": "1.0.2",
+  "validation_date": "2026-12-14",
+  "status": "PASS",
+  "passed": 1069,
+  "failed": 0,
+  "total": 1069,
+  "category_totals": {
+    "meson_regression": 116,
+    "hwdb": 4,
+    "build_validation": 152,
+    "synthetic_image": 216,
+    "unprivileged_installer": 440,
+    "privileged_ownership": 141
+  },
+  "environments": {
+    "serafin": {
+      "distribution": "Linux Mint 22.3",
+      "desktop": "Cinnamon",
+      "report": "evidence/p1/validation-serafin.json",
+      "counts": {
+        "meson_regression": 29,
+        "hwdb": 1,
+        "build_validation": 38,
+        "synthetic_image": 54,
+        "unprivileged_installer": 110,
+        "privileged_ownership": 0
+      },
+      "status": "PASS",
+      "passed": 232,
+      "failed": 0,
+      "total": 232,
+      "report_sha256": "fefd825b9fab70a84029077ae53691fabc1f7eca99445edc5a14d1cc5bec1d2e"
+    },
+    "mint": {
+      "distribution": "Linux Mint 22.3",
+      "desktop": "XFCE",
+      "report": "evidence/p1/validation-mint.json",
+      "counts": {
+        "meson_regression": 29,
+        "hwdb": 1,
+        "build_validation": 38,
+        "synthetic_image": 54,
+        "unprivileged_installer": 110,
+        "privileged_ownership": 47
+      },
+      "status": "PASS",
+      "passed": 279,
+      "failed": 0,
+      "total": 279,
+      "report_sha256": "48d25c1c1e896f8d3892f8236b9b44a42ca98d5ae643f66088f7dc8b3d8a21a5"
+    },
+    "debian": {
+      "distribution": "Debian 13.8",
+      "desktop": "GNOME Wayland",
+      "report": "evidence/p1/validation-debian.json",
+      "counts": {
+        "meson_regression": 29,
+        "hwdb": 1,
+        "build_validation": 38,
+        "synthetic_image": 54,
+        "unprivileged_installer": 110,
+        "privileged_ownership": 47
+      },
+      "status": "PASS",
+      "passed": 279,
+      "failed": 0,
+      "total": 279,
+      "report_sha256": "04f91743a90718c3ed44f97dd754120c49193259d1a5225e696f04a347dddc0b"
+    },
+    "mageia": {
+      "distribution": "Mageia 10",
+      "desktop": "KDE Plasma Wayland",
+      "report": "evidence/p1/validation-mageia.json",
+      "counts": {
+        "meson_regression": 29,
+        "hwdb": 1,
+        "build_validation": 38,
+        "synthetic_image": 54,
+        "unprivileged_installer": 110,
+        "privileged_ownership": 47
+      },
+      "status": "PASS",
+      "passed": 279,
+      "failed": 0,
+      "total": 279,
+      "report_sha256": "1ec4e2939def1ee0d54f03ceb7d1a1bf8995749832659da6b5623cf764146712"
+    }
+  },
+  "supplementary_checks_excluded_from_aggregate": {
+    "serafin_build_regression": {
+      "status": "PASS",
+      "passed": 38,
+      "failed": 0,
+      "total": 38
+    },
+    "repeated_targeted_n01": {
+      "status": "PASS",
+      "passed": 68,
+      "failed": 0,
+      "total": 68
+    }
+  },
+  "accounting": "The original campaign total combines test programs and individual test cases across environments. Repeated targeted N-01 checks and supplementary BUILD checks are not added to this total.",
+  "validation_scope": "source maintenance validation",
+  "physical_reader_validation": false,
+  "binary_reproducibility_established": false,
+  "final_public_revision_verification": "pending",
+  "publication_baseline": "b3d7098a05ca5ddf0b52daa7805c4152ab21cea0",
+  "source_validation_method": "Canonical implementation and recorded public C/H source identities verified against the publication workspace before publication."
+}

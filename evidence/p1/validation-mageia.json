@@ -1,0 +1,968 @@
+{
+  "schema_version": 1,
+  "report_type": "sanitized_p1_validation",
+  "release": "1.0.2",
+  "validation_date": "2026-12-14",
+  "distribution": "Mageia 10",
+  "desktop": "KDE Plasma Wayland",
+  "environment": "VirtualBox reference VM",
+  "architecture": "x86_64",
+  "upstream": {
+    "version": "1.94.10",
+    "commit": "0c97a47d8ef405cd577b87058c1e89cae9d242e7"
+  },
+  "canonical_implementation_manifest_sha256": "b423f1b920de70ba20d1fe0bcd7aaaebf68ded2a7c0d30d25358b6004bdfeac2",
+  "public_c_h_source_manifest_sha256": "727f0e883b370b20f86bd2634a0d32b07907dae6df4e65cff1e20b1a3d82411f",
+  "campaign_counts": {
+    "meson_regression": 29,
+    "hwdb": 1,
+    "build_validation": 38,
+    "synthetic_image": 54,
+    "unprivileged_installer": 110,
+    "privileged_ownership": 47
+  },
+  "campaign_result": {
+    "status": "PASS",
+    "passed": 279,
+    "failed": 0,
+    "total": 279
+  },
+  "meson_regression": {
+    "provenance": {
+      "source_name": "meson/regression.json",
+      "source_sha256": "39241637f3685d04ad727d354dde901c9b177230a78179d2a4af9dec1c69862f",
+      "source_size_bytes": 4060117,
+      "derivation": "sanitized original JSON"
+    },
+    "status": "PASS",
+    "passed": 29,
+    "failed": 0,
+    "total": 29,
+    "tests": [
+      {
+        "name": "aes2501",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 4.249615907669067
+      },
+      {
+        "name": "aes3500",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.659273624420166
+      },
+      {
+        "name": "egis0570",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 2.3437247276306152
+      },
+      {
+        "name": "egismoc",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.6301276683807373
+      },
+      {
+        "name": "egismoc-0586",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.8942158222198486
+      },
+      {
+        "name": "egismoc-0587",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.7029995918273926
+      },
+      {
+        "name": "egismoc-05a1",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.45646142959594727
+      },
+      {
+        "name": "elan",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 1.8943686485290527
+      },
+      {
+        "name": "elan-cobo",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 3.5555596351623535
+      },
+      {
+        "name": "elanmoc",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.3574507236480713
+      },
+      {
+        "name": "elanspi",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 8.948094606399536
+      },
+      {
+        "name": "focaltech_moc",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 2.357326030731201
+      },
+      {
+        "name": "fpcmoc",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.36763906478881836
+      },
+      {
+        "name": "fpi-assembling",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.9447810649871826
+      },
+      {
+        "name": "fpi-device",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 8.014399290084839
+      },
+      {
+        "name": "fpi-ssm",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 1.051056146621704
+      },
+      {
+        "name": "goodixmoc",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.5205364227294922
+      },
+      {
+        "name": "nb1010",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.7309021949768066
+      },
+      {
+        "name": "realtek",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.4777238368988037
+      },
+      {
+        "name": "realtek-5816",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.4239823818206787
+      },
+      {
+        "name": "synaptics",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.45830678939819336
+      },
+      {
+        "name": "upektc_img",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.6468911170959473
+      },
+      {
+        "name": "upektc_img-tcs1s",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.6414511203765869
+      },
+      {
+        "name": "uru4000-4500",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.7635922431945801
+      },
+      {
+        "name": "uru4000-msv2",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.780764102935791
+      },
+      {
+        "name": "vfs0050",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.9583344459533691
+      },
+      {
+        "name": "vfs301",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 1.3823339939117432
+      },
+      {
+        "name": "vfs5011",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.7083733081817627
+      },
+      {
+        "name": "vfs7552",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 6.2256786823272705
+      }
+    ]
+  },
+  "hwdb": {
+    "provenance": {
+      "source_name": "meson/hwdb.json",
+      "source_sha256": "fa0b4d3275a248e7f5ed10c0f5db1060c614115f31ba89cf51d49902947c9e78",
+      "source_size_bytes": 7530,
+      "derivation": "sanitized original JSON"
+    },
+    "status": "PASS",
+    "passed": 1,
+    "failed": 0,
+    "total": 1,
+    "tests": [
+      {
+        "name": "udev-hwdb",
+        "result": "OK",
+        "returncode": 0,
+        "duration_seconds": 0.01587653160095215
+      }
+    ]
+  },
+  "build_validation": {
+    "provenance": {
+      "source_name": "build/regression.log",
+      "source_sha256": "99aa6d80465502edd9cd132979c12341f270d6e880bc70627976e76252c6a615",
+      "source_size_bytes": 2187,
+      "derivation": "derived from original P1 text report"
+    },
+    "status": "PASS",
+    "passed": 38,
+    "failed": 0,
+    "total": 38,
+    "original_false_success_fixture": "CONFIRMED",
+    "supplementary_run": false,
+    "run_date": "2026-12-14",
+    "cases": [
+      {
+        "id": "001",
+        "name": "Patch in enclosing Git repository",
+        "status": "PASS"
+      },
+      {
+        "id": "002",
+        "name": "Patch outside enclosing Git repository",
+        "status": "PASS"
+      },
+      {
+        "id": "003",
+        "name": "Reverse check after complete application",
+        "status": "PASS"
+      },
+      {
+        "id": "004",
+        "name": "Reverse check rejects unapplied patch",
+        "status": "PASS"
+      },
+      {
+        "id": "005",
+        "name": "Reverse check rejects partial patch",
+        "status": "PASS"
+      },
+      {
+        "id": "006",
+        "name": "Forward check rejects partial patch",
+        "status": "PASS"
+      },
+      {
+        "id": "007",
+        "name": "Reject skipped patch report",
+        "status": "PASS"
+      },
+      {
+        "id": "008",
+        "name": "Reject incomplete patch report",
+        "status": "PASS"
+      },
+      {
+        "id": "009",
+        "name": "Inherited Git environment isolation",
+        "status": "PASS"
+      },
+      {
+        "id": "010",
+        "name": "Valid driver registration",
+        "status": "PASS"
+      },
+      {
+        "id": "011",
+        "name": "Declaration without registration",
+        "status": "PASS"
+      },
+      {
+        "id": "012",
+        "name": "Registration without array append",
+        "status": "PASS"
+      },
+      {
+        "id": "013",
+        "name": "All six driver objects present",
+        "status": "PASS"
+      },
+      {
+        "id": "014",
+        "name": "Missing object: ft105",
+        "status": "PASS"
+      },
+      {
+        "id": "015",
+        "name": "Missing object: ma_context",
+        "status": "PASS"
+      },
+      {
+        "id": "016",
+        "name": "Missing object: ma_image",
+        "status": "PASS"
+      },
+      {
+        "id": "017",
+        "name": "Missing object: ma_client",
+        "status": "PASS"
+      },
+      {
+        "id": "018",
+        "name": "Missing object: bio_task",
+        "status": "PASS"
+      },
+      {
+        "id": "019",
+        "name": "Missing object: ma_enroll_session",
+        "status": "PASS"
+      },
+      {
+        "id": "020",
+        "name": "Defined ELF function",
+        "status": "PASS"
+      },
+      {
+        "id": "021",
+        "name": "Missing ELF function",
+        "status": "PASS"
+      },
+      {
+        "id": "022",
+        "name": "Undefined ELF function",
+        "status": "PASS"
+      },
+      {
+        "id": "023",
+        "name": "Correct USB device registration",
+        "status": "PASS"
+      },
+      {
+        "id": "024",
+        "name": "Missing USB device registration",
+        "status": "PASS"
+      },
+      {
+        "id": "025",
+        "name": "Incorrect USB device description",
+        "status": "PASS"
+      },
+      {
+        "id": "026",
+        "name": "Valid nonempty HWDB",
+        "status": "PASS"
+      },
+      {
+        "id": "027",
+        "name": "Empty HWDB",
+        "status": "PASS"
+      },
+      {
+        "id": "028",
+        "name": "Malformed HWDB",
+        "status": "PASS"
+      },
+      {
+        "id": "029",
+        "name": "Mixed valid and invalid USB entries",
+        "status": "PASS"
+      },
+      {
+        "id": "030",
+        "name": "Forbidden FT105 autosuspend entry",
+        "status": "PASS"
+      },
+      {
+        "id": "031",
+        "name": "Matching candidate artifacts",
+        "status": "PASS"
+      },
+      {
+        "id": "032",
+        "name": "Candidate library mismatch",
+        "status": "PASS"
+      },
+      {
+        "id": "033",
+        "name": "Candidate worker mismatch",
+        "status": "PASS"
+      },
+      {
+        "id": "034",
+        "name": "Invalid candidate manifest",
+        "status": "PASS"
+      },
+      {
+        "id": "035",
+        "name": "Resolved dependencies with OpenSSL 3",
+        "status": "PASS"
+      },
+      {
+        "id": "036",
+        "name": "Unresolved runtime dependency",
+        "status": "PASS"
+      },
+      {
+        "id": "037",
+        "name": "Incorrect OpenSSL dependency",
+        "status": "PASS"
+      },
+      {
+        "id": "038",
+        "name": "Dependency inspection failure",
+        "status": "PASS"
+      }
+    ]
+  },
+  "synthetic_image": {
+    "provenance": {
+      "source_name": "image/report.json",
+      "source_sha256": "446e849cc75fa3288f796f613e0dcf479d6dc0db36e1962a0909cf7c8ab9e637",
+      "source_size_bytes": 5597,
+      "derivation": "sanitized original JSON"
+    },
+    "status": "PASS",
+    "passed": 54,
+    "failed": 0,
+    "total": 54,
+    "scope": "synthetic ma_image API fixtures",
+    "source_sha256": {
+      "scripts/test-image.py": "a7bd8de90961d247ffcd8692986aae13b72ebb17f45f13ebe95eca2254ccee1d",
+      "src/ma_image.c": "df6ed437048150d2edd84a915c8ce734210f611089c6e4e6929382be7c2e0df3",
+      "src/ma_image.h": "5e2620c0303739e5dd6d06329f47f05e2a9438ecbd0e421611130c2e001acff2",
+      "src/ma_sensor.h": "7a03bedd4087338a895bc1aa195f77a21c8377e8788e237be1edfcd050da2860"
+    },
+    "profiles": [
+      {
+        "optimization": "-O0",
+        "cases": [
+          {
+            "name": "raw-all-pixels",
+            "status": "PASS"
+          },
+          {
+            "name": "raw-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-all-pixels",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-chip-marker",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-0-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2013-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-7744-64-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-7744-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-76-11",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-53--12",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-0",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-300",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-4095",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-region",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "fixture-mask-discriminates",
+            "status": "PASS"
+          },
+          {
+            "name": "fixture-nonuniform",
+            "status": "PASS"
+          },
+          {
+            "name": "process-uniform",
+            "status": "PASS"
+          },
+          {
+            "name": "process-stripes",
+            "status": "PASS"
+          },
+          {
+            "name": "process-signed-wrap",
+            "status": "PASS"
+          },
+          {
+            "name": "process-saturation",
+            "status": "PASS"
+          },
+          {
+            "name": "process-mask-boundary",
+            "status": "PASS"
+          },
+          {
+            "name": "process-mask-offset-sensitive",
+            "status": "PASS"
+          },
+          {
+            "name": "process-invalid-arguments",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "optimization": "-O2",
+        "cases": [
+          {
+            "name": "raw-all-pixels",
+            "status": "PASS"
+          },
+          {
+            "name": "raw-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-all-pixels",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "reference-chip-marker",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-0-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2013-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-7744-64-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-7744-65-0",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-76-11",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-2014-53--12",
+            "status": "PASS"
+          },
+          {
+            "name": "detect-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-0",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-300",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-uniform-4095",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-region",
+            "status": "PASS"
+          },
+          {
+            "name": "metric-invalid-arguments",
+            "status": "PASS"
+          },
+          {
+            "name": "fixture-mask-discriminates",
+            "status": "PASS"
+          },
+          {
+            "name": "fixture-nonuniform",
+            "status": "PASS"
+          },
+          {
+            "name": "process-uniform",
+            "status": "PASS"
+          },
+          {
+            "name": "process-stripes",
+            "status": "PASS"
+          },
+          {
+            "name": "process-signed-wrap",
+            "status": "PASS"
+          },
+          {
+            "name": "process-saturation",
+            "status": "PASS"
+          },
+          {
+            "name": "process-mask-boundary",
+            "status": "PASS"
+          },
+          {
+            "name": "process-mask-offset-sensitive",
+            "status": "PASS"
+          },
+          {
+            "name": "process-invalid-arguments",
+            "status": "PASS"
+          }
+        ]
+      }
+    ]
+  },
+  "installer": {
+    "provenance": {
+      "source_name": "installer/report.json",
+      "source_sha256": "e45ef69091155994be591e47cb09baeceebb111ce413928a1f4d28be8fe804da",
+      "source_size_bytes": 5239,
+      "derivation": "sanitized original JSON"
+    },
+    "status": "PASS",
+    "passed": 157,
+    "failed": 0,
+    "total": 157,
+    "unprivileged_passed": 110,
+    "ownership_passed": 47,
+    "outside_selected_scope": 0,
+    "source_sha256": {
+      "scripts/install-ft105.sh": "dae49973d93c0cddb998a8dd422f6831c686d4b64a3bf6d7499e9738bf13f4e0",
+      "scripts/run-installer-tests.py": "05157f78ffd9616cc727efbeed85b9b610a7415f7098c1ffe4f35f8014c65d20",
+      "scripts/test-installer-conflicts.sh": "33a4979445db274f0091b6abcdb1bd92b24f0152a5e0d3388adcdacb9f12adb0",
+      "scripts/test-installer-manifest.sh": "f0768d2a0729aaa5d98dd2770a4c3cb0d60e955b128d8e3d35320b21279d7292",
+      "scripts/test-installer-purge-failure.sh": "c25c6357d16796fa42e83f10ba0dd4cb3a35e6aeef3bfc8029de42d9f177a080",
+      "scripts/test-installer-purge-integration.sh": "84010db435f7db74a782f104885d5fa5abce7934a053e9bbfda25bee57d30868",
+      "scripts/test-installer-purge-offline.sh": "950c5b57d09b62879256fc109c967f44c677d717382fc795b3628960462f49cc",
+      "scripts/test-installer-purge-storage.sh": "9557f962538b73a736254d0ec7b9e34a997b58b169e68f5a3a795ec650d4ee3f",
+      "scripts/test-installer-purge.sh": "d2f2f6a2f10cc7baedcaa79eec32fcbbfdfb3110d6f794cc017f9314ce7e544d",
+      "scripts/test-installer-transactions.sh": "89d47aa266c1948ff7e106e084d22d9101559fd248478371f63ef1596f2c992c",
+      "scripts/test-installer-uninstall.sh": "523885e116dd590914382540816c3ea62ca26f2663e2cabd8da67697de6f5e3e",
+      "scripts/test-installer-update.sh": "80d8df3e841ecf071b15b2b8a17d5e5edb2d7b30bf7c63af6b436e13ac011574"
+    },
+    "suites": [
+      {
+        "name": "conflicts",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 25,
+        "failed": 0,
+        "total": 25,
+        "duration_seconds": 0.52,
+        "log_sha256": "f8c345b00e94cd7cee926c1db33277e84ce25fb38310d2a546d6f2778be1c919"
+      },
+      {
+        "name": "manifest",
+        "scope": "ownership-only",
+        "status": "PASS",
+        "passed": 30,
+        "failed": 0,
+        "total": 30,
+        "duration_seconds": 2.072,
+        "log_sha256": "5b2a0f784e5775d84a7d93cd803a44652c0bde28eb6f32d0db3e1603ca0b9ac9"
+      },
+      {
+        "name": "purge-failure",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "duration_seconds": 0.166,
+        "log_sha256": "9ba26c697e4a0a45665414a2d84907920e7a8d8005830d504755c2fa90a6ee75"
+      },
+      {
+        "name": "purge-integration",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "duration_seconds": 0.114,
+        "log_sha256": "0b431239444b691cfcc830c30fe801e75e17d4fda6f4bf7ab32d5ebfa8f1a5e6"
+      },
+      {
+        "name": "purge-offline",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "duration_seconds": 0.215,
+        "log_sha256": "283bb122ab52011fc8f4c0ffb8322a9ff95d49f4ecf7d7b9aa8a00f8cc801702"
+      },
+      {
+        "name": "purge-storage",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 17,
+        "failed": 0,
+        "total": 17,
+        "duration_seconds": 0.165,
+        "log_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821"
+      },
+      {
+        "name": "purge",
+        "scope": "ownership-only",
+        "status": "PASS",
+        "passed": 17,
+        "failed": 0,
+        "total": 17,
+        "duration_seconds": 0.823,
+        "log_sha256": "8ce69bec1a46c45739f862e08d0868730248275cc3e6fcfa58c94e4c243d0bc0"
+      },
+      {
+        "name": "transactions",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "duration_seconds": 0.216,
+        "log_sha256": "1f3bdb3430b611c7d73a602930d8af49111399dede1db19802854e4d68a2debf"
+      },
+      {
+        "name": "uninstall",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 18,
+        "failed": 0,
+        "total": 18,
+        "duration_seconds": 0.567,
+        "log_sha256": "21f1f562f53edfbf48aa32265ed070eb7cbde320bbe61d6f6cb0bdd415f0b1d2"
+      },
+      {
+        "name": "update",
+        "scope": "unprivileged",
+        "status": "PASS",
+        "passed": 15,
+        "failed": 0,
+        "total": 15,
+        "duration_seconds": 0.366,
+        "log_sha256": "1c85f5e93c75e7a8c4663defe844260cd522375e5711fe5e1ecc57ee195d2a27"
+      }
+    ]
+  },
+  "limitations": [
+    "Selected software validation checks only.",
+    "No physical fingerprint reader validation.",
+    "No binary reproducibility claim.",
+    "Not a clean build from the final public release revision."
+  ],
+  "targeted_n01": {
+    "source_name": "n01/targeted-regression.log",
+    "source_sha256": "e8f96d2d78fe984b749e2e8358761188f3a70493c41e0afbeac87981e4552821",
+    "source_size_bytes": 1812,
+    "derivation": "derived from preserved targeted test log",
+    "status": "PASS",
+    "passed": 17,
+    "failed": 0,
+    "total": 17,
+    "included_in_campaign_aggregate": false,
+    "cases": [
+      {
+        "id": "01",
+        "name": "STANDARD ENABLED CONFIGURATION",
+        "status": "PASS",
+        "observed_exit_code": 0
+      },
+      {
+        "id": "02",
+        "name": "STANDARD DISTRIBUTION CONFIGURATION",
+        "status": "PASS",
+        "observed_exit_code": 0
+      },
+      {
+        "id": "03",
+        "name": "REJECT CONFIGURATION CONFLICT",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "04",
+        "name": "REJECT CUSTOM STORAGE PATH",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "05",
+        "name": "REJECT CUSTOM STATE DIRECTORY",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "06",
+        "name": "REJECT BIND PATHS",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "07",
+        "name": "REJECT READONLY BIND PATHS",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "08",
+        "name": "REJECT ROOT DIRECTORY",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "09",
+        "name": "REJECT ROOT IMAGE",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "10",
+        "name": "REJECT TEMPORARY FILESYSTEM",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "11",
+        "name": "REJECT ENVIRONMENT FILES",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "12",
+        "name": "REJECT PASSED ENVIRONMENT",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "13",
+        "name": "REJECT CUSTOM ENVIRONMENT",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "14",
+        "name": "REJECT REDIRECTED PARENT",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "15",
+        "name": "REJECT REDIRECTED STORAGE",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "16",
+        "name": "REJECT UNSAFE STORAGE DIRECTORY",
+        "status": "PASS",
+        "observed_exit_code": 1
+      },
+      {
+        "id": "17",
+        "name": "REJECT SYSTEMCTL QUERY FAILURE",
+        "status": "PASS",
+        "observed_exit_code": 1
+      }
+    ]
+  },
+  "validation_candidate": {
+    "verification": "previously verified VM candidate identity record",
+    "identity_record_sha256": "db2a069f6158d1e89f992a40a6fff51434a9768677a496816b0b6d063da35939",
+    "artifacts": {
+      "libfprint-2.so.2.0.0": "26946e148b69d1795d379640f38073991ae4a05dfa3dfb4fc2552910ce475f96",
+      "ma_engine_worker": "3608095c7f6195d2dfc5bb61ab4cc26d6b9d1fa899ff59a076a07746981cb434"
+    },
+    "production_release_binaries": false
+  },
+  "toolchain": {
+    "provenance": "Selected versions from recorded validation environment inventories and maintainer records.",
+    "versions": {
+      "gcc": "15.2.0",
+      "binutils": "2.45.1",
+      "git": "2.52.1",
+      "meson": "1.10.1",
+      "ninja": "1.13.1",
+      "python": "3.13.17",
+      "glibc": "2.42",
+      "gusb": "0.4.9",
+      "system_openssl": "3.5.9"
+    },
+    "complete_package_inventory": false
+  }
+}

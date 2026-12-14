@@ -2,7 +2,9 @@
 
 Date: 2026-12-07
 
-## Applicability to source release v1.0.1
+<a id="applicability-to-source-release-v101"></a>
+
+## Applicability to source releases v1.0.1 and v1.0.2
 
 This document retains the historical physical
 validation of the original v1.0.0 production
@@ -12,8 +14,15 @@ The v1.0.1 maintenance release modifies an installer
 test fixture, documentation and validation evidence,
 not the production implementation.
 
+The v1.0.2 maintenance release additionally corrects
+BUILD infrastructure without changing production sources.
+
 No additional physical biometric, PAM or production
-installation validation was performed for v1.0.1.
+installation validation was performed for either
+maintenance release.
+
+The December 14 P1 campaign concerns software and
+build validation only. See evidence/p1/README.md.
 
 The December 9 multidistribution results concern
 isolated laboratory validation and are documented

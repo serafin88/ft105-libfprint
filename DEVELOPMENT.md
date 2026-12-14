@@ -1,6 +1,6 @@
 # FT105 Development History and Design Decisions
 
-Source release: FT105 v1.0.1
+Source release: FT105 v1.0.2
 Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
@@ -919,6 +919,33 @@ and its public evidence.
 See AUDIT_RESOLUTION.md, TESTING.md and
 evidence/n01/README.md.
 
-The separate Git discovery build defect remains
-open and requires a permanent correction before
-further FT105 engineering stages.
+At the conclusion of the v1.0.1 campaign,
+the separate Git discovery build defect remained open.
+
+The subsequent permanent correction is documented
+in section 32.
+
+## 32. P1 portable BUILD correction
+
+The December 9 reference campaign identified a false-success
+condition caused by Git discovering an enclosing repository.
+
+The consolidated patch could be skipped while Git reported
+success. Compilation and the existing HWDB exclusion check
+could therefore succeed without FT105 actually being included.
+
+Version 1.0.2 introduces internal Git isolation, complete
+patch validation and explicit functional FT105 build checks.
+
+The standalone BUILD regression contains 38 cases.
+
+The corrected implementation was validated across four
+environments with 1069/1069 main campaign checks passing.
+
+Production driver, worker and installer implementations
+remain unchanged.
+
+See BUILD_ENVIRONMENT.md, TESTING.md and evidence/p1/.
+
+External engine availability, negative IPC and loader testing,
+and PE loader hardening remain separate engineering tasks.

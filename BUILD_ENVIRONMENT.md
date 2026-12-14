@@ -1,6 +1,6 @@
 # FT105 Build Environment and Dependencies
 
-Source release: FT105 v1.0.1
+Source release: FT105 v1.0.2
 Production implementation baseline: FT105 v1.0.0
 Documented: December 7, 2026
 
@@ -205,11 +205,15 @@ reference system.
 The December 9 laboratory campaign demonstrated
 build feasibility with the documented workarounds.
 
-It did not establish that this exact package profile
-alone is sufficient on every clean reference system.
+The December 14 P1 campaign validated the corrected
+build on all three prepared reference distributions
+without the temporary Git discovery workaround.
 
-Validation of the package profile and permanent build
-correction remains necessary.
+Distribution-specific dependency inventories were recorded.
+This does not establish that one exact package list is
+sufficient for every clean Linux installation.
+
+See section 19 for the corrected-build validation.
 
 Distribution security updates should not be disabled
 merely to reproduce old package revision numbers.
@@ -437,7 +441,7 @@ Obtain the project:
 
     git clone https://github.com/serafin88/ft105-libfprint.git
     cd ft105-libfprint
-    git checkout v1.0.1
+    git checkout v1.0.2
 
 For reproduction of the original production sources,
 select the original release commit or the audited
@@ -484,8 +488,12 @@ These results establish build feasibility under the
 documented laboratory conditions, but not successful
 execution of the original unmodified build procedure.
 
-A complete clean-system validation without temporary
-workarounds remains pending.
+The historical December 9 campaign required the workaround.
+The December 14 P1 campaign subsequently validated the
+corrected build without that workaround.
+
+Clean builds exclusively from the final public v1.0.2
+revision remain a separate verification activity.
 
 Verify the source distribution:
 
@@ -501,23 +509,20 @@ Verify the pinned upstream revision:
 
 Install the required development packages.
 
-Run the production build as a regular user from
-the project root, using the required temporary
-Git discovery isolation workaround:
+Run the corrected build as a regular user from
+the project root:
 
-    mkdir -p build
-    GIT_CEILING_DIRECTORIES="$PWD/build" bash scripts/build.sh
+    bash scripts/build.sh
 
-The enclosing project Git repository can otherwise
-cause git apply to skip all eight patch target files
-while returning a successful exit status.
+The v1.0.2 build isolates Git discovery internally and
+verifies complete patch application and actual FT105
+inclusion before accepting a candidate.
 
-The resulting build may omit FT105 even though
-compilation and existing build checks complete.
+The temporary Git discovery isolation workaround used
+by v1.0.1 is no longer required.
 
-This issue was reproduced on all three reference
-distributions. The underlying build script has
-not been corrected in v1.0.1.
+The original false-success defect is retained as a
+regression fixture in scripts/test-build-validation.sh.
 
 The build generates:
 
@@ -832,13 +837,14 @@ The current reference package inventory is available.
 The recommended package profile has passed an APT
 resolution simulation on the reference system.
 
+The Git discovery correction, BUILD regression coverage
+and multidistribution technical validation were completed
+during the December 14 P1 campaign.
+
 Remaining work includes:
 
-- Permanent correction of the Git discovery defect.
-- Regression coverage for patch application isolation
-  and independent functional build acceptance.
-- Full clean-system revalidation on all three reference
-  distributions without temporary workarounds.
+- Clean builds exclusively from the final public v1.0.2
+  revision on all three reference distributions.
 - Automated collection of release environment metadata.
 - Unified execution and reporting across all validation
   categories. Installer fixture regression execution and
@@ -896,4 +902,61 @@ See TESTING.md and evidence/n01/README.md.
 The laboratory results do not establish physical
 hardware support on Debian or Mageia.
 
-The build infrastructure defect remains open.
+At the conclusion of the December 9 campaign,
+the build infrastructure defect remained open.
+
+The subsequent correction is documented in section 19.
+
+## 19. Corrected BUILD validation - December 14, 2026
+
+The v1.0.2 build permanently addresses the reproduced
+Git discovery false-success defect.
+
+The corrected implementation consists of:
+
+- scripts/build.sh
+- scripts/lib/build-validation.sh
+- scripts/test-build-validation.sh
+
+The pinned upstream source, production C/H sources and
+consolidated upstream patch remain unchanged.
+
+The corrected build validates:
+
+- Git repository isolation and inherited Git settings.
+- Complete patch application and all eight patch targets.
+- FT105 driver registration and six required driver objects.
+- A defined FT105 ELF symbol.
+- Supported USB identifier 3274:8002.
+- Nonempty valid HWDB content and FT105 exclusion.
+- Candidate SHA256 identities and runtime dependencies.
+- Candidate protection and finalization.
+
+Run the standalone BUILD regression as a regular user:
+
+    bash scripts/test-build-validation.sh
+
+Expected result:
+
+    BUILD VALIDATION REGRESSION: 38/38 PASS
+
+The regression passed on the maintainer workstation
+and all three reference virtual machines.
+
+Corrected build candidates were independently checked.
+The temporary Git discovery workaround was not required.
+
+Selected environment versions and candidate identities
+are recorded in evidence/p1/validation-*.json.
+
+See [P1 evidence](evidence/p1/README.md) for the full
+1069/1069 campaign results and limitations.
+
+These results establish technical validation of the corrected
+build implementation, not bitwise binary reproducibility.
+
+Verification exclusively from the final public v1.0.2
+revision remains a separate release verification activity.
+
+Independent functional acceptance before candidate
+promotion remains required.

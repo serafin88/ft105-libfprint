@@ -1,11 +1,11 @@
 # FT105 Biometric Engine Integration
 
 Production implementation baseline: FT105 v1.0.0
-Applicable source release: FT105 v1.0.1
+Applicable source release: FT105 v1.0.2
 Documented: December 7, 2026
-Release applicability updated: December 9, 2026
+Release applicability updated: December 14, 2026
 
-The v1.0.1 source maintenance release does not
+The v1.0.1 and v1.0.2 source maintenance releases do not
 modify the matching engine integration, PE loader,
 Windows compatibility functions or worker behavior.
 

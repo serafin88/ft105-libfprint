@@ -14,6 +14,9 @@ PATCH="$PROJECT/patches/libfprint-1.94.10-ft105.patch"
 UPSTREAM="$PROJECT/libfprint"
 CANDIDATE="$PROJECT/release-candidate"
 
+# Shared fail-closed build validation.
+source "$PROJECT/scripts/lib/build-validation.sh"
+
 if [ "$EUID" -eq 0 ]; then
     echo "ERROR: Build must not run as root."
     exit 1
@@ -49,6 +52,9 @@ done
 echo
 echo "=== UPSTREAM VALIDATION ==="
 
+# Prevent inherited Git settings from redirecting upstream operations.
+ft105_isolate_git "$PROJECT"
+
 test "$(git -C "$UPSTREAM" \
     rev-parse 'v1.94.10^{commit}')" = "$BASE"
 
@@ -79,13 +85,7 @@ mkdir -p "$SOURCE" "$HEADERS/openssl"
 git -C "$UPSTREAM" archive "$BASE" |
     tar -xf - -C "$SOURCE"
 
-(
-    cd "$SOURCE"
-    git apply --check "$PATCH"
-    git apply "$PATCH"
-)
-
-echo "UPSTREAM PATCH: PASS"
+ft105_apply_patch "$SOURCE" "$PATCH" "$PROJECT/build"
 
 echo
 echo "=== COPY DRIVER SOURCES ==="
@@ -227,6 +227,26 @@ ninja -C "$BUILD"
 echo "LIBFPRINT BUILD: PASS"
 
 echo
+echo "=== POSITIVE FT105 INTEGRATION VALIDATION ==="
+
+LIBRARY="$BUILD/libfprint/libfprint-2.so.2.0.0"
+
+mkdir -p "$BUILD/validation-logs"
+
+ft105_validate_registration "$BUILD/libfprint/fpi-drivers.c"
+ft105_validate_objects "$BUILD"
+ft105_validate_symbol "$LIBRARY"
+
+LD_LIBRARY_PATH="$BUILD/libfprint" \
+    "$BUILD/libfprint/fprint-list-supported-devices" \
+    > "$BUILD/validation-logs/supported-devices.txt"
+
+ft105_validate_supported_devices \
+    "$BUILD/validation-logs/supported-devices.txt"
+
+echo "POSITIVE FT105 INTEGRATION: PASS"
+
+echo
 echo "=== LIBFPRINT REGRESSION TESTS ==="
 
 mkdir -p "$BUILD/validation-logs"
@@ -273,15 +293,11 @@ cp "$BUILD/meson-logs/testlog.txt" \
 cp "$BUILD/meson-logs/testlog.json" \
     "$BUILD/validation-logs/hwdb.json"
 
-"$BUILD/libfprint/fprint-list-udev-hwdb" \
+LD_LIBRARY_PATH="$BUILD/libfprint" \
+    "$BUILD/libfprint/fprint-list-udev-hwdb" \
     > "$BUILD/validation-logs/generated.hwdb"
 
-if grep -qi 'v3274p8002' \
-    "$BUILD/validation-logs/generated.hwdb"
-then
-    echo "ERROR: Unexpected FT105 autosuspend entry"
-    exit 1
-fi
+ft105_validate_hwdb "$BUILD/validation-logs/generated.hwdb"
 
 echo "FT105 AUTOSUSPEND EXCLUSION: PASS"
 
@@ -295,50 +311,75 @@ appstreamcli validate --no-net \
 echo "APPSTREAM VALIDATION: PASS"
 
 echo
-echo "=== CREATE RELEASE CANDIDATE ==="
+echo "=== STAGE RELEASE CANDIDATE ==="
 
-mkdir "$CANDIDATE"
+# Keep incomplete or rejected artifacts inside the build workspace.
+STAGED_CANDIDATE="$(mktemp -d "$WORK/candidate-staging.XXXXXX")"
 
 install -m 0755 \
     "$WORK/ma_engine_worker" \
-    "$CANDIDATE/ma_engine_worker"
+    "$STAGED_CANDIDATE/ma_engine_worker"
 
 install -m 0755 \
-    "$BUILD/libfprint/libfprint-2.so.2.0.0" \
-    "$CANDIDATE/libfprint-2.so.2.0.0"
+    "$LIBRARY" \
+    "$STAGED_CANDIDATE/libfprint-2.so.2.0.0"
 
 (
-    cd "$CANDIDATE"
+    cd "$STAGED_CANDIDATE"
 
     sha256sum \
         libfprint-2.so.2.0.0 \
         ma_engine_worker \
         > SHA256SUMS
-
-    sha256sum --strict -c SHA256SUMS
 )
+
+echo
+echo "=== STAGED CANDIDATE VALIDATION ==="
+
+ft105_validate_artifacts \
+    "$LIBRARY" \
+    "$WORK/ma_engine_worker" \
+    "$STAGED_CANDIDATE"
 
 echo
 echo "=== CANDIDATE DEPENDENCIES ==="
 
 for FILE in \
-    "$CANDIDATE/libfprint-2.so.2.0.0" \
-    "$CANDIDATE/ma_engine_worker"
+    "$STAGED_CANDIDATE/libfprint-2.so.2.0.0" \
+    "$STAGED_CANDIDATE/ma_engine_worker"
 do
     echo
     echo "--- $(basename "$FILE") ---"
 
-    DEPS="$(ldd "$FILE")"
-
-    echo "$DEPS"
-
-    if grep -qi 'not found' <<< "$DEPS"; then
-        echo "ERROR: Missing dependency"
-        exit 1
-    fi
-
-    grep -q 'libcrypto.so.3' <<< "$DEPS"
+    ft105_validate_dependencies "$FILE"
 done
+
+echo
+echo "=== FINALIZE RELEASE CANDIDATE ==="
+
+# Finalization must not overwrite an existing candidate.
+if [ -e "$CANDIDATE" ] || [ -L "$CANDIDATE" ]; then
+    echo "ERROR: release-candidate already exists."
+    exit 1
+fi
+
+# Require a same-filesystem directory rename.
+if [ "$(stat -c %d "$STAGED_CANDIDATE")" != "$(stat -c %d "$PROJECT")" ]; then
+    echo "ERROR: Candidate staging filesystem mismatch."
+    exit 1
+fi
+
+chmod 0755 "$STAGED_CANDIDATE"
+
+mv -T --no-clobber -- "$STAGED_CANDIDATE" "$CANDIDATE"
+
+# GNU mv can return success when --no-clobber skips a destination.
+if [ -e "$STAGED_CANDIDATE" ] || [ -L "$STAGED_CANDIDATE" ]; then
+    echo "ERROR: Candidate finalization was not completed."
+    exit 1
+fi
+
+echo "CANDIDATE FINALIZATION: PASS"
 
 echo
 echo "=== RELEASE CANDIDATE SUMMARY ==="

@@ -1,19 +1,19 @@
 # FT105 IPC compatibility and upstream maintenance
 
 Status: maintenance policy, December 7, 2026.
-Release applicability updated: December 9, 2026.
-Applicable source release: FT105 v1.0.1.
+Release applicability updated: December 14, 2026.
+Applicable source release: FT105 v1.0.2.
 
 This document describes the existing FT105 1.0.0 wire contract and
 rules for future changes. It does not introduce a new protocol or
 change the validated production binaries.
 
-The v1.0.1 maintenance release preserves the existing
+The v1.0.1 and v1.0.2 maintenance releases preserve the existing
 v1.0.0 wire contract, command semantics, worker
 interface and production installation contract.
 
 No IPC protocol version increment is required
-for the N-01 test fixture correction.
+for the N-01 fixture or P1 BUILD corrections.
 
 Explicit version negotiation, negative IPC regression
 coverage and PE loader hardening remain outstanding
